@@ -1,0 +1,270 @@
+/* =========================================================
+   GROWV — Christmas seasonal layer
+   ---------------------------------------------------------
+   Replaces thanksgiving.css. Self-contained and additive: delete the one
+   <link> to this file in index.html / sell.html / thank-you.html and the
+   site returns to its year-round look. thanksgiving.css is still on disk,
+   unlinked, if you ever want the leaves back.
+
+   The decor slots (.season--a … .season--i) are season-neutral, so only the
+   artwork, palette and motion changed. The positions and breakpoints are the
+   ones already measured clear of the headline and buttons at 1024, 1260,
+   1280, 1440 and 1920px.
+
+   Ornaments and characters, not snow-everywhere: two baubles, three
+   snowflakes, a star, a candy cane, a snowman and a gingerbread man.
+
+   Deliberately NOT here: the hero button colours. Red / pine / navy are
+   permanent now and live in styles.css, so removing this file takes off the
+   decoration without taking the buttons back to glass.
+   ========================================================= */
+
+:root{
+  --holly:#C8372B;      /* ornament red */
+  --holly-soft:#DC5243;
+  --pine:#146B3A;       /* ornament green */
+  --gilt:#E3C169;       /* warm gold, for eyebrows and rules */
+  --frost:#E8F2FA;
+}
+
+/* ---------- Hero: the photograph is blurred now ---------- */
+/* styles.css throws the neighbourhood out of focus, which already separates
+   the type from the background. So the veil is lighter than the autumn one —
+   enough to hold contrast, not so much that the houses disappear entirely. */
+@media (min-width:768px){
+  .hero__veil{
+    background:
+      radial-gradient(95% 62% at 64% 18%, rgba(120,170,210,.10) 0%, rgba(120,170,210,0) 62%),
+      radial-gradient(120% 75% at 30% 55%, rgba(12,24,20,.26) 0%, rgba(12,24,20,.20) 45%, rgba(12,24,20,.42) 100%),
+      linear-gradient(180deg, rgba(12,24,20,.34) 0%, rgba(14,40,34,.14) 34%, rgba(12,24,20,.56) 72%, rgba(12,24,20,.88) 100%);
+  }
+}
+@media (max-width:767px){
+  .hero__veil{
+    background:
+      radial-gradient(120% 40% at 60% 10%, rgba(120,170,210,.10) 0%, rgba(120,170,210,0) 70%),
+      linear-gradient(180deg,
+        rgba(12,24,20,.22) 0%,
+        rgba(12,24,20,.28) 22%,
+        rgba(12,24,20,.78) 42%,
+        rgba(12,24,20,.94) 100%);
+  }
+}
+/* A soft scrim behind the text block. Lighter than the autumn one for the
+   same reason the veil is: the blur is doing most of this work now. */
+.hero__content--center::before{
+  content:"";position:absolute;top:8%;left:50%;width:min(76vw,900px);height:70%;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(60% 50% at 50% 50%, rgba(12,24,20,.34) 0%, rgba(12,24,20,.14) 58%, transparent 78%);
+}
+.hero__headline{text-shadow:0 2px 18px rgba(8,16,12,.55), 0 1px 3px rgba(8,16,12,.45)}
+.hero .eyebrow{text-shadow:0 2px 12px rgba(8,16,12,.6)}
+.hero__scroll-label{text-shadow:0 1px 8px rgba(8,16,12,.75)}
+/* The seller hero is still a sharp photograph, so it keeps its shadows. */
+.sell-hero h1,.sell-hero .lede{text-shadow:0 2px 10px rgba(8,16,12,.55)}
+
+/* ---------- Holiday accents further down the page ---------- */
+.section--ink .eyebrow--gold,.mission .eyebrow--gold{color:var(--gilt)}
+.property__flag{background:var(--holly);color:#fff}
+.section--ink,.mission{
+  background-image:radial-gradient(90% 55% at 50% 0%, rgba(20,107,58,.14) 0%, transparent 62%);
+}
+.mission::before,.mission::after{background:var(--holly)}
+.site-footer{
+  background-image:radial-gradient(70% 100% at 50% 100%, rgba(200,55,43,.09) 0%, transparent 70%);
+}
+
+/* =========================================================
+   Hero decor — ornaments, snowflakes and two characters
+   ========================================================= */
+.season-scene{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.season{position:absolute;display:block;background-repeat:no-repeat;background-size:contain;
+        background-position:center;will-change:transform;transform-origin:50% 0}
+
+/* ---- artwork ---- */
+.season--a{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2080'%3E%20%3Cpath%20d='M32%202v10'%20stroke='%23C8A96A'%20stroke-width='2.6'%20stroke-linecap='round'/%3E%20%3Crect%20x='26'%20y='10'%20width='12'%20height='9'%20rx='2.5'%20fill='%23C8A96A'/%3E%20%3Crect%20x='26'%20y='10'%20width='12'%20height='3'%20rx='1.5'%20fill='%23E0C68A'/%3E%20%3Ccircle%20cx='32'%20cy='49'%20r='27'%20fill='%23C8372B'/%3E%20%3Cpath%20d='M8%2044h48'%20stroke='%238E2018'%20stroke-width='5'%20opacity='.55'/%3E%20%3Cpath%20d='M15%2042a18%2018%200%200%201%2013-14'%20stroke='%23FFFFFF'%20stroke-width='5'%20fill='none'%20stroke-linecap='round'%20opacity='.75'/%3E%20%3C/svg%3E")}
+.season--b{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2080'%3E%20%3Cpath%20d='M32%202v10'%20stroke='%23C8A96A'%20stroke-width='2.6'%20stroke-linecap='round'/%3E%20%3Crect%20x='26'%20y='10'%20width='12'%20height='9'%20rx='2.5'%20fill='%23C8A96A'/%3E%20%3Crect%20x='26'%20y='10'%20width='12'%20height='3'%20rx='1.5'%20fill='%23E0C68A'/%3E%20%3Ccircle%20cx='32'%20cy='49'%20r='27'%20fill='%23146B3A'/%3E%20%3Cpath%20d='M8%2044h48'%20stroke='%230C4A27'%20stroke-width='5'%20opacity='.55'/%3E%20%3Cpath%20d='M15%2042a18%2018%200%200%201%2013-14'%20stroke='%23FFFFFF'%20stroke-width='5'%20fill='none'%20stroke-linecap='round'%20opacity='.75'/%3E%20%3C/svg%3E")}
+.season--c{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%20%3Cg%20stroke='%23E8F2FA'%20stroke-width='3.4'%20stroke-linecap='round'%20fill='none'%3E%20%3Cpath%20d='M32%205v54M10.6%2017.5l42.8%2024.7M53.4%2017.5L10.6%2042.2'/%3E%20%3Cpath%20d='M32%2014l-6.5%206.5M32%2014l6.5%206.5M32%2050l-6.5-6.5M32%2050l6.5-6.5'/%3E%20%3Cpath%20d='M16.5%2022.5l-1.7%208.9M16.5%2022.5l8.9-1.7M47.5%2041.5l1.7-8.9M47.5%2041.5l-8.9%201.7'/%3E%20%3Cpath%20d='M47.5%2022.5l1.7%208.9M47.5%2022.5l-8.9-1.7M16.5%2041.5l-1.7-8.9M16.5%2041.5l8.9%201.7'/%3E%20%3C/g%3E%3C/svg%3E")}
+.season--d{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%20%3Cpath%20d='M32%203l7.9%2018.3L60%2024.1%2045.3%2038l3.7%2020.1L32%2048.5%2015%2058.1%2018.7%2038%204%2024.1l20.1-2.8z'%20fill='%23E3C169'/%3E%20%3Cpath%20d='M32%2012l4.8%2011.1L49%2024.8l-8.9%208.4%202.2%2012.2L32%2039.6l-10.3%205.8%202.2-12.2L15%2024.8l12.2-1.7z'%20fill='%23F0DCA8'%20opacity='.55'/%3E%20%3C/svg%3E")}
+.season--e{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%20%3Cg%20stroke='%23DCEAF6'%20stroke-width='3.4'%20stroke-linecap='round'%20fill='none'%3E%20%3Cpath%20d='M32%205v54M10.6%2017.5l42.8%2024.7M53.4%2017.5L10.6%2042.2'/%3E%20%3Cpath%20d='M32%2014l-6.5%206.5M32%2014l6.5%206.5M32%2050l-6.5-6.5M32%2050l6.5-6.5'/%3E%20%3Cpath%20d='M16.5%2022.5l-1.7%208.9M16.5%2022.5l8.9-1.7M47.5%2041.5l1.7-8.9M47.5%2041.5l-8.9%201.7'/%3E%20%3Cpath%20d='M47.5%2022.5l1.7%208.9M47.5%2022.5l-8.9-1.7M16.5%2041.5l-1.7-8.9M16.5%2041.5l8.9%201.7'/%3E%20%3C/g%3E%3C/svg%3E")}
+.season--f{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2072'%3E%20%3Cpath%20d='M24%2066V28a13%2013%200%200%201%2026%200'%20stroke='%23F4F7F9'%20stroke-width='13'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M24%2066V28a13%2013%200%200%201%2026%200'%20stroke='%23C8372B'%20stroke-width='13'%20fill='none'%20stroke-linecap='butt'%20stroke-dasharray='7%2011'/%3E%20%3C/svg%3E")}
+.season--g{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%20%3Cg%20stroke='%23F2F8FD'%20stroke-width='3.4'%20stroke-linecap='round'%20fill='none'%3E%20%3Cpath%20d='M32%205v54M10.6%2017.5l42.8%2024.7M53.4%2017.5L10.6%2042.2'/%3E%20%3Cpath%20d='M32%2014l-6.5%206.5M32%2014l6.5%206.5M32%2050l-6.5-6.5M32%2050l6.5-6.5'/%3E%20%3Cpath%20d='M16.5%2022.5l-1.7%208.9M16.5%2022.5l8.9-1.7M47.5%2041.5l1.7-8.9M47.5%2041.5l-8.9%201.7'/%3E%20%3Cpath%20d='M47.5%2022.5l1.7%208.9M47.5%2022.5l-8.9-1.7M16.5%2041.5l-1.7-8.9M16.5%2041.5l8.9%201.7'/%3E%20%3C/g%3E%3C/svg%3E")}
+.season--h{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2084'%3E%20%3Ccircle%20cx='32'%20cy='63'%20r='18'%20fill='%23F4F8FB'/%3E%20%3Ccircle%20cx='32'%20cy='37'%20r='13'%20fill='%23F7FAFC'/%3E%20%3Crect%20x='17'%20y='22'%20width='30'%20height='5'%20rx='2.5'%20fill='%2320352A'/%3E%20%3Crect%20x='23'%20y='7'%20width='18'%20height='16'%20rx='2'%20fill='%2320352A'/%3E%20%3Crect%20x='23'%20y='19'%20width='18'%20height='4'%20fill='%23C8372B'/%3E%20%3Ccircle%20cx='28'%20cy='35'%20r='1.9'%20fill='%2320352A'/%3E%3Ccircle%20cx='36'%20cy='35'%20r='1.9'%20fill='%2320352A'/%3E%20%3Cpath%20d='M38%2039l9%202.4-9%202.4z'%20fill='%23D9822B'/%3E%20%3Cpath%20d='M26%2044q6%204%2012%200'%20stroke='%2320352A'%20stroke-width='1.6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='32'%20cy='56'%20r='2.3'%20fill='%23C8372B'/%3E%3Ccircle%20cx='32'%20cy='65'%20r='2.3'%20fill='%23C8372B'/%3E%20%3Cpath%20d='M14%2044l-9-7M50%2044l9-7'%20stroke='%236E4524'%20stroke-width='2.8'%20stroke-linecap='round'/%3E%20%3C/svg%3E")}
+.season--i{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2074'%3E%20%3Cg%20fill='%23B5752F'%3E%20%3Ccircle%20cx='32'%20cy='13'%20r='11.5'/%3E%20%3Crect%20x='5'%20y='27'%20width='54'%20height='10.5'%20rx='5.25'/%3E%20%3Crect%20x='21.5'%20y='23'%20width='21'%20height='29'%20rx='8'/%3E%20%3Crect%20x='20.5'%20y='47'%20width='9.5'%20height='21'%20rx='4.75'/%3E%20%3Crect%20x='34'%20y='47'%20width='9.5'%20height='21'%20rx='4.75'/%3E%20%3C/g%3E%20%3Ccircle%20cx='28'%20cy='11'%20r='1.9'%20fill='%233A2412'/%3E%3Ccircle%20cx='36'%20cy='11'%20r='1.9'%20fill='%233A2412'/%3E%20%3Cpath%20d='M27.5%2017q4.5%203.4%209%200'%20stroke='%233A2412'%20stroke-width='1.9'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='32'%20cy='32'%20r='2.1'%20fill='%23F6F2E8'/%3E%3Ccircle%20cx='32'%20cy='40'%20r='2.1'%20fill='%23F6F2E8'/%3E%20%3C/svg%3E")}
+
+/* ---- positions: the geometry already validated in October ---- */
+/* Hanging things swing from the top of their own box, which is why
+   transform-origin above is 50{'a': '64/80', 'b': '64/80', 'c': '1', 'd': '1', 'e': '1', 'f': '64/72', 'g': '1', 'h': '64/84', 'i': '64/74'}ather than centre. */
+.season--a{width:clamp(58px,6.2vw,92px);aspect-ratio:64/80;left:3%;top:31%;opacity:.92;
+           animation:orn-swing-a 4.8s ease-in-out infinite}
+.season--b{width:clamp(44px,4.6vw,72px);aspect-ratio:64/80;right:2%;top:26%;opacity:.88;
+           animation:orn-swing-b 6.2s ease-in-out infinite}
+.season--c{width:clamp(34px,3.6vw,54px);aspect-ratio:1;right:15%;bottom:16%;opacity:.55;
+           animation:flake-turn 9s linear infinite}
+.season--d{width:clamp(30px,3.2vw,48px);aspect-ratio:1;left:14%;bottom:22%;opacity:.9;
+           animation:star-twinkle 3.4s ease-in-out infinite}
+.season--e{width:clamp(20px,2.1vw,32px);aspect-ratio:1;left:4%;top:11%;opacity:.6;
+           animation:flake-turn 11s linear infinite .5s}
+.season--f{width:clamp(22px,2.3vw,34px);aspect-ratio:64/72;right:11%;top:57%;opacity:.85;
+           animation:orn-swing-b 5.4s ease-in-out infinite .8s}
+.season--g{width:clamp(24px,2.5vw,38px);aspect-ratio:1;right:9%;top:0;opacity:.7;
+           animation:flake-fall 9.5s linear infinite}
+.season--h{width:clamp(74px,7.8vw,116px);aspect-ratio:64/84;left:2%;bottom:4%;opacity:.95;
+           animation:bob 5.2s ease-in-out infinite}
+.season--i{width:clamp(38px,4vw,60px);aspect-ratio:64/74;right:4%;bottom:6%;opacity:.92;
+           animation:bob 4.2s ease-in-out infinite .6s}
+
+/* ---- motion ---- */
+/* Ornaments swing from their hook. Snowflakes turn where they hang, except
+   the one that actually falls. The characters just breathe. */
+@keyframes orn-swing-a{
+  0%,100%{transform:rotate(-7deg)}
+  50%    {transform:rotate(7deg)}
+}
+@keyframes orn-swing-b{
+  0%,100%{transform:rotate(6deg)}
+  50%    {transform:rotate(-8deg)}
+}
+@keyframes flake-turn{
+  from{transform:rotate(0deg)}
+  to  {transform:rotate(360deg)}
+}
+@keyframes star-twinkle{
+  0%,100%{opacity:.55;transform:scale(.94) rotate(-4deg)}
+  50%    {opacity:1;  transform:scale(1.06) rotate(4deg)}
+}
+@keyframes flake-fall{
+  0%  {transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}
+  12% {opacity:.75}
+  88% {opacity:.6}
+  100%{transform:translate3d(-26px,150px,0) rotate(300deg);opacity:0}
+}
+@keyframes bob{
+  0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}
+  50%    {transform:translate3d(0,-7px,0) rotate(2deg)}
+}
+
+/* ---- Wide screens: .hero__content narrows to 60%/56%, so spread out ---- */
+@media (min-width:1680px){
+  .season--b{top:46%}
+  .season--d{left:13%;bottom:44%}
+  .season--h{left:.5%;bottom:2%}
+}
+
+/* ---- Mid widths: the headline column eats the margins ---- */
+@media (min-width:900px) and (max-width:1179px){
+  .season--c,.season--f,.season--g{display:none}
+  .season--a{width:clamp(50px,5vw,66px);left:2%}
+  .season--b{width:clamp(38px,3.8vw,52px);right:2%}
+}
+
+/* ---- Phones: only the band below the buttons is clear ---- */
+@media (max-width:899px){
+  .season--b,.season--c,.season--e,
+  .season--f,.season--g,.season--i{display:none}
+  .season--a{left:7%;top:auto;bottom:3%;width:42px;opacity:.9}
+  .season--d{left:auto;right:9%;bottom:4%;width:30px}
+  .season--h{display:none}
+}
+
+/* ---- Reduced motion: keep the scene, drop every bit of movement ---- */
+@media (prefers-reduced-motion:reduce){
+  .season{animation:none !important}
+}
+
+@media print{
+  .season-scene,.hero__content--center::before{display:none}
+}
+
+/* =========================================================
+   More decor, and Santa
+   ========================================================= */
+.season--j{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2070'%3E%20%3Cpath%20d='M32%208c-9%200-15%207-15%2016%200%2012-4%2018-7%2022h44c-3-4-7-10-7-22%200-9-6-16-15-16z'%20fill='%23E3C169'/%3E%20%3Cpath%20d='M24%2010a9%209%200%200%201%2016%200z'%20fill='%23C8A451'/%3E%20%3Crect%20x='12'%20y='45'%20width='40'%20height='5'%20rx='2.5'%20fill='%23C8A451'/%3E%20%3Ccircle%20cx='32'%20cy='57'%20r='6'%20fill='%23C8372B'/%3E%20%3Cpath%20d='M26%208a6%206%200%200%201%2012%200'%20stroke='%23C8372B'%20stroke-width='3'%20fill='none'/%3E%20%3C/svg%3E")}
+.season--k{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%20%3Ccircle%20cx='32'%20cy='34'%20r='22'%20fill='none'%20stroke='%231E6B3C'%20stroke-width='11'/%3E%20%3Ccircle%20cx='32'%20cy='34'%20r='22'%20fill='none'%20stroke='%232E8550'%20stroke-width='5'%20stroke-dasharray='7%209'/%3E%20%3Ccircle%20cx='18'%20cy='24'%20r='3.2'%20fill='%23C8372B'/%3E%3Ccircle%20cx='46'%20cy='27'%20r='3.2'%20fill='%23C8372B'/%3E%20%3Ccircle%20cx='40'%20cy='52'%20r='3.2'%20fill='%23C8372B'/%3E%3Ccircle%20cx='20'%20cy='46'%20r='3.2'%20fill='%23C8372B'/%3E%20%3Cpath%20d='M24%2010q8%206%2016%200-8%209-16%200z'%20fill='%23C8372B'/%3E%20%3Cpath%20d='M32%2010l-9-6M32%2010l9-6'%20stroke='%23C8372B'%20stroke-width='3.4'%20stroke-linecap='round'/%3E%20%3C/svg%3E")}
+.season--l{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2072'%3E%20%3Cpath%20d='M24%2016v26c0%207-13%209-13%2018%200%206%205%2010%2011%2010%209%200%2014-5%2020-11l12-13c4-4%202-10-3-11-5-1-9%202-12%205V16z'%20fill='%23C8372B'/%3E%20%3Crect%20x='18'%20y='6'%20width='26'%20height='12'%20rx='4'%20fill='%23F4F8FB'/%3E%20%3Ccircle%20cx='31'%20cy='44'%20r='3'%20fill='%23F4F8FB'%20opacity='.55'/%3E%20%3C/svg%3E")}
+.season--m,.season--n{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%20%3Cg%20stroke='%23E8F2FA'%20stroke-width='3.4'%20stroke-linecap='round'%20fill='none'%3E%20%3Cpath%20d='M32%205v54M10.6%2017.5l42.8%2024.7M53.4%2017.5L10.6%2042.2'/%3E%20%3Cpath%20d='M32%2014l-6.5%206.5M32%2014l6.5%206.5M32%2050l-6.5-6.5M32%2050l6.5-6.5'/%3E%20%3Cpath%20d='M16.5%2022.5l-1.7%208.9M16.5%2022.5l8.9-1.7M47.5%2041.5l1.7-8.9M47.5%2041.5l-8.9%201.7'/%3E%20%3C/g%3E%3C/svg%3E")}
+
+.season--j{width:clamp(26px,2.8vw,42px);aspect-ratio:64/70;left:8%;top:53%;opacity:.88;
+           animation:bell-ring 3.1s ease-in-out infinite}
+.season--k{width:clamp(36px,3.9vw,58px);aspect-ratio:1;right:6%;top:38%;opacity:.9;
+           animation:orn-swing-a 5.7s ease-in-out infinite .3s}
+.season--l{width:clamp(28px,3vw,44px);aspect-ratio:64/72;left:19%;top:7%;opacity:.9;
+           animation:orn-swing-b 4.6s ease-in-out infinite .2s}
+/* Two more flakes falling, placed outside the headline's measure (the title
+   runs roughly 28%-72% of the column) so they never cross the type. */
+.season--m{width:clamp(16px,1.8vw,26px);aspect-ratio:1;left:22%;top:0;opacity:.5;
+           animation:flake-fall 12s linear infinite 2s}
+.season--n{width:clamp(18px,2vw,30px);aspect-ratio:1;right:22%;top:0;opacity:.45;
+           animation:flake-fall 10.5s linear infinite 5.5s}
+
+@keyframes bell-ring{
+  0%,70%,100%{transform:rotate(0deg)}
+  76%   {transform:rotate(13deg)}
+  82%   {transform:rotate(-11deg)}
+  88%   {transform:rotate(7deg)}
+  94%   {transform:rotate(-4deg)}
+}
+
+/* ---- Santa ----
+   One lap every 20s: about seven seconds crossing, then thirteen off stage.
+   He is two elements, not one, because the rig is travelling and the arm is
+   waving and those are different clocks — a single image could only ever do
+   one of the two. The arm is positioned in the rig's own coordinate space
+   (the rig's viewBox is 230x120, Santa's shoulder sits at 60,46) and pivots
+   on the shoulder, so it stays attached at any size. */
+.santa{
+  /* The strip between the header and the headline is the only full-width
+     band the hero keeps clear, so that is the flight path — and it is where
+     a sleigh belongs anyway. It is about 84px deep at 1280, which is what
+     caps his size: any bigger and he clips the top of the title. z-index
+     puts him in front of the hanging decor he passes. */
+  position:absolute;top:0;left:0;z-index:2;
+  width:clamp(118px,12vw,185px);aspect-ratio:230/120;
+  pointer-events:none;opacity:0;
+  animation:santa-fly 20s linear infinite 4s;
+}
+.santa__rig,.santa__arm{position:absolute;display:block;background-repeat:no-repeat;
+                        background-size:contain;background-position:center}
+.santa__rig{inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20230%20120'%3E%20%3Cpath%20d='M106%2066Q130%2054%20150%2060'%20stroke='%23D8B87A'%20stroke-width='2.8'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cellipse%20cx='176'%20cy='64'%20rx='25'%20ry='14'%20fill='%238A5A32'/%3E%20%3Cpath%20d='M160%2076l-5%2018M172%2078l-3%2018M186%2078l4%2018M196%2074l7%2017'%20stroke='%237B4F2B'%20stroke-width='7'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M152%2058q-10-6-17-1'%20stroke='%238A5A32'%20stroke-width='4'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cellipse%20cx='204'%20cy='47'%20rx='12'%20ry='9.5'%20transform='rotate(-14%20204%2047)'%20fill='%239B663A'/%3E%20%3Cpath%20d='M199%2038l-7-13M199%2038l1-14M209%2036l8-12M209%2036l0-14'%20stroke='%236E4524'%20stroke-width='3.2'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M196%2056q8%205%2016%200'%20stroke='%23D8B87A'%20stroke-width='2.6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='215'%20cy='50'%20r='4.4'%20fill='%23E84634'/%3E%20%3Ccircle%20cx='206'%20cy='44'%20r='1.7'%20fill='%232A1B0E'/%3E%20%3Cpath%20d='M16%2094h90'%20stroke='%23E3C169'%20stroke-width='5'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M106%2094q11%200%2013-10'%20stroke='%23E3C169'%20stroke-width='5'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M22%2088V68q0-7%207-7h60q8%200%2010%208l5%2019z'%20fill='%23A01C14'/%3E%20%3Cpath%20d='M26%2046q-3-20%2013-20t13%2020z'%20fill='%231E6B3C'/%3E%20%3Cpath%20d='M34%2026q5-5%2010%200'%20stroke='%23E3C169'%20stroke-width='2.6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Crect%20x='20'%20y='62'%20width='84'%20height='6'%20rx='3'%20fill='%23E3C169'/%3E%20%3Cpath%20d='M60%2062V46q0-10%2010-10t10%2010v16z'%20fill='%23C8201A'/%3E%20%3Crect%20x='57'%20y='57'%20width='26'%20height='6'%20rx='3'%20fill='%23241F1C'/%3E%20%3Cpath%20d='M80%2050q12%204%2022%2012'%20stroke='%23C8201A'%20stroke-width='6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='70'%20cy='31'%20r='10'%20fill='%23F3C9A8'/%3E%20%3Cpath%20d='M61%2033q9%2014%2018%200q2%208-9%209t-9-9z'%20fill='%23FFFFFF'/%3E%20%3Cpath%20d='M60%2025q10-11%2021%200z'%20fill='%23C8201A'/%3E%20%3Cpath%20d='M59%2024h23'%20stroke='%23FFFFFF'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='83'%20cy='21'%20r='3.4'%20fill='%23FFFFFF'/%3E%20%3Ccircle%20cx='67'%20cy='30'%20r='1.5'%20fill='%232A1B0E'/%3E%3Ccircle%20cx='74'%20cy='30'%20r='1.5'%20fill='%232A1B0E'/%3E%20%3C/svg%3E")}
+.santa__arm{
+  left:22.6%;top:-3.3%;width:17.4%;height:46.7%;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2056'%3E%20%3Cpath%20d='M8%2050Q10%2026%2020%2013'%20stroke='%23C8201A'%20stroke-width='9'%20fill='none'%20stroke-linecap='round'/%3E%20%3Crect%20x='12'%20y='17'%20width='15'%20height='5.5'%20rx='2.75'%20transform='rotate(-36%2019%2020)'%20fill='%23FFFFFF'/%3E%20%3Ccircle%20cx='22'%20cy='10'%20r='6.6'%20fill='%23FFFFFF'/%3E%20%3C/svg%3E");
+  transform-origin:20% 89%;
+  animation:santa-wave .46s ease-in-out infinite alternate;
+}
+@keyframes santa-fly{
+  0%   {transform:translate3d(-34vw,0,0) rotate(-1.5deg);opacity:0}
+  3%   {opacity:1}
+  12%  {transform:translate3d(16vw,-12px,0) rotate(1.5deg)}
+  24%  {transform:translate3d(72vw,6px,0) rotate(-1deg)}
+  32%  {opacity:1}
+  36%  {transform:translate3d(136vw,-6px,0) rotate(1deg);opacity:0}
+  100% {transform:translate3d(136vw,-6px,0);opacity:0}
+}
+@keyframes santa-wave{
+  from{transform:rotate(-14deg)}
+  to  {transform:rotate(24deg)}
+}
+
+/* ---- Wide screens ---- */
+@media (min-width:1680px){
+  .season--j{left:7%}
+  .season--k{right:5%;top:34%}
+}
+/* ---- Mid widths: the headline column eats the margins ---- */
+@media (min-width:900px) and (max-width:1179px){
+  .season--l,.season--m,.season--n{display:none}
+  .season--k{right:2%;width:clamp(32px,3.4vw,46px)}
+}
+/* ---- Phones: only the band below the buttons is clear ---- */
+@media (max-width:899px){
+  .season--j,.season--k,.season--l,.season--m,.season--n{display:none}
+  /* Santa stays — he is the one piece worth keeping on a phone — but the
+     band above the headline is shallower, so he is smaller again. */
+  .santa{top:2%;width:clamp(104px,29vw,140px)}
+}
+/* ---- Reduced motion: Santa is nothing but motion, so he sits this out ---- */
+@media (prefers-reduced-motion:reduce){
+  .santa{display:none}
+}
+@media print{ .santa{display:none} }

@@ -660,10 +660,18 @@ html.is-nav-open .site-header {
 @media (min-width: 760px) {
   .hero__content--center .hero__actions {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: min(calc(100vw - 2 * var(--pad-side)), 47rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(calc(100vw - 2 * var(--pad-side)), 34rem);
     margin-left: 50%;
     transform: translateX(-50%);
+  }
+  /* Join GROWV drops to its own row and centres on the seam between the two
+     above it — same width as either one, so the three read as a set rather
+     than one wide button under two narrow ones. */
+  .hero__content--center .hero__actions .cta--join {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 0.9rem) / 2);
   }
 }
 /* Mark, then label, then the chevron pushed to the trailing edge. Left
@@ -1539,3 +1547,162 @@ button.agent__cover {
   .es-badge:hover, .es-badge:focus-visible { transform: none; }
 }
 @media print { .es-badge { display: none; } }
+
+/* =========================================================
+   Hero CTAs — signal colours and the beacon sweep
+   ---------------------------------------------------------
+   The three hero buttons stopped being glass. Each one now carries its own
+   solid signal colour and a sweep of three light lines that crosses it left
+   to right, so the row reads as three live controls rather than three links.
+
+   Every fill was chosen against white type at this size (15px/600, which is
+   NOT large text, so it needs 4.5:1, not 3:1):
+     red   #5E0D09 -> 13.66:1
+     olive #2B3414 -> 13.09:1
+     navy  #0A1A2E -> 17.50:1
+   Deep on purpose: the laser is the only light on the button, and a light
+   source only reads as one against something dark.
+   ========================================================= */
+.hero__actions .cta--view,
+.hero__actions .cta--sell,
+.hero__actions .cta--join {
+  --cta-fg: #fff;
+  /* Solid fills, so the glass sampling behind them is no longer doing work. */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-weight: 650;
+}
+.hero__actions .cta--view { --cta-bg: #5E0D09; --cta-border: #5E0D09; }
+.hero__actions .cta--view:hover,
+.hero__actions .cta--view:focus-visible { --cta-bg: #7C120C; --cta-border: #7C120C; }
+
+.hero__actions .cta--sell { --cta-bg: #2B3414; --cta-border: #2B3414; }
+.hero__actions .cta--sell:hover,
+.hero__actions .cta--sell:focus-visible { --cta-bg: #3B481B; --cta-border: #3B481B; }
+
+.hero__actions .cta--join { --cta-bg: #0A1A2E; --cta-border: #0A1A2E; }
+.hero__actions .cta--join:hover,
+.hero__actions .cta--join:focus-visible { --cta-bg: #12283F; --cta-border: #12283F; }
+
+/* Each fill casts its own colour in the shadow rather than a generic grey —
+   the detail that stops a flat fill reading as a default button. */
+.hero__actions .cta--view {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22),
+              0 2px 6px rgba(50,10,8,0.45),
+              0 16px 34px -14px rgba(70,14,10,0.9);
+}
+.hero__actions .cta--sell {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22),
+              0 2px 6px rgba(22,28,10,0.45),
+              0 16px 34px -14px rgba(28,34,12,0.9);
+}
+.hero__actions .cta--join {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18),
+              0 2px 6px rgba(8,20,40,0.42),
+              0 16px 34px -14px rgba(10,26,52,0.9);
+}
+
+/* ---- The laser ----
+   A single point of light runs the perimeter of each button, trailing a tail
+   behind it and blooming slightly as it goes — a laser tracing the edge
+   rather than anything flashing on and off.
+
+   How it is built: one pseudo-element sits a hair outside the button holding
+   a conic gradient. Rotating the ELEMENT would rotate its box and its corner
+   radius with it, so instead the gradient's own start angle is animated —
+   which needs --laser-angle registered through @property, because an unknown
+   custom property is just a string to the animation engine and strings do
+   not interpolate. Two masks then cancel everything but a 1.6px ring, so the
+   light is confined to the edge. drop-shadow is what gives it the bloom: a
+   box-shadow would halo the whole rectangle, while drop-shadow follows the
+   masked shape and therefore follows the beam.
+
+   Where @property is unsupported the angle holds at 0deg and the ring shows
+   one still highlight at the top edge. Static, not broken.
+
+   Join GROWV has no laser at all — see below. */
+@property --laser-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.cta--beacon::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  /* Most of the ring is dark; the light lives in the last ~30% of the sweep,
+     building from the tail to a hot point at the head. */
+  background: conic-gradient(from var(--laser-angle),
+    transparent 0 54%,
+    var(--laser-tail) 66%,
+    var(--laser) 78%,
+    var(--laser-hot) 84%,
+    var(--laser) 90%,
+    transparent 96% 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  /* blur() softens the beam itself; drop-shadow() throws the bloom. Run in
+     that order the bloom is cast from the already-soft shape, which is what
+     makes it read as light in air rather than a lit outline. */
+  filter: blur(1.4px) drop-shadow(0 0 10px var(--laser-glow));
+  opacity: 0.62;
+  animation: laserTrace var(--laser-dur, 2.4s) linear infinite;
+}
+@keyframes laserTrace { to { --laser-angle: 360deg; } }
+
+/* Each laser is a brighter member of its own button's family, so the light
+   reads as that button lighting up rather than a white beam laid over it.
+   The durations are non-divisible, so the three heads never line up. */
+.cta--view {
+  --laser: #F4604A; --laser-hot: #FFC9BC; --laser-tail: rgba(255,106,82,0.25);
+  --laser-glow: rgba(255,96,74,0.55); --laser-dur: 2.6s;
+}
+.cta--sell {
+  --laser: #AEC755; --laser-hot: #E2EEB0; --laser-tail: rgba(187,212,94,0.25);
+  --laser-glow: rgba(176,205,80,0.5);  --laser-dur: 3.3s;
+}
+/* Join GROWV carries no laser. It is the third choice, and three lit buttons
+   is no hierarchy at all — the two that are lit are the two that matter. */
+.cta--join::before { display: none; }
+
+/* Persistent motion is exactly what a reduced-motion request asks to be
+   spared, so the laser stops rather than slowing down. The colours stay, so
+   nothing in the hierarchy depends on the animation. */
+@media (prefers-reduced-motion: reduce) {
+  .cta--beacon::before { display: none; }
+}
+@media print {
+  .cta--beacon::before { display: none; }
+}
+
+/* =========================================================
+   Hero photograph — thrown out of focus
+   ---------------------------------------------------------
+   The neighbourhood is now atmosphere rather than subject, so the headline
+   and the three buttons carry the frame. Blur samples from outside the
+   element's own box, which leaves feathered edges unless the image overfills
+   — hence the permanent overscale, and a zoom that lands at 1.03 rather
+   than 1 so the soft edge never reaches the viewport. Held light on purpose:
+   enough to push the neighbourhood back behind the type, not so much that
+   the houses stop being houses.
+   ========================================================= */
+.hero__media img {
+  filter: blur(1.4px);
+  transform: scale(1.06);
+  animation: heroZoomBlur 18s ease-out forwards;
+}
+@keyframes heroZoomBlur { to { transform: scale(1.03); } }
+@media (max-width: 767px) {
+  /* Less again on the portrait crop: it is physically smaller on screen, so
+     the same radius reads as twice as soft. */
+  .hero__media img { filter: blur(1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__media img { animation: none; transform: scale(1.03); }
+}

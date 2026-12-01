@@ -28,7 +28,7 @@
   <!-- Seasonal layer — delete this one line to take the site back to its
        year-round look. Nothing in styles.css was changed.
        (assets/css/halloween.css is kept for next October.) -->
-  <link rel="stylesheet" href="assets/css/thanksgiving.css">
+  <link rel="stylesheet" href="assets/css/christmas.css">
   <!-- Registration gate. Remove this link and the register-gate.js script
        below to take the gate off the site entirely. -->
   <link rel="stylesheet" href="assets/css/register-gate.css">
@@ -127,18 +127,28 @@
           <span class="season season--g"></span>
           <span class="season season--h"></span>
           <span class="season season--i"></span>
+          <span class="season season--j"></span>
+          <span class="season season--k"></span>
+          <span class="season season--l"></span>
+          <span class="season season--m"></span>
+          <span class="season season--n"></span>
+          <!-- Santa crosses the hero once every 20s. Two pieces so the arm
+               can wave on its own clock while the rig travels. -->
+          <div class="santa">
+            <span class="santa__rig"></span>
+            <span class="santa__arm"></span>
+          </div>
         </div>
         <div class="hero__announce">
           <h1 id="hero-title" class="display">
             <span class="display__line hero__headline">Every Great Move <br class="hero__brk">Begins with a Strategy.</span>
-            <span class="display__line hero__invite">Rooted in Real Estate.</span>
           </h1>
         </div>
         <div class="hero__actions">
           <!-- data-gate-listings: register-gate.js intercepts this click and
                asks for details first. Registered visitors follow it straight
                through, and so does everyone if the gate is switched off. -->
-          <a class="cta cta--gold" href="https://www.utahrealestate.com/" data-gate-listings
+          <a class="cta cta--beacon cta--view" href="https://www.utahrealestate.com/" data-gate-listings
              target="_blank" rel="noopener noreferrer">
             <svg class="cta__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.1 12 4l9 7.1"/><path d="M5.8 9.5V20h12.4V9.5"/><path d="M10 20v-5.4h4V20"/></svg><span class="cta__label">View Properties<span class="sr-only"> (opens in a new tab)</span></span><svg class="cta__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12.5 6.2 18.8 12l-6.3 5.8"/></svg>
           </a>
@@ -146,8 +156,8 @@
                app.js which one was clicked so the message box arrives already
                saying what they came for — the Apps Script only reads the four
                known fields, so the message IS how the intent reaches Jonathan. -->
-          <a class="cta cta--ghost" href="sell.html" data-contact-intent="sell"><svg class="cta__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.3 13 20.9a1.75 1.75 0 0 1-2.5 0L3.1 13.5V4.6A1.5 1.5 0 0 1 4.6 3.1h8.9z"/><circle cx="8.1" cy="8.1" r="1.4"/></svg><span class="cta__label">Sell Your Home</span><svg class="cta__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12.5 6.2 18.8 12l-6.3 5.8"/></svg></a>
-          <a class="cta cta--ghost" href="#contact" data-contact-intent="join"><img class="cta__mark cta__mark--logo" src="assets/images/growv-mark-gold.png" alt="" width="128" height="128" decoding="async"><span class="cta__label">Join GROWV</span><svg class="cta__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12.5 6.2 18.8 12l-6.3 5.8"/></svg></a>
+          <a class="cta cta--beacon cta--sell" href="sell.html" data-contact-intent="sell"><svg class="cta__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.3 13 20.9a1.75 1.75 0 0 1-2.5 0L3.1 13.5V4.6A1.5 1.5 0 0 1 4.6 3.1h8.9z"/><circle cx="8.1" cy="8.1" r="1.4"/></svg><span class="cta__label">Sell Your Home</span><svg class="cta__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12.5 6.2 18.8 12l-6.3 5.8"/></svg></a>
+          <a class="cta cta--beacon cta--join" href="#contact" data-contact-intent="join"><img class="cta__mark cta__mark--logo" src="assets/images/growv-mark-gold.png" alt="" width="128" height="128" decoding="async"><span class="cta__label">Join GROWV</span><svg class="cta__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12.5 6.2 18.8 12l-6.3 5.8"/></svg></a>
         </div>
       </div>
 
