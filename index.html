@@ -120,18 +120,9 @@
         <div class="season-scene" aria-hidden="true">
           <span class="season season--a"></span>
           <span class="season season--b"></span>
-          <span class="season season--c"></span>
           <span class="season season--d"></span>
-          <span class="season season--e"></span>
-          <span class="season season--f"></span>
           <span class="season season--g"></span>
           <span class="season season--h"></span>
-          <span class="season season--i"></span>
-          <span class="season season--j"></span>
-          <span class="season season--k"></span>
-          <span class="season season--l"></span>
-          <span class="season season--m"></span>
-          <span class="season season--n"></span>
           <!-- Santa crosses the hero once every 20s. Two pieces so the arm
                can wave on its own clock while the rig travels. -->
           <div class="santa">
@@ -144,12 +135,10 @@
           <span class="present present--1"></span>
           <span class="present present--2"></span>
           <span class="present present--3"></span>
-          <!-- Stands on the word while the sleigh is parked. -->
-          <span class="shoveler" aria-hidden="true"><i class="shoveler__body"></i><i class="shoveler__puff"></i></span>
         </div>
         <div class="hero__announce">
           <h1 id="hero-title" class="display">
-            <span class="display__line hero__headline">Every Great <span class="snowword" id="snowWord">Move</span> <br class="hero__brk">Begins with a Strategy.</span>
+            <span class="display__line hero__headline">Every Great Move <br class="hero__brk">Begins with a Strategy.</span>
           </h1>
         </div>
         <div class="hero__actions">
@@ -180,6 +169,19 @@
 
     <!-- ===================== AGENTS / TEAM ===================== -->
     <section class="section section--ink section--ink-soft" id="team" aria-labelledby="team-title">
+      <!-- Seasonal. Snow falling over the agents, and the decor that used to
+           crowd the hero. Both are aria-hidden and render nothing once the
+           Christmas stylesheet is removed. -->
+      <div class="snowfall" aria-hidden="true"></div>
+      <div class="season-scene season-scene--team" aria-hidden="true">
+        <span class="season season--c"></span>
+        <span class="season season--e"></span>
+        <span class="season season--f"></span>
+        <span class="season season--i"></span>
+        <span class="season season--j"></span>
+        <span class="season season--k"></span>
+        <span class="season season--l"></span>
+      </div>
       <div class="container">
         <header class="section-head reveal" data-reveal>
           <p class="eyebrow eyebrow--gold">The Team</p>
@@ -714,8 +716,5 @@
   <script src="assets/js/analytics.js" defer></script>
   <script src="assets/js/app.js" defer></script>
   <script src="assets/js/register-gate.js" defer></script>
-  <!-- Seasonal. Measures the headline word so the sleigh can park on it;
-       remove this line with the Christmas stylesheet. -->
-  <script src="assets/js/santa-stop.js" defer></script>
 </body>
 </html>
