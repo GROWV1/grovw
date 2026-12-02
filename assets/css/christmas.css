@@ -205,45 +205,145 @@
   94%   {transform:rotate(-4deg)}
 }
 
-/* ---- Santa ----
-   One lap every 20s: about seven seconds crossing, then thirteen off stage.
-   He is two elements, not one, because the rig is travelling and the arm is
-   waving and those are different clocks — a single image could only ever do
-   one of the two. The arm is positioned in the rig's own coordinate space
-   (the rig's viewBox is 230x120, Santa's shoulder sits at 60,46) and pivots
-   on the shoulder, so it stays attached at any size. */
+/* =========================================================
+   Santa's round trip
+   ---------------------------------------------------------
+   One 48s cycle, two crossings at two different heights, and a stop in the
+   middle of the first one:
+
+     0 - 9%    flies in from the left and parks on the word "Move"
+     9 - 30%   parked; Santa is off the sleigh shovelling it clear
+     30 - 45%  back aboard, away to the right
+     51 - 70%  returns low over the neighbourhood, mirrored
+     70 - 100% off stage
+
+   Where "Move" is cannot be known in CSS — the headline is fluid type in a
+   centred column, so the word moves with the viewport. santa-stop.js
+   measures it and publishes --park-x / --park-y / --low-y; every one of them
+   has a fallback here, so the sequence still runs if that script is removed,
+   just parked at a guess.
+
+   The sleigh and the man are separate layers for one reason: he has to be
+   able to get out of it. The rig artwork no longer contains him.
+   ========================================================= */
 .santa{
-  /* The strip between the header and the headline is the only full-width
-     band the hero keeps clear, so that is the flight path — and it is where
-     a sleigh belongs anyway. It is about 84px deep at 1280, which is what
-     caps his size: any bigger and he clips the top of the title. z-index
-     puts him in front of the hanging decor he passes. */
   position:absolute;top:0;left:0;z-index:2;
   width:clamp(118px,12vw,185px);aspect-ratio:230/120;
   pointer-events:none;opacity:0;
-  animation:santa-fly 20s linear infinite 4s;
+  animation:santa-tour 48s linear infinite 4s;
 }
-.santa__rig,.santa__arm{position:absolute;display:block;background-repeat:no-repeat;
+.santa__rig,.santa__arm,.santa__man{position:absolute;display:block;background-repeat:no-repeat;
                         background-size:contain;background-position:center}
-.santa__rig{inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20230%20120'%3E%20%3Cpath%20d='M106%2066Q130%2054%20150%2060'%20stroke='%23D8B87A'%20stroke-width='2.8'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cellipse%20cx='176'%20cy='64'%20rx='25'%20ry='14'%20fill='%238A5A32'/%3E%20%3Cpath%20d='M160%2076l-5%2018M172%2078l-3%2018M186%2078l4%2018M196%2074l7%2017'%20stroke='%237B4F2B'%20stroke-width='7'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M152%2058q-10-6-17-1'%20stroke='%238A5A32'%20stroke-width='4'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cellipse%20cx='204'%20cy='47'%20rx='12'%20ry='9.5'%20transform='rotate(-14%20204%2047)'%20fill='%239B663A'/%3E%20%3Cpath%20d='M199%2038l-7-13M199%2038l1-14M209%2036l8-12M209%2036l0-14'%20stroke='%236E4524'%20stroke-width='3.2'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M196%2056q8%205%2016%200'%20stroke='%23D8B87A'%20stroke-width='2.6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='215'%20cy='50'%20r='4.4'%20fill='%23E84634'/%3E%20%3Ccircle%20cx='206'%20cy='44'%20r='1.7'%20fill='%232A1B0E'/%3E%20%3Cpath%20d='M16%2094h90'%20stroke='%23E3C169'%20stroke-width='5'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M106%2094q11%200%2013-10'%20stroke='%23E3C169'%20stroke-width='5'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M22%2088V68q0-7%207-7h60q8%200%2010%208l5%2019z'%20fill='%23A01C14'/%3E%20%3Cpath%20d='M26%2046q-3-20%2013-20t13%2020z'%20fill='%231E6B3C'/%3E%20%3Cpath%20d='M34%2026q5-5%2010%200'%20stroke='%23E3C169'%20stroke-width='2.6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Crect%20x='20'%20y='62'%20width='84'%20height='6'%20rx='3'%20fill='%23E3C169'/%3E%20%3Cpath%20d='M60%2062V46q0-10%2010-10t10%2010v16z'%20fill='%23C8201A'/%3E%20%3Crect%20x='57'%20y='57'%20width='26'%20height='6'%20rx='3'%20fill='%23241F1C'/%3E%20%3Cpath%20d='M80%2050q12%204%2022%2012'%20stroke='%23C8201A'%20stroke-width='6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='70'%20cy='31'%20r='10'%20fill='%23F3C9A8'/%3E%20%3Cpath%20d='M61%2033q9%2014%2018%200q2%208-9%209t-9-9z'%20fill='%23FFFFFF'/%3E%20%3Cpath%20d='M60%2025q10-11%2021%200z'%20fill='%23C8201A'/%3E%20%3Cpath%20d='M59%2024h23'%20stroke='%23FFFFFF'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='83'%20cy='21'%20r='3.4'%20fill='%23FFFFFF'/%3E%20%3Ccircle%20cx='67'%20cy='30'%20r='1.5'%20fill='%232A1B0E'/%3E%3Ccircle%20cx='74'%20cy='30'%20r='1.5'%20fill='%232A1B0E'/%3E%20%3C/svg%3E")}
+.santa__rig{inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20230%20120'%3E%20%3Cpath%20d='M106%2066Q130%2054%20150%2060'%20stroke='%23D8B87A'%20stroke-width='2.8'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cellipse%20cx='176'%20cy='64'%20rx='25'%20ry='14'%20fill='%238A5A32'/%3E%20%3Cpath%20d='M160%2076l-5%2018M172%2078l-3%2018M186%2078l4%2018M196%2074l7%2017'%20stroke='%237B4F2B'%20stroke-width='7'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M152%2058q-10-6-17-1'%20stroke='%238A5A32'%20stroke-width='4'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cellipse%20cx='204'%20cy='47'%20rx='12'%20ry='9.5'%20transform='rotate(-14%20204%2047)'%20fill='%239B663A'/%3E%20%3Cpath%20d='M199%2038l-7-13M199%2038l1-14M209%2036l8-12M209%2036l0-14'%20stroke='%236E4524'%20stroke-width='3.2'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M196%2056q8%205%2016%200'%20stroke='%23D8B87A'%20stroke-width='2.6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='215'%20cy='50'%20r='4.4'%20fill='%23E84634'/%3E%20%3Ccircle%20cx='206'%20cy='44'%20r='1.7'%20fill='%232A1B0E'/%3E%20%3Cpath%20d='M16%2094h90'%20stroke='%23E3C169'%20stroke-width='5'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M106%2094q11%200%2013-10'%20stroke='%23E3C169'%20stroke-width='5'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M22%2088V68q0-7%207-7h60q8%200%2010%208l5%2019z'%20fill='%23A01C14'/%3E%20%3Cpath%20d='M26%2046q-3-20%2013-20t13%2020z'%20fill='%231E6B3C'/%3E%20%3Cpath%20d='M34%2026q5-5%2010%200'%20stroke='%23E3C169'%20stroke-width='2.6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Crect%20x='20'%20y='62'%20width='84'%20height='6'%20rx='3'%20fill='%23E3C169'/%3E%20%3C/svg%3E")}
+/* The seated man, boxed to where he sits in the sleigh's own viewBox
+   (x 54-106, y 14-66 of 230x120). */
+.santa__man{
+  left:23.5%;top:11.7%;width:22.6%;height:43.3%;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2052%2052'%3E%20%3Cpath%20d='M26%2036q12%204%2022%2012'%20stroke='%23C8201A'%20stroke-width='6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M6%2048V32q0-10%2010-10t10%2010v16z'%20fill='%23C8201A'/%3E%20%3Crect%20x='3'%20y='43'%20width='26'%20height='6'%20rx='3'%20fill='%23241F1C'/%3E%20%3Ccircle%20cx='16'%20cy='17'%20r='10'%20fill='%23F3C9A8'/%3E%20%3Cpath%20d='M7%2019q9%2014%2018%200q2%208-9%209t-9-9z'%20fill='%23FFFFFF'/%3E%20%3Cpath%20d='M6%2011q10-11%2021%200z'%20fill='%23C8201A'/%3E%20%3Cpath%20d='M5%2010h23'%20stroke='%23FFFFFF'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='29'%20cy='7'%20r='3.4'%20fill='%23FFFFFF'/%3E%20%3Ccircle%20cx='13'%20cy='16'%20r='1.5'%20fill='%232A1B0E'/%3E%3Ccircle%20cx='20'%20cy='16'%20r='1.5'%20fill='%232A1B0E'/%3E%20%3C/svg%3E");
+  animation:man-aboard 48s linear infinite 4s;
+}
 .santa__arm{
   left:22.6%;top:-3.3%;width:17.4%;height:46.7%;
   background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2056'%3E%20%3Cpath%20d='M8%2050Q10%2026%2020%2013'%20stroke='%23C8201A'%20stroke-width='9'%20fill='none'%20stroke-linecap='round'/%3E%20%3Crect%20x='12'%20y='17'%20width='15'%20height='5.5'%20rx='2.75'%20transform='rotate(-36%2019%2020)'%20fill='%23FFFFFF'/%3E%20%3Ccircle%20cx='22'%20cy='10'%20r='6.6'%20fill='%23FFFFFF'/%3E%20%3C/svg%3E");
   transform-origin:20% 89%;
-  animation:santa-wave .46s ease-in-out infinite alternate;
+  animation:santa-wave .46s ease-in-out infinite alternate,
+            man-aboard 48s linear infinite 4s;
 }
-@keyframes santa-fly{
-  0%   {transform:translate3d(-34vw,0,0) rotate(-1.5deg);opacity:0}
-  3%   {opacity:1}
-  12%  {transform:translate3d(16vw,-12px,0) rotate(1.5deg)}
-  24%  {transform:translate3d(72vw,6px,0) rotate(-1deg)}
-  32%  {opacity:1}
-  36%  {transform:translate3d(136vw,-6px,0) rotate(1deg);opacity:0}
-  100% {transform:translate3d(136vw,-6px,0);opacity:0}
+/* He is in the sleigh except while he is out shovelling. */
+@keyframes man-aboard{
+  0%,10.5%{opacity:1}
+  11.5%,28.5%{opacity:0}
+  29.5%,100%{opacity:1}
+}
+@keyframes santa-tour{
+  0%    {transform:translate3d(-36vw,calc(var(--park-y,150px) - 70px),0) scaleX(1);opacity:0;
+         animation-timing-function:ease-out}
+  1.5%  {opacity:1}
+  9%    {transform:translate3d(var(--park-x,38vw),var(--park-y,150px),0) scaleX(1);opacity:1;
+         animation-timing-function:linear}
+  30%   {transform:translate3d(var(--park-x,38vw),var(--park-y,150px),0) scaleX(1);opacity:1;
+         animation-timing-function:ease-in}
+  45%   {transform:translate3d(140vw,calc(var(--park-y,150px) - 40px),0) scaleX(1);opacity:1}
+  46%   {opacity:0}
+  /* Turns round off stage: scaleX through zero folds the sleigh in half, so
+     it must happen where nobody can see it. */
+  51%   {transform:translate3d(140vw,var(--low-y,330px),0) scaleX(-1);opacity:0}
+  53%   {opacity:1}
+  69%   {transform:translate3d(-36vw,calc(var(--low-y,330px) + 16px),0) scaleX(-1);opacity:1}
+  70.5% {opacity:0}
+  100%  {transform:translate3d(-36vw,calc(var(--low-y,330px) + 16px),0) scaleX(-1);opacity:0}
 }
 @keyframes santa-wave{
   from{transform:rotate(-14deg)}
   to  {transform:rotate(24deg)}
+}
+
+/* ---- The shoveller ----
+   Stands on the word, sized and placed off the word's own measured box so
+   he scales with the headline. Two clocks again: one slow one fades him in
+   and out with the stop, a fast one works the shovel. */
+.shoveler{
+  position:absolute;z-index:3;pointer-events:none;opacity:0;
+  /* --word-h is the line box, which is taller than the letters; 0.95 of it
+     lands him about the height of the sleigh rather than towering over it.
+     He stands a third of the way along the word, in front of the sleigh
+     parked behind him. */
+  left:calc(var(--word-x,40%) + var(--word-w,120px) * 0.30);
+  height:calc(var(--word-h,44px) * 0.95);
+  aspect-ratio:48/64;
+  top:calc(var(--word-y,170px) - var(--word-h,44px) * 0.95 + 4px);
+  animation:shov-show 48s linear infinite 4s;
+}
+.shoveler i{position:absolute;inset:0;display:block;background-repeat:no-repeat;
+            background-size:contain;background-position:center bottom}
+.shoveler__body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2064'%3E%20%3Crect%20x='10'%20y='56'%20width='9'%20height='5'%20rx='2.4'%20fill='%23241F1C'/%3E%20%3Crect%20x='20'%20y='56'%20width='9'%20height='5'%20rx='2.4'%20fill='%23241F1C'/%3E%20%3Cpath%20d='M11%2034q0-9%209-9t9%209v24H11z'%20fill='%23C8201A'/%3E%20%3Crect%20x='10'%20y='45'%20width='20'%20height='5.5'%20fill='%23241F1C'/%3E%20%3Crect%20x='17'%20y='45'%20width='6'%20height='5.5'%20fill='%23E3C169'/%3E%20%3Cpath%20d='M26%2033l12%2014'%20stroke='%238A5A32'%20stroke-width='2.8'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M35%2043l10%205-4%208-10-5z'%20fill='%23B9C2C9'/%3E%20%3Cpath%20d='M35%2043l10%205-1%202-10-5z'%20fill='%23E2E8ED'/%3E%20%3Cpath%20d='M26%2032q6%202%2011%208'%20stroke='%23C8201A'%20stroke-width='5.5'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='20'%20cy='17'%20r='8.4'%20fill='%23F3C9A8'/%3E%20%3Cpath%20d='M12%2019q8%2012%2016%200q2%207-8%208t-8-8z'%20fill='%23FFFFFF'/%3E%20%3Cpath%20d='M12%2012q8-10%2017%200z'%20fill='%23C8201A'/%3E%20%3Cpath%20d='M11%2011h19'%20stroke='%23FFFFFF'%20stroke-width='3.4'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='31'%20cy='9'%20r='3.1'%20fill='%23FFFFFF'/%3E%20%3Ccircle%20cx='17'%20cy='16'%20r='1.4'%20fill='%232A1B0E'/%3E%3Ccircle%20cx='23'%20cy='16'%20r='1.4'%20fill='%232A1B0E'/%3E%20%3C/svg%3E");transform-origin:34% 95%;
+                animation:shov-dig 1.05s ease-in-out infinite}
+.shoveler__puff{
+  left:52%;top:46%;width:62%;height:44%;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2030'%3E%20%3Ccircle%20cx='8'%20cy='20'%20r='5'%20fill='%23FFFFFF'%20opacity='.9'/%3E%20%3Ccircle%20cx='19'%20cy='13'%20r='4'%20fill='%23FFFFFF'%20opacity='.8'/%3E%20%3Ccircle%20cx='30'%20cy='8'%20r='3'%20fill='%23FFFFFF'%20opacity='.7'/%3E%20%3Ccircle%20cx='26'%20cy='20'%20r='2.4'%20fill='%23FFFFFF'%20opacity='.65'/%3E%20%3C/svg%3E");opacity:0;
+  animation:shov-puff 1.05s ease-in-out infinite;
+}
+@keyframes shov-show{
+  0%,10.5%{opacity:0}
+  12%,27%{opacity:1}
+  28.5%,100%{opacity:0}
+}
+@keyframes shov-dig{
+  0%,100%{transform:rotate(-3deg) translateY(0)}
+  45%    {transform:rotate(11deg) translateY(2px)}
+  70%    {transform:rotate(-7deg) translateY(-1px)}
+}
+@keyframes shov-puff{
+  0%,42% {opacity:0;transform:translate3d(0,0,0) scale(.6)}
+  58%    {opacity:.85;transform:translate3d(10px,-12px,0) scale(1)}
+  82%,100%{opacity:0;transform:translate3d(20px,-20px,0) scale(1.2)}
+}
+
+/* ---- Snow on the word ----
+   A ridge sitting on the cap height of "Move", cleared left to right while
+   he works, and settling again after he has gone. clip-path is what does the
+   clearing: the snow is not fading, it is being taken away from one end. */
+.snowword{position:relative;white-space:nowrap}
+.snowword::after{
+  content:"";position:absolute;left:-2.5%;right:-2.5%;
+  /* Measured from the TOP of the inline box, not the bottom. An inline span's
+     box is the font's full ascent+descent (1.333em in Playfair), so "100%
+     minus a bit" put the ridge a dozen pixels above the letters, floating.
+     Cap height starts (ascent 1.082 - cap 0.700) = 0.382em down from the box
+     top, so 0.27em lands the snow resting on the caps with a little overlap,
+     and it scales with the headline because it is in em. */
+  top:0.30em;height:0.30em;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%2026'%20preserveAspectRatio='none'%3E%20%3Cpath%20d='M0%2026V16%20Q7%202%2016%2012%20Q28%20-2%2039%2011%20Q52%20-1%2062%2012%20Q75%200%2086%2011%20Q99%201%20108%2013%20Q114%2018%20120%2015%20V26Z'%20fill='%23F8FBFE'/%3E%20%3Cpath%20d='M0%2026V21%20Q7%2013%2016%2018%20Q28%2010%2039%2018%20Q52%2011%2062%2018%20Q75%2010%2086%2017%20Q99%2011%20108%2019%20Q114%2022%20120%2020%20V26Z'%20fill='%23DCE9F4'/%3E%20%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat;
+  pointer-events:none;
+  filter:drop-shadow(0 1px 2px rgba(8,16,12,.45));
+  animation:snow-clear 48s linear infinite 4s;
+}
+@keyframes snow-clear{
+  0%,12%  {clip-path:inset(0 0 0 0%);opacity:1}
+  26%     {clip-path:inset(0 0 0 100%);opacity:1}
+  27%     {clip-path:inset(0 0 0 100%);opacity:0}
+  84%     {clip-path:inset(0 0 0 0%);opacity:0}
+  92%,100%{clip-path:inset(0 0 0 0%);opacity:1}
 }
 
 /* ---- Wide screens ---- */
@@ -256,15 +356,54 @@
   .season--l,.season--m,.season--n{display:none}
   .season--k{right:2%;width:clamp(32px,3.4vw,46px)}
 }
-/* ---- Phones: only the band below the buttons is clear ---- */
+/* ---- Phones and small tablets ----
+   The stop needs room the hero does not have here, and a 40px-wide Santa
+   standing on a wrapped headline reads as a smudge. Below 900px he simply
+   flies past twice, which is what he did before. */
 @media (max-width:899px){
   .season--j,.season--k,.season--l,.season--m,.season--n{display:none}
-  /* Santa stays — he is the one piece worth keeping on a phone — but the
-     band above the headline is shallower, so he is smaller again. */
-  .santa{top:2%;width:clamp(104px,29vw,140px)}
+  .santa{top:2%;width:clamp(104px,29vw,140px);animation-name:santa-flyby}
+  .shoveler{display:none}
+  .snowword::after{display:none}
+  .santa__man,.santa__arm{animation-name:santa-wave}
+  .santa__man{animation:none;opacity:1}
+  .present--2{display:none}
 }
-/* ---- Reduced motion: Santa is nothing but motion, so he sits this out ---- */
+@keyframes santa-flyby{
+  0%   {transform:translate3d(-36vw,0,0) scaleX(1);opacity:0}
+  1.5% {opacity:1}
+  7%   {transform:translate3d(40vw,-10px,0) scaleX(1)}
+  16%  {transform:translate3d(140vw,4px,0) scaleX(1);opacity:1}
+  17%  {opacity:0}
+  51%  {transform:translate3d(140vw,34vh,0) scaleX(-1);opacity:0}
+  53%  {opacity:1}
+  69%  {transform:translate3d(-36vw,34vh,0) scaleX(-1);opacity:1}
+  70.5%{opacity:0}
+  100% {transform:translate3d(-36vw,34vh,0) scaleX(-1);opacity:0}
+}
+
+/* ---- Reduced motion: the whole sequence is motion, so it sits this out ---- */
 @media (prefers-reduced-motion:reduce){
-  .santa{display:none}
+  .santa,.shoveler,.present{display:none}
+  .snowword::after{animation:none;opacity:1;clip-path:none}
 }
-@media print{ .santa{display:none} }
+@media print{ .santa,.shoveler,.present,.snowword::after{display:none} }
+
+/* ---- Presents ----
+   Still timed off the flight rather than a clock of their own: one drops as
+   he comes in, two as he leaves, and all three on the low return leg — in
+   reverse order, because he is going the other way. */
+.present{
+  position:absolute;top:5%;
+  width:clamp(15px,1.8vw,26px);aspect-ratio:1;
+  background-repeat:no-repeat;background-size:contain;background-position:center;
+  opacity:0;pointer-events:none;z-index:1;
+  animation-duration:48s;animation-timing-function:linear;
+  animation-iteration-count:infinite;animation-delay:4s;
+}
+.present--1{left:24%;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%20%3Crect%20x='4'%20y='19'%20width='40'%20height='25'%20rx='3'%20fill='%23C8372B'/%3E%20%3Crect%20x='3'%20y='17'%20width='42'%20height='8'%20rx='2.5'%20fill='%23A82A20'/%3E%20%3Crect%20x='20'%20y='17'%20width='8'%20height='27'%20fill='%23E3C169'/%3E%20%3Cpath%20d='M24%2017c-6-9-15-3-9%200zM24%2017c6-9%2015-3%209%200z'%20fill='%23E3C169'/%3E%20%3C/svg%3E");animation-name:drop-1}
+.present--2{left:58%;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%20%3Crect%20x='4'%20y='19'%20width='40'%20height='25'%20rx='3'%20fill='%231E6B3C'/%3E%20%3Crect%20x='3'%20y='17'%20width='42'%20height='8'%20rx='2.5'%20fill='%2315522D'/%3E%20%3Crect%20x='20'%20y='17'%20width='8'%20height='27'%20fill='%23E3C169'/%3E%20%3Cpath%20d='M24%2017c-6-9-15-3-9%200zM24%2017c6-9%2015-3%209%200z'%20fill='%23E3C169'/%3E%20%3C/svg%3E");animation-name:drop-2}
+.present--3{left:90%;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%20%3Crect%20x='4'%20y='19'%20width='40'%20height='25'%20rx='3'%20fill='%23E3C169'/%3E%20%3Crect%20x='3'%20y='17'%20width='42'%20height='8'%20rx='2.5'%20fill='%23C8A451'/%3E%20%3Crect%20x='20'%20y='17'%20width='8'%20height='27'%20fill='%23C8372B'/%3E%20%3Cpath%20d='M24%2017c-6-9-15-3-9%200zM24%2017c6-9%2015-3%209%200z'%20fill='%23C8372B'/%3E%20%3C/svg%3E");animation-name:drop-3}
+@keyframes drop-1{0%,6.40%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}6.60%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}10.90%{opacity:1}12.00%{opacity:0;transform:translate3d(7px,54vh,0) rotate(335deg)}12.20%,62.30%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}62.50%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}66.80%{opacity:1}67.90%{opacity:0;transform:translate3d(-7px,54vh,0) rotate(-335deg)}68.10%,100%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}}
+@keyframes drop-2{0%,38.90%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}39.10%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}43.40%{opacity:1}44.50%{opacity:0;transform:translate3d(7px,54vh,0) rotate(335deg)}44.70%,59.10%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}59.30%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}63.60%{opacity:1}64.70%{opacity:0;transform:translate3d(-7px,54vh,0) rotate(-335deg)}64.90%,100%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}}
+@keyframes drop-3{0%,41.80%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}42.00%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}46.30%{opacity:1}47.40%{opacity:0;transform:translate3d(7px,54vh,0) rotate(335deg)}47.60%,56.10%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}56.30%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}60.60%{opacity:1}61.70%{opacity:0;transform:translate3d(-7px,54vh,0) rotate(-335deg)}61.90%,100%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}}

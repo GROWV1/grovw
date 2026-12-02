@@ -683,10 +683,16 @@ html.is-nav-open .site-header {
   padding: 1.05em 1.1em 1.05em 1.15em;
   text-align: left;
 }
-/* Inter, like every other button on the site. The labels are held to one
-   line so the three boxes stay the same height whatever goes in them. */
+/* The display serif, the same face as the gate's "Before you go further" —
+   Playfair at 400 there, but a button label is a fifth of that size, so it
+   takes 600 and a touch more size to hold its weight against the gold. The
+   labels stay on one line so the boxes keep matching heights. */
 .hero__content--center .hero__actions .cta__label {
   flex: 1 1 auto; min-width: 0; white-space: nowrap;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1.04rem;
+  letter-spacing: 0.004em;
 }
 .cta__go {
   width: 1.05em; height: 1.05em; flex: 0 0 auto;
@@ -1549,136 +1555,236 @@ button.agent__cover {
 @media print { .es-badge { display: none; } }
 
 /* =========================================================
-   Hero CTAs — signal colours and the beacon sweep
+   Hero CTAs — gold-bezel pills
    ---------------------------------------------------------
-   The three hero buttons stopped being glass. Each one now carries its own
-   solid signal colour and a sweep of three light lines that crosses it left
-   to right, so the row reads as three live controls rather than three links.
+   Three glass pills in a polished gold frame: dark brown, light grey, dark
+   olive. Built in CSS rather than as images, so they stay sharp at any size
+   and the labels remain real text.
 
-   Every fill was chosen against white type at this size (15px/600, which is
-   NOT large text, so it needs 4.5:1, not 3:1):
-     red   #5E0D09 -> 13.66:1
-     olive #2B3414 -> 13.09:1
-     navy  #0A1A2E -> 17.50:1
-   Deep on purpose: the laser is the only light on the button, and a light
-   source only reads as one against something dark.
+   The bezel is a second background layer. One element can carry several
+   backgrounds with DIFFERENT clips, so the fill is clipped to the padding
+   box while the gold ramp is clipped to the border box — the 3px transparent
+   border becomes the frame. Layers paint first-listed-on-top, which is why
+   the two specular glints sit above the gold and the fill sits below it.
+
+   Label contrast, all comfortably past the 4.5:1 those 15px labels need:
+     brown  #6A4520-#2A1A0A on white      10.2-16.3:1
+     olive  #4A5A26-#232B10 on white      10.4-14.2:1
+     grey   #EFEEE9-#A9A8A1 on ink #241F1C 7.8-12.7:1
+   The grey pill is the reason its label is dark: white type on a light
+   silver face lands near 1.5:1, which is unreadable at any size.
    ========================================================= */
 .hero__actions .cta--view,
 .hero__actions .cta--sell,
 .hero__actions .cta--join {
-  --cta-fg: #fff;
-  /* Solid fills, so the glass sampling behind them is no longer doing work. */
+  /* The polished ramp: shadowed gold, two bright passes, a dark turn at the
+     waist. Metal reads as metal because the value swings, not because it is
+     yellow. */
+  --bezel: linear-gradient(140deg,
+    #6B4C16 0%, #BE9639 9%, #F2E0AC 18%, #FFF9E8 24%,
+    #D9B463 34%, #8A6823 46%, #AF8A30 56%, #EBD79C 68%,
+    #FFF6DD 76%, #C9A144 87%, #7A5819 100%);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-image:
+    radial-gradient(circle at 4.5% 20%, rgba(255,255,255,0.95) 0 1.4px, rgba(255,255,255,0) 3px),
+    radial-gradient(circle at 95.5% 80%, rgba(255,255,255,0.8) 0 1.1px, rgba(255,255,255,0) 2.6px),
+    linear-gradient(168deg, var(--pill-a) 0%, var(--pill-b) 54%, var(--pill-c) 100%),
+    var(--bezel);
+  background-origin: border-box;
+  background-clip: border-box, border-box, padding-box, border-box;
+  background-color: transparent;
+  box-shadow:
+    0 10px 26px -10px rgba(8,16,12,0.75),
+    0 2px 6px rgba(8,16,12,0.34);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   font-weight: 650;
 }
-.hero__actions .cta--view { --cta-bg: #5E0D09; --cta-border: #5E0D09; }
-.hero__actions .cta--view:hover,
-.hero__actions .cta--view:focus-visible { --cta-bg: #7C120C; --cta-border: #7C120C; }
+.hero__actions .cta--view { --pill-a:#6A4520; --pill-b:#452B13; --pill-c:#2A1A0A; --cta-fg:#fff; }
+.hero__actions .cta--sell { --pill-a:#EFEEE9; --pill-b:#CFCEC8; --pill-c:#A9A8A1; --cta-fg:#241F1C; }
+.hero__actions .cta--join { --pill-a:#4A5A26; --pill-b:#36401B; --pill-c:#232B10; --cta-fg:#fff; }
 
-.hero__actions .cta--sell { --cta-bg: #2B3414; --cta-border: #2B3414; }
-.hero__actions .cta--sell:hover,
-.hero__actions .cta--sell:focus-visible { --cta-bg: #3B481B; --cta-border: #3B481B; }
-
-.hero__actions .cta--join { --cta-bg: #0A1A2E; --cta-border: #0A1A2E; }
-.hero__actions .cta--join:hover,
-.hero__actions .cta--join:focus-visible { --cta-bg: #12283F; --cta-border: #12283F; }
-
-/* Each fill casts its own colour in the shadow rather than a generic grey —
-   the detail that stops a flat fill reading as a default button. */
-.hero__actions .cta--view {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22),
-              0 2px 6px rgba(50,10,8,0.45),
-              0 16px 34px -14px rgba(70,14,10,0.9);
-}
-.hero__actions .cta--sell {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22),
-              0 2px 6px rgba(22,28,10,0.45),
-              0 16px 34px -14px rgba(28,34,12,0.9);
-}
-.hero__actions .cta--join {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18),
-              0 2px 6px rgba(8,20,40,0.42),
-              0 16px 34px -14px rgba(10,26,52,0.9);
+/* Hover lifts the fill a step rather than changing hue — a gold-framed pill
+   that changes colour under the cursor stops looking like one object. */
+.hero__actions .cta--view:hover,.hero__actions .cta--view:focus-visible { --pill-a:#7E5427; --pill-b:#553619; --pill-c:#36220D; }
+.hero__actions .cta--sell:hover,.hero__actions .cta--sell:focus-visible { --pill-a:#FBFAF6; --pill-b:#E0DFD9; --pill-c:#BDBCB4; }
+.hero__actions .cta--join:hover,.hero__actions .cta--join:focus-visible { --pill-a:#5A6D2E; --pill-b:#435020; --pill-c:#2E3815; }
+.hero__actions .cta:hover,
+.hero__actions .cta:focus-visible {
+  box-shadow:
+    0 16px 34px -12px rgba(8,16,12,0.8),
+    0 3px 8px rgba(8,16,12,0.38);
 }
 
-/* ---- The laser ----
-   A single point of light runs the perimeter of each button, trailing a tail
-   behind it and blooming slightly as it goes — a laser tracing the edge
-   rather than anything flashing on and off.
+/* Pills want their ends to breathe; the 4px-radius padding left them looking
+   pinched against the curve. */
+.hero__content--center .hero__actions .cta { padding: 1em 1.5em 1em 1.35em; }
 
-   How it is built: one pseudo-element sits a hair outside the button holding
-   a conic gradient. Rotating the ELEMENT would rotate its box and its corner
-   radius with it, so instead the gradient's own start angle is animated —
-   which needs --laser-angle registered through @property, because an unknown
-   custom property is just a string to the animation engine and strings do
-   not interpolate. Two masks then cancel everything but a 1.6px ring, so the
-   light is confined to the edge. drop-shadow is what gives it the bloom: a
-   box-shadow would halo the whole rectangle, while drop-shadow follows the
-   masked shape and therefore follows the beam.
+/* ---- Gloss ----
+   The convex highlight across the top of the face. Absolutely positioned
+   pseudo-elements resolve against the PADDING box, so this lands inside the
+   bezel without needing to know the border width. */
+.cta--beacon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(177deg,
+    rgba(255,255,255,0.30) 0%,
+    rgba(255,255,255,0.13) 38%,
+    rgba(255,255,255,0.02) 56%,
+    rgba(255,255,255,0) 64%);
+}
+/* The grey face is already light, so the same sheen would only wash it out. */
+.cta--sell::before { background: linear-gradient(177deg,
+    rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.18) 40%, rgba(255,255,255,0) 62%); }
 
-   Where @property is unsupported the angle holds at 0deg and the ring shows
-   one still highlight at the top edge. Static, not broken.
+/* ---- Sparkles ----
+   Points of light that pop at scattered spots on the gold frame, the way a
+   polished edge catches a light source as you move past it. Replaces the
+   sweeping glint.
 
-   Join GROWV has no laser at all — see below. */
-@property --laser-angle {
+   Six separate elements rather than one animated layer, because a single
+   element means a single clock and the whole effect depends on them firing
+   independently. Each spark is a four-point star: a bright core on the
+   element itself, with a horizontal and a vertical needle on its two
+   pseudo-elements.
+
+   The wrapper insets by -3px so it covers the BORDER box — the sparks need
+   to land on the gold, not inside the glass. Durations are non-divisible and
+   each button multiplies them by its own factor, so no two sparks on the
+   page ever settle into a pattern.
+
+   Pacing: long cycles with a short flash in each. The goal is a frame that
+   catches the light now and then, not one that is always twinkling — so a
+   spark is dark for about 95% of its cycle, and the cycles run 7-11s rather
+   than 2-3s. */
+.cta__sparks {
+  position: absolute;
+  inset: -3px;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.cta__sparks i {
+  position: absolute;
+  width: var(--spark-size, 11px);
+  aspect-ratio: 1;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.95) 0 16%, rgba(255,245,205,0) 55%);
+  animation-name: spark;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+.cta__sparks i::before,
+.cta__sparks i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+    #FFFEF6 0%, rgba(255,243,198,0.85) 38%, rgba(255,232,165,0) 100%);
+}
+.cta__sparks i::before { width: 100%; height: 13%; }
+.cta__sparks i::after  { width: 13%; height: 100%; }
+
+/* The pop occupies the first ~5% of each cycle and the rest is darkness.
+   That ratio is what keeps this from reading as a constant twinkle: at these
+   durations a given spark is lit for roughly four tenths of a second once
+   every eight to eleven seconds. */
+@keyframes spark {
+  0%          { opacity: 0; transform: translate(-50%,-50%) scale(0.12) rotate(0deg); }
+  1.8%        { opacity: 1; transform: translate(-50%,-50%) scale(0.92) rotate(16deg); }
+  5.2%        { opacity: 0; transform: translate(-50%,-50%) scale(0.26) rotate(34deg); }
+  5.6%, 100%  { opacity: 0; transform: translate(-50%,-50%) scale(0.12) rotate(0deg); }
+}
+
+/* Scattered round the frame — top edge, bottom edge, and both rounded caps. */
+.cta__sparks i:nth-child(1) { left: 9%;  top: 5%;  animation-duration: calc(var(--spark-k,1) *  7.3s); animation-delay: 0s;   }
+.cta__sparks i:nth-child(2) { left: 38%; top: 95%; animation-duration: calc(var(--spark-k,1) *  9.1s); animation-delay: 2.4s; }
+.cta__sparks i:nth-child(3) { left: 67%; top: 4%;  animation-duration: calc(var(--spark-k,1) *  8.2s); animation-delay: 5.1s; }
+.cta__sparks i:nth-child(4) { left: 93%; top: 74%; animation-duration: calc(var(--spark-k,1) * 11.3s); animation-delay: 1.3s; }
+.cta__sparks i:nth-child(5) { left: 3%;  top: 66%; animation-duration: calc(var(--spark-k,1) *  9.7s); animation-delay: 6.8s; }
+.cta__sparks i:nth-child(6) { left: 56%; top: 96%; animation-duration: calc(var(--spark-k,1) * 10.6s); animation-delay: 3.7s; }
+
+/* A different multiplier per button, so the two never fire together. */
+.cta--view { --spark-k: 1;    }
+.cta--sell { --spark-k: 1.19; }
+
+/* Join GROWV is the quiet third choice: half the sparks, smaller, dimmer and
+   at roughly half the rate. */
+.cta--join { --spark-k: 1.6; --spark-size: 9px; }
+.cta--join .cta__sparks { opacity: 0.55; }
+.cta--join .cta__sparks i:nth-child(4),
+.cta--join .cta__sparks i:nth-child(5),
+.cta--join .cta__sparks i:nth-child(6) { display: none; }
+
+/* ---- Hover trace ----
+   A gold light that runs the frame while the cursor is on the button. It is
+   invisible at rest on purpose — a ring turning all the time is exactly the
+   constant motion the sparkles were slowed down to avoid — and it moves at
+   0.85s a lap under the cursor, roughly four times the resting pace it would
+   have had.
+
+   Same construction as the frame itself: a conic gradient whose START ANGLE
+   animates (rotating the element would rotate its corner radius too), masked
+   down to a 2px ring so only the edge lights. --trace-angle has to be
+   registered, or the animation engine treats it as a string and strings do
+   not interpolate. */
+@property --trace-angle {
   syntax: '<angle>';
   initial-value: 0deg;
   inherits: false;
 }
-.cta--beacon::before {
+.cta--beacon::after {
   content: "";
   position: absolute;
-  inset: -1px;
-  z-index: -1;
+  inset: -3px;
+  z-index: 3;
   border-radius: inherit;
   padding: 2px;
   pointer-events: none;
-  /* Most of the ring is dark; the light lives in the last ~30% of the sweep,
-     building from the tail to a hot point at the head. */
-  background: conic-gradient(from var(--laser-angle),
-    transparent 0 54%,
-    var(--laser-tail) 66%,
-    var(--laser) 78%,
-    var(--laser-hot) 84%,
-    var(--laser) 90%,
-    transparent 96% 100%);
+  background: conic-gradient(from var(--trace-angle),
+    transparent 0 64%,
+    rgba(255,226,150,0.22) 74%,
+    #FFE7AF 83%,
+    #FFFBEC 87.5%,
+    #FFE7AF 92%,
+    transparent 97% 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
           mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  /* blur() softens the beam itself; drop-shadow() throws the bloom. Run in
-     that order the bloom is cast from the already-soft shape, which is what
-     makes it read as light in air rather than a lit outline. */
-  filter: blur(1.4px) drop-shadow(0 0 10px var(--laser-glow));
-  opacity: 0.62;
-  animation: laserTrace var(--laser-dur, 2.4s) linear infinite;
+  filter: drop-shadow(0 0 5px rgba(255,205,110,0.75));
+  opacity: 0;
+  transition: opacity .18s var(--ease-out);
+  animation: ctaTrace 3.4s linear infinite;
 }
-@keyframes laserTrace { to { --laser-angle: 360deg; } }
+.cta--beacon:hover::after,
+.cta--beacon:focus-visible::after {
+  opacity: 1;
+  animation-duration: 0.85s;
+}
+@keyframes ctaTrace { to { --trace-angle: 360deg; } }
 
-/* Each laser is a brighter member of its own button's family, so the light
-   reads as that button lighting up rather than a white beam laid over it.
-   The durations are non-divisible, so the three heads never line up. */
-.cta--view {
-  --laser: #F4604A; --laser-hot: #FFC9BC; --laser-tail: rgba(255,106,82,0.25);
-  --laser-glow: rgba(255,96,74,0.55); --laser-dur: 2.6s;
-}
-.cta--sell {
-  --laser: #AEC755; --laser-hot: #E2EEB0; --laser-tail: rgba(187,212,94,0.25);
-  --laser-glow: rgba(176,205,80,0.5);  --laser-dur: 3.3s;
-}
-/* Join GROWV carries no laser. It is the third choice, and three lit buttons
-   is no hierarchy at all — the two that are lit are the two that matter. */
-.cta--join::before { display: none; }
+/* The sparks pick up with it — a third of their resting interval, so the
+   frame feels alive under the cursor rather than merely outlined. */
+.cta--beacon:hover,
+.cta--beacon:focus-visible { --spark-k: 0.32; }
 
-/* Persistent motion is exactly what a reduced-motion request asks to be
-   spared, so the laser stops rather than slowing down. The colours stay, so
-   nothing in the hierarchy depends on the animation. */
 @media (prefers-reduced-motion: reduce) {
-  .cta--beacon::before { display: none; }
+  .cta--beacon::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta__sparks { display: none; }
 }
 @media print {
-  .cta--beacon::before { display: none; }
+  .cta__sparks { display: none; }
 }
 
 /* =========================================================
@@ -1705,4 +1811,60 @@ button.agent__cover {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero__media img { animation: none; transform: scale(1.03); }
+}
+
+/* =========================================================
+   Sellers band
+   ---------------------------------------------------------
+   A full-width ink strip between the sold cards and the contact form, so
+   the seller page has a real door on the home page instead of only a nav
+   item and one hero button. Two columns on a laptop, stacked on a phone.
+   ========================================================= */
+.sellband {
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  background-image: radial-gradient(80% 60% at 18% 0%, rgba(217,194,140,0.10) 0%, transparent 64%);
+}
+.sellband__inner {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+@media (min-width: 880px) {
+  .sellband__inner { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+}
+.sellband__lede {
+  margin-top: var(--space-4);
+  font-size: var(--fs-lede);
+  line-height: 1.6;
+  color: rgba(255,255,255,0.82);
+  max-width: 46ch;
+}
+.sellband__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (min-width: 880px) {
+  /* Right-aligned so the two buttons sit on the band's outer edge rather
+     than floating in the middle of their column. */
+  .sellband__actions { justify-content: flex-end; }
+}
+@media (max-width: 599px) {
+  .sellband__actions { flex-direction: column; align-items: stretch; }
+  .sellband__actions .cta { width: 100%; }
+}
+/* On ink, the quiet button needs a light outline rather than the dark one it
+   carries on paper. */
+.sellband .cta--ghost {
+  --cta-bg: transparent;
+  --cta-border: rgba(217,194,140,0.55);
+  --cta-fg: var(--gold-2);
+}
+.sellband .cta--ghost:hover,
+.sellband .cta--ghost:focus-visible {
+  --cta-bg: var(--gold-2);
+  --cta-border: var(--gold-2);
+  --cta-fg: var(--ink);
 }

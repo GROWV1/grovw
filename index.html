@@ -136,12 +136,20 @@
                can wave on its own clock while the rig travels. -->
           <div class="santa">
             <span class="santa__rig"></span>
+            <span class="santa__man"></span>
             <span class="santa__arm"></span>
           </div>
+          <!-- Presents he drops on the way past. Timed to the flight, not to
+               a clock of their own. -->
+          <span class="present present--1"></span>
+          <span class="present present--2"></span>
+          <span class="present present--3"></span>
+          <!-- Stands on the word while the sleigh is parked. -->
+          <span class="shoveler" aria-hidden="true"><i class="shoveler__body"></i><i class="shoveler__puff"></i></span>
         </div>
         <div class="hero__announce">
           <h1 id="hero-title" class="display">
-            <span class="display__line hero__headline">Every Great Move <br class="hero__brk">Begins with a Strategy.</span>
+            <span class="display__line hero__headline">Every Great <span class="snowword" id="snowWord">Move</span> <br class="hero__brk">Begins with a Strategy.</span>
           </h1>
         </div>
         <div class="hero__actions">
@@ -149,15 +157,15 @@
                asks for details first. Registered visitors follow it straight
                through, and so does everyone if the gate is switched off. -->
           <a class="cta cta--beacon cta--view" href="https://www.utahrealestate.com/" data-gate-listings
-             target="_blank" rel="noopener noreferrer">
+             target="_blank" rel="noopener noreferrer"><span class="cta__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <svg class="cta__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.1 12 4l9 7.1"/><path d="M5.8 9.5V20h12.4V9.5"/><path d="M10 20v-5.4h4V20"/></svg><span class="cta__label">View Properties<span class="sr-only"> (opens in a new tab)</span></span><svg class="cta__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12.5 6.2 18.8 12l-6.3 5.8"/></svg>
           </a>
           <!-- Both of these land on the contact form. data-contact-intent tells
                app.js which one was clicked so the message box arrives already
                saying what they came for — the Apps Script only reads the four
                known fields, so the message IS how the intent reaches Jonathan. -->
-          <a class="cta cta--beacon cta--sell" href="sell.html" data-contact-intent="sell"><svg class="cta__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.3 13 20.9a1.75 1.75 0 0 1-2.5 0L3.1 13.5V4.6A1.5 1.5 0 0 1 4.6 3.1h8.9z"/><circle cx="8.1" cy="8.1" r="1.4"/></svg><span class="cta__label">Sell Your Home</span><svg class="cta__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12.5 6.2 18.8 12l-6.3 5.8"/></svg></a>
-          <a class="cta cta--beacon cta--join" href="#contact" data-contact-intent="join"><img class="cta__mark cta__mark--logo" src="assets/images/growv-mark-gold.png" alt="" width="128" height="128" decoding="async"><span class="cta__label">Join GROWV</span><svg class="cta__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12.5 6.2 18.8 12l-6.3 5.8"/></svg></a>
+          <a class="cta cta--beacon cta--sell" href="sell.html" data-contact-intent="sell"><span class="cta__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="cta__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.3 13 20.9a1.75 1.75 0 0 1-2.5 0L3.1 13.5V4.6A1.5 1.5 0 0 1 4.6 3.1h8.9z"/><circle cx="8.1" cy="8.1" r="1.4"/></svg><span class="cta__label">Sell Your Home</span><svg class="cta__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12.5 6.2 18.8 12l-6.3 5.8"/></svg></a>
+          <a class="cta cta--beacon cta--join" href="#contact" data-contact-intent="join"><span class="cta__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><img class="cta__mark cta__mark--logo" src="assets/images/growv-mark-gold.png" alt="" width="128" height="128" decoding="async"><span class="cta__label">Join GROWV</span><svg class="cta__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12.5 6.2 18.8 12l-6.3 5.8"/></svg></a>
         </div>
       </div>
 
@@ -382,9 +390,50 @@
             </div>
           </article>
 
+          <!-- Closed sale, buyer represented by GROWV. Photo is the MLS
+               listing photo and keeps the UtahRealEstate attribution mark in
+               the corner, so the listing broker's credit travels with it.
+               TODO: address and city still to come from Jonathan — the two
+               lines below are commented out rather than guessed. -->
+          <article class="property property--sold reveal" data-reveal data-reveal-delay="160">
+            <a class="property__media" href="#contact" aria-label="Inquire about a sale like this one">
+              <img
+                src="assets/images/prop-sold-carport-sm.jpg"
+                srcset="assets/images/prop-sold-carport-sm.jpg 900w, assets/images/prop-sold-carport-lg.jpg 1200w"
+                sizes="(min-width: 1280px) 25vw, (min-width: 600px) 50vw, 90vw"
+                alt="Single-storey home with white horizontal siding, a bay window, and an attached carport over a long concrete drive."
+                loading="lazy" decoding="async" width="1200" height="900">
+              <span class="property__sold">Sold</span>
+            </a>
+            <div class="property__body">
+              <!-- <p class="property__loc">CITY, UT</p> -->
+              <!-- <h3 class="property__title">STREET ADDRESS</h3> -->
+              <p class="property__price">GROWV represented buyer</p>
+            </div>
+          </article>
+
           </div>
 
         <p class="property-grid__note">Featured selections are representative of GROWV&rsquo;s portfolio. For an introduction to active and off-market listings, <a href="#contact">request a private consultation</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===================== SELLERS BAND =====================
+         The seller page used to be reachable only from the nav and one hero
+         button. This sits directly under the sold cards on purpose: someone
+         who has just scrolled past four closings is the person most likely
+         to be wondering what their own house would do. -->
+    <section class="sellband" aria-labelledby="sellband-title">
+      <div class="container sellband__inner reveal" data-reveal>
+        <div class="sellband__copy">
+          <p class="eyebrow eyebrow--gold">For Utah sellers</p>
+          <h2 id="sellband-title" class="display display--md display--light">Thinking of selling yours?</h2>
+          <p class="sellband__lede">Four things decide what a home sells for, and none of them are luck. See how we handle all four &mdash; before the sign goes up.</p>
+        </div>
+        <div class="sellband__actions">
+          <a class="cta cta--gold" href="sell.html" data-cta="sellband">See how we sell</a>
+          <a class="cta cta--ghost" href="sell.html#seller-form" data-cta="sellband-value">Get my home value</a>
+        </div>
       </div>
     </section>
 
@@ -665,5 +714,8 @@
   <script src="assets/js/analytics.js" defer></script>
   <script src="assets/js/app.js" defer></script>
   <script src="assets/js/register-gate.js" defer></script>
+  <!-- Seasonal. Measures the headline word so the sleigh can park on it;
+       remove this line with the Christmas stylesheet. -->
+  <script src="assets/js/santa-stop.js" defer></script>
 </body>
 </html>
