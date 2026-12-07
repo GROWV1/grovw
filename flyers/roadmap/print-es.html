@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Camino a tu primera casa (impresión)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Print version of index.html: one 7.5in-wide block that sits at the top of a letter page.
+   Open with ?png to get the block alone (used for the PNG export). */
+@page{size:letter;margin:.5in}
+:root{--bg:#F5F1EA;--card:#FFFDF8;--line:#E2D9C6;--ink:#0E1A14;--ink2:#1B2C24;--muted:#4A564F;--gold:#BFA164;--gold2:#8E7842;--ember:#C06A33;--sage:#5E7F69}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;background:#fff}
+body{font:8.5pt/1.35 Inter,Helvetica,Arial,sans-serif;color:var(--ink)}
+body.png{background:transparent}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;letter-spacing:-.01em}
+.sheet{width:7.5in;background:var(--bg);border-radius:.16in;overflow:hidden}
+.head{background:var(--ink);color:#F5F1EA;padding:.2in .28in;display:grid;grid-template-columns:auto 1fr auto;gap:.22in;align-items:center}
+.head img{width:.85in}
+.kicker{color:var(--gold);font-weight:600;font-size:8pt;margin:0 0 2pt}
+h1{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:500;font-size:27pt;line-height:1;letter-spacing:0;color:#F5F1EA}
+h1 em{font-style:italic;color:var(--gold)}
+.sub{font-size:8pt;color:#D9D3C4;margin:3pt 0 0}
+.phases{list-style:none;margin:0;padding:0;display:grid;gap:4pt}
+.phases li{display:flex;align-items:center;gap:5pt;font-size:7.5pt;font-weight:600;white-space:nowrap}
+.phases i{width:12pt;height:12pt;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:7pt;color:#fff}
+.map{position:relative;padding:.4in .3in .12in}
+.road{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.steps{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:.26in;row-gap:.42in}
+.steps>li:nth-child(4){grid-area:2/3}.steps>li:nth-child(5){grid-area:2/2}.steps>li:nth-child(6){grid-area:2/1}
+.steps>li:nth-child(7){grid-area:3/1}.steps>li:nth-child(8){grid-area:3/2}.steps>li:nth-child(9){grid-area:3/3}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:.1in}
+.art{background:color-mix(in srgb,var(--c) 14%,#F5F1EA);border-radius:.1in .1in 0 0;height:.66in;display:grid;place-items:center;padding:.06in .1in 0}
+.art svg{height:100%;width:auto}
+.body{padding:.07in .1in .09in}
+.phase{font-size:6.5pt;font-weight:600;color:var(--c2)}
+.step h3{font-size:10.5pt;line-height:1.12;margin:1pt 0 2pt}
+.step p{margin:0;color:var(--muted);font-size:7.6pt}
+.pin{position:absolute;top:-.19in;left:50%;transform:translateX(-50%);width:.38in;height:.38in;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 14pt/1 "Playfair Display",Georgia,serif;border:2.5px solid var(--bg);z-index:2}
+.step.last .pin{background:var(--ink);color:var(--gold)}
+.p1{--c:var(--gold);--c2:var(--gold2)}.p2{--c:var(--ember);--c2:#9A4F22}.p3{--c:var(--sage);--c2:#3F5C49}
+.tail{display:grid;grid-template-columns:1fr 1.15fr;gap:.14in;padding:.16in .3in .1in}
+.tip{background:var(--ember);color:#FFF8EE;border-radius:.1in;padding:.1in .14in;display:grid;grid-template-columns:auto 1fr;gap:.1in;align-items:center}
+.tip svg{width:.42in;height:.42in}
+.tip h2{font-size:10.5pt;color:#fff}
+.tip p{margin:2pt 0 0;font-size:7.5pt;color:#FFEBD9}
+.card{background:var(--ink);color:#F5F1EA;border-radius:.1in;padding:.08in;display:grid;grid-template-columns:.62in 1fr;gap:.12in;align-items:center}
+.card img{width:.62in;height:.72in;object-fit:cover;object-position:50% 20%;border-radius:.06in}
+.card h2{font-size:12pt;color:#F5F1EA}
+.role{color:var(--gold);font-weight:600;font-size:7pt;margin:1pt 0 4pt}
+.lines{display:flex;flex-wrap:wrap;gap:2pt 10pt;font-size:8pt;white-space:nowrap}
+.lines small{color:#AFA894;font-size:6.5pt}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:0 .3in .12in;font-size:6.5pt;color:var(--muted)}
+.foot img{width:.26in;filter:invert(1) brightness(.25)}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+  <header class="head">
+    <img src="img/growv-logo.png" alt="GROWV">
+    <div>
+      <p class="kicker">Clase para compradores de vivienda por primera vez</p>
+      <h1>Tu Primera Casa,<br><em>Paso a Paso</em></h1>
+      <p class="sub">Desde tu primera conversación hasta el día que recibes tus llaves.</p>
+    </div>
+    <ul class="phases">
+      <li><i style="background:var(--gold);color:var(--ink)">1</i>Prepárate · 1–3</li>
+      <li><i style="background:var(--ember)">2</i>Oferta y contrato · 4–6</li>
+      <li><i style="background:var(--sage)">3</i>Cierre y mudanza · 7–9</li>
+    </ul>
+  </header>
+  <div class="map" id="map"><svg class="road" id="road"></svg><ol class="steps" id="steps"></ol></div>
+  <section class="tail">
+    <div class="tip">
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FFF8EE"/><rect x="14" y="20" width="36" height="24" rx="4" fill="#C06A33"/><rect x="14" y="26" width="36" height="5" fill="#7A3A15"/><rect x="18" y="35" width="12" height="4" rx="1" fill="#FFF8EE"/><path d="M12 52 52 12" stroke="#0E1A14" stroke-width="5" stroke-linecap="round"/></svg>
+      <div><h2>Evita nuevas deudas antes del cierre</h2><p>No abras crédito nuevo ni hagas compras grandes hasta tener tus llaves. Consulta primero con tu prestamista.</p></div>
+    </div>
+    <div class="card">
+      <img src="img/jonathan.jpg" alt="Jonathan Perez">
+      <div>
+        <h2>Jonathan Perez</h2>
+        <p class="role">Broker / Propietario, GROWV LLC</p>
+        <div class="lines"><span>801-940-3551 <small>celular</small></span><span>801-888-8817 <small>oficina</small></span><span>www.mygrowv.com</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="foot"><span>GROWV LLC · 5098 S 1050 W #2, Riverdale, UT 84405 · Los plazos varían según el contrato y el prestamista.</span><img src="img/equal-housing.svg" alt="Igualdad de oportunidades en la vivienda"></div>
+</div>
+<script>
+{
+if(location.search.includes('png'))document.body.className='png';
+const C={ink:'#0E1A14',ink2:'#1B2C24',cream:'#F5F1EA',paper:'#FFFDF8',gold:'#BFA164',gold2:'#8E7842',ember:'#C06A33',sage:'#5E7F69',line:'#D8CDB6',sky:'#E8F2FA'};
+const shadow=(x,w,y=112)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="5" fill="${C.ink}" opacity=".12"/>`;
+const house=(x,y,s,body,roof)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 26 30 0l30 26v40H0z" fill="${body}"/><path d="M-6 28 30-4l36 32" fill="none" stroke="${roof}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><rect x="23" y="40" width="14" height="26" rx="2" fill="${C.ink2}"/><rect x="6" y="34" width="11" height="11" rx="1.5" fill="${C.sky}"/><rect x="43" y="34" width="11" height="11" rx="1.5" fill="${C.sky}"/><path d="M0 26 30 0l30 26v4L30 4 0 30z" fill="#000" opacity=".08"/></g>`;
+const doc=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${C.paper}" stroke="${C.line}" stroke-width="2"/>`;
+const rows=(x,y,n,w,gap=9)=>Array.from({length:n},(_,i)=>`<rect x="${x}" y="${y+i*gap}" width="${i==n-1?w*.6:w}" height="4" rx="2" fill="${C.line}"/>`).join('');
+const person=(x,y,shirt,skin='#C99A74',hair=C.ink2)=>`<g transform="translate(${x} ${y})"><path d="M-18 44c0-18 8-26 18-26s18 8 18 26z" fill="${shirt}"/><circle cy="4" r="12" fill="${skin}"/><path d="M-12 2c0-10 6-14 12-14s12 4 12 12c-4-4-12-6-24 2z" fill="${hair}"/></g>`;
+const art=[
+`${shadow(120,90)}${person(78,58,C.sage)}${person(162,58,C.gold2,'#E0B48F','#5A3A22')}<path d="M86 14h44a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8h-30l-10 9v-9h-4a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="${C.paper}" stroke="${C.line}" stroke-width="2"/><circle cx="99" cy="29" r="3" fill="${C.gold}"/><circle cx="110" cy="29" r="3" fill="${C.gold}"/><circle cx="121" cy="29" r="3" fill="${C.gold}"/>`,
+`${shadow(120,70)}${doc(78,6,72,100)}<rect x="78" y="6" width="72" height="18" rx="5" fill="${C.ink2}"/><rect x="88" y="13" width="34" height="4" rx="2" fill="${C.gold}"/>${rows(88,34,5,52)}<circle cx="152" cy="84" r="22" fill="${C.gold}"/><circle cx="152" cy="84" r="16" fill="none" stroke="${C.paper}" stroke-width="2" stroke-dasharray="3 3"/><path d="M143 84l6 6 11-12" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="56" y="62" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="30" fill="${C.sage}">$</text>`,
+`${shadow(120,96)}<rect x="20" y="104" width="200" height="8" rx="4" fill="#CFE0C8"/>${house(34,46,.9,C.paper,C.gold)}${house(132,38,1.08,'#F2E3CF',C.ember)}<g transform="translate(112 34)"><circle r="20" fill="${C.sky}" fill-opacity=".55" stroke="${C.ink}" stroke-width="6"/><path d="M14 14l16 16" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"/><path d="M-10-6a12 12 0 0 1 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
+`${shadow(120,80)}<g transform="rotate(-6 100 60)">${doc(54,16,96,80)}${rows(66,48,4,64)}<rect x="66" y="28" width="40" height="8" rx="3" fill="${C.ink2}"/></g><g transform="translate(150 22) rotate(14)"><path d="M0 0h44l14 18-14 18H0z" fill="${C.ember}"/><circle cx="44" cy="18" r="5" fill="${C.paper}"/><text x="18" y="25" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="20" fill="#fff">$</text><path d="M49 18c10 0 18 8 22 20" stroke="${C.gold2}" stroke-width="2" fill="none"/></g><path d="M44 100c18-8 30-4 40-14" stroke="${C.ink}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+`${shadow(120,88)}${doc(46,10,82,98)}${rows(58,24,4,58)}<path d="M58 84c8-10 12 4 18-4s10 2 16-2" stroke="${C.ink}" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="56" y="92" width="56" height="2" fill="${C.line}"/><g transform="rotate(38 124 70)"><rect x="118" y="20" width="12" height="62" rx="3" fill="${C.ink2}"/><path d="M118 82h12l-6 14z" fill="${C.gold}"/><rect x="118" y="30" width="12" height="6" fill="${C.gold}"/></g><g transform="translate(146 30)"><rect width="58" height="60" rx="8" fill="${C.paper}" stroke="${C.line}" stroke-width="2"/><rect width="58" height="18" rx="8" fill="${C.ember}"/><rect y="10" width="58" height="8" fill="${C.ember}"/><rect x="12" y="-6" width="5" height="12" rx="2" fill="${C.ink2}"/><rect x="41" y="-6" width="5" height="12" rx="2" fill="${C.ink2}"/><text x="29" y="48" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="22" fill="${C.ink}">30</text></g><g transform="translate(40 66)"><rect width="30" height="22" rx="4" fill="${C.gold}"/><text x="15" y="16" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="${C.ink}">$</text></g>`,
+`${shadow(120,90)}<g transform="translate(34 18)"><rect width="64" height="88" rx="7" fill="${C.ember}"/><rect x="6" y="10" width="52" height="72" rx="3" fill="${C.paper}"/><rect x="20" y="-4" width="24" height="12" rx="4" fill="${C.ink2}"/>${[0,1,2].map(i=>`<rect x="13" y="${22+i*18}" width="10" height="10" rx="2" fill="none" stroke="${C.sage}" stroke-width="2"/><path d="M15 ${27+i*18}l3 3 6-7" stroke="${C.sage}" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="28" y="${25+i*18}" width="22" height="4" rx="2" fill="${C.line}"/>`).join('')}</g>${house(118,40,1,C.paper,C.ink2)}<g transform="translate(186 28)"><rect x="-4" y="0" width="8" height="34" rx="3" fill="${C.gold}"/><rect x="-10" y="-6" width="20" height="10" rx="3" fill="${C.ink2}"/></g>`,
+`${shadow(120,92)}${house(46,40,1.05,'#F2E3CF',C.sage)}<g transform="translate(50 20)"><path d="M0 0v72M0 0h4M0 12h4M0 24h7M0 36h4M0 48h4M0 60h7M0 72h4" stroke="${C.gold2}" stroke-width="2" transform="translate(-14 0)"/></g><g transform="translate(150 22)"><path d="M0 22 26 6l26 16z" fill="${C.ink2}"/><rect x="2" y="22" width="48" height="6" fill="${C.ink2}"/>${[8,20,32,44].map(x=>`<rect x="${x-3}" y="30" width="6" height="34" fill="${C.paper}" stroke="${C.line}"/>`).join('')}<rect x="0" y="64" width="52" height="8" fill="${C.ink2}"/><circle cx="50" cy="8" r="13" fill="${C.sage}"/><path d="M44 8l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M120 70h22" stroke="${C.gold}" stroke-width="3" stroke-dasharray="4 4"/>`,
+`${shadow(120,96)}<g transform="translate(30 6)"><rect width="56" height="100" rx="3" fill="${C.ink2}"/><path d="M6 6h44v94L6 108z" fill="${C.ember}"/><circle cx="42" cy="58" r="3.5" fill="${C.gold}"/><rect x="14" y="16" width="28" height="22" rx="2" fill="#fff" opacity=".25"/></g><g transform="translate(108 52)"><rect width="104" height="10" rx="3" fill="${C.gold2}"/><rect x="10" y="10" width="6" height="44" fill="${C.gold2}"/><rect x="88" y="10" width="6" height="44" fill="${C.gold2}"/><g transform="rotate(-8 30 -10)">${doc(14,-30,40,30)}${rows(20,-22,2,26,8)}</g><g transform="rotate(6 70 -10)">${doc(54,-34,40,32)}${rows(60,-26,2,26,8)}<path d="M60 -8c5-6 8 2 12-2s6 1 10-1" stroke="${C.ink}" stroke-width="2" fill="none"/></g></g>`,
+`${shadow(120,70)}<g transform="translate(120 52)"><circle cx="-40" cy="-16" r="18" fill="none" stroke="${C.gold2}" stroke-width="5"/><g transform="rotate(20)"><circle cx="-18" cy="0" r="16" fill="${C.gold}"/><circle cx="-18" cy="0" r="6" fill="${C.cream}"/><rect x="-4" y="-5" width="62" height="10" rx="3" fill="${C.gold}"/><path d="M40 5v12h6V5M50 5v8h5V5" fill="${C.gold}"/></g><g transform="translate(-74 -6) rotate(-12)"><path d="M0 10 20-6l20 16v26H0z" fill="${C.ink2}"/><rect x="15" y="22" width="10" height="14" fill="${C.gold}"/><circle cx="20" cy="4" r="3" fill="${C.cream}"/></g><g fill="${C.ember}">${[[54,-34],[66,-12],[44,-50]].map(([x,y],i)=>`<path transform="translate(${x} ${y}) scale(${.8+i*.2})" d="M0-6l1.6 4.4L6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6z"/>`).join('')}</g></g>`
+];
+const steps=[
+ [1,'Conoce a tu agente de bienes raíces','Habla de tus metas, presupuesto, tiempos y representación.'],
+ [1,'Obtén tu preaprobación','Revisa opciones de préstamo, pago inicial y programas de asistencia.'],
+ [1,'Empieza a buscar casa','Visita casas que se ajusten a tus necesidades y a un pago mensual cómodo.'],
+ [2,'Haz una oferta','Negocia precio, términos, fechas límite y posibles concesiones del vendedor.'],
+ [2,'Contrato Firmado','Deposita el dinero de garantía (earnest money) según lo acordado y sigue las fechas límite.'],
+ [2,'Completa la debida diligencia','Programa inspecciones, revisa las divulgaciones y negocia cualquier problema.'],
+ [3,'Avalúo y aprobación final del préstamo','Tu prestamista verifica la propiedad y finaliza tu financiamiento.'],
+ [3,'Revisión final y cierre','Verifica el estado de la propiedad, firma los documentos y entrega los fondos.'],
+ [3,'Fondeo, registro y llaves','Cuando se cumplan los requisitos de cierre y posesión, ¡bienvenido a casa!']
+];
+const phase=['','Prepárate','Oferta y contrato','Cierre y mudanza'];
+const list=document.getElementById('steps');
+list.innerHTML=steps.map(([p,t,d],i)=>`<li class="step p${p}${i==8?' last':''}"><span class="pin">${i+1}</span><div class="art"><svg viewBox="0 0 240 120">${art[i]}</svg></div><div class="body"><span class="phase">Paso ${i+1} · ${phase[p]}</span><h3>${t}</h3><p>${d}</p></div></li>`).join('');
+const map=document.getElementById('map'),road=document.getElementById('road');
+const draw=()=>{
+  const m=map.getBoundingClientRect(),W=m.width;
+  const pts=[...list.querySelectorAll('.pin')].map(p=>{const r=p.getBoundingClientRect();return[r.left-m.left+r.width/2,r.top-m.top+r.height/2]});
+  let d=`M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){
+    const [ax,ay]=pts[i-1],[bx,by]=pts[i];
+    if(Math.abs(ay-by)>4){const s=ax>W/2?1:-1,e=s>0?W-9:9,r=Math.min(22,(by-ay)/2);d+=`L${e-s*r} ${ay}Q${e} ${ay} ${e} ${ay+r}L${e} ${by-r}Q${e} ${by} ${e-s*r} ${by}L${bx} ${by}`}
+    else d+=`L${bx} ${by}`;
+  }
+  d+=`L${W-9} ${pts[8][1]}`;
+  road.setAttribute('viewBox',`0 0 ${W} ${m.height}`);
+  road.innerHTML=`<path d="${d}" fill="none" stroke="#D8CDB6" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#FFFDF8" stroke-width="1.6" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+  document.title='H'+Math.ceil(document.getElementById('sheet').getBoundingClientRect().height);
+};
+draw();
+document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
