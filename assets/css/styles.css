@@ -1253,6 +1253,8 @@ a.contact__value:hover, a.contact__value:focus-visible { color: var(--gold-2); }
 .contact__field input:invalid:not(:placeholder-shown):not(:focus),
 .contact__field textarea:invalid:not(:placeholder-shown):not(:focus) { border-color: rgba(191, 161, 100, 0.5); }
 .contact__honeypot { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+.contact__form-note { margin: 0; font-size: 0.78rem; line-height: 1.55; color: rgba(255,255,255,0.55); max-width: none; }
+.contact__form-note a { color: rgba(255,255,255,0.75); }
 .contact__form-status { margin: 0.4rem 0 0; font-size: 0.9rem; line-height: 1.5; padding: 0.85rem 1rem; border-radius: 4px; }
 .contact__form-status[data-state="success"] { background: rgba(191, 161, 100, 0.12); border: 1px solid rgba(191, 161, 100, 0.45); color: var(--gold-2); }
 .contact__form-status[data-state="error"] { background: rgba(220, 110, 90, 0.1); border: 1px solid rgba(220, 110, 90, 0.4); color: #f4b8a8; }
