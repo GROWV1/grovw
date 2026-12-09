@@ -19,6 +19,9 @@ const CONFIG = {
   GA4_ID: 'G-P6HFKQYNF0',
 
   // Meta (Facebook/Instagram) pixel — a 15-16 digit number
+  // BEFORE filling this in: add the Meta pixel to /privacy.html (what it
+  // collects, that it is used for ad targeting, how to opt out) and update
+  // the "Last updated" date there. The policy must match what the site does.
   // Events Manager → Data sources → your pixel → Pixel ID
   META_PIXEL_ID: '',
 

@@ -243,3 +243,6 @@ main section.alt .calc{background:var(--cream)}
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
 @media print{.formcard,.close,.lp-head{display:none}}
+
+/* Privacy link inside form microcopy */
+.microcopy a{color:inherit;text-decoration:underline;text-underline-offset:2px}

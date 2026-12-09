@@ -6,6 +6,9 @@ Four standalone landing pages for the Meta and Google campaigns described in
 They deliberately **do not** load the main site's CSS or JS. Ad landing pages are judged on
 load speed and on not offering exit paths, so these carry their own small stylesheet, no
 navigation, and no links off-page except the phone number.
+The one exception is the **Privacy Policy** link (under each form and in the footer):
+it is a legal requirement for any page that collects contact details, and Google Ads
+expects it on lead-form landing pages. Do not remove it.
 
 ```
 lp/

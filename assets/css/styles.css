@@ -1253,6 +1253,8 @@ a.contact__value:hover, a.contact__value:focus-visible { color: var(--gold-2); }
 .contact__field input:invalid:not(:placeholder-shown):not(:focus),
 .contact__field textarea:invalid:not(:placeholder-shown):not(:focus) { border-color: rgba(191, 161, 100, 0.5); }
 .contact__honeypot { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+.contact__form-note { margin: 0; font-size: 0.78rem; line-height: 1.55; color: rgba(255,255,255,0.55); max-width: none; }
+.contact__form-note a { color: rgba(255,255,255,0.75); }
 .contact__form-status { margin: 0.4rem 0 0; font-size: 0.9rem; line-height: 1.5; padding: 0.85rem 1rem; border-radius: 4px; }
 .contact__form-status[data-state="success"] { background: rgba(191, 161, 100, 0.12); border: 1px solid rgba(191, 161, 100, 0.45); color: var(--gold-2); }
 .contact__form-status[data-state="error"] { background: rgba(220, 110, 90, 0.1); border: 1px solid rgba(220, 110, 90, 0.4); color: #f4b8a8; }
@@ -1585,7 +1587,7 @@ button.agent__cover {
     #D9B463 34%, #8A6823 46%, #AF8A30 56%, #EBD79C 68%,
     #FFF6DD 76%, #C9A144 87%, #7A5819 100%);
   border-radius: 999px;
-  border: 3px solid transparent;
+  border: 2px solid transparent;
   background-image:
     radial-gradient(circle at 4.5% 20%, rgba(255,255,255,0.95) 0 1.4px, rgba(255,255,255,0) 3px),
     radial-gradient(circle at 95.5% 80%, rgba(255,255,255,0.8) 0 1.1px, rgba(255,255,255,0) 2.6px),
@@ -1664,7 +1666,7 @@ button.agent__cover {
    than 2-3s. */
 .cta__sparks {
   position: absolute;
-  inset: -3px;
+  inset: -2px;
   z-index: 2;
   border-radius: inherit;
   pointer-events: none;
@@ -1744,7 +1746,7 @@ button.agent__cover {
 .cta--beacon::after {
   content: "";
   position: absolute;
-  inset: -3px;
+  inset: -2px;
   z-index: 3;
   border-radius: inherit;
   padding: 2px;
