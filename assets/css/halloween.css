@@ -137,7 +137,7 @@
 .hallo--ghost-b,
 .hallo--ghost-c,
 .hallo--ghost-d {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath fill='%23FFFFFF' d='M32 4C18.7 4 8 14.7 8 28v38 q6 6 12 0 q6 -6 12 0 q6 6 12 0 q6 -6 12 0 V28C56 14.7 45.3 4 32 4z'/%3E%3Ccircle cx='23' cy='29' r='3.6' fill='%232A0B0F'/%3E%3Ccircle cx='41' cy='29' r='3.6' fill='%232A0B0F'/%3E%3Cpath d='M26 40q6 6 12 0' stroke='%232A0B0F' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='37' r='3' fill='%23D98B4A' opacity='.5'/%3E%3Ccircle cx='47' cy='37' r='3' fill='%23D98B4A' opacity='.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath fill='%23FFFFFF' d='M32 4C18.7 4 8 14.7 8 28v38 q6 6 12 0 q6 -6 12 0 q6 6 12 0 q6 -6 12 0 V28C56 14.7 45.3 4 32 4z'/%3E%3Ccircle cx='23' cy='29' r='3.6' fill='%230E1A14'/%3E%3Ccircle cx='41' cy='29' r='3.6' fill='%230E1A14'/%3E%3Cpath d='M26 40q6 6 12 0' stroke='%230E1A14' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='37' r='3' fill='%23D98B4A' opacity='.5'/%3E%3Ccircle cx='47' cy='37' r='3' fill='%23D98B4A' opacity='.5'/%3E%3C/svg%3E");
 }
 .hallo--ghost-a {
   width: clamp(62px, 6.6vw, 100px); aspect-ratio: 64/72;
