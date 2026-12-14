@@ -18,9 +18,9 @@
 /* ---------- Design Tokens ---------- */
 :root {
   /* Palette — derived from the GROWV business card + logo */
-  --ink:        #474329;   /* deep forest, primary dark */
-  --ink-2:      #514D30;   /* slightly lighter */
-  --ink-3:      #5D5838;   /* card surfaces on dark */
+  --ink:        #2A0B0F;   /* deep forest, primary dark */
+  --ink-2:      #340F14;   /* slightly lighter */
+  --ink-3:      #42161C;   /* card surfaces on dark */
   --ink-line:   rgba(255,255,255,0.10);
 
   --gold:       #BFA164;   /* logo gold */
@@ -35,7 +35,7 @@
   --char:       #1F1F1F;   /* near-black for text on cream */
   --char-2:     #2B2B2B;
   --mute:       #585C59;   /* warm gray */
-  --hairline:   rgba(88, 83, 51, 0.10);
+  --hairline:   rgba(52, 15, 20, 0.10);
 
   /* Typography */
   --f-display: 'Playfair Display', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -78,8 +78,8 @@
   --radius-sm: 4px;
   --radius:    8px;
   --radius-lg: 14px;
-  --shadow-lg: 0 30px 70px -30px rgba(71, 67, 41, 0.45);
-  --shadow-md: 0 18px 40px -22px rgba(71, 67, 41, 0.35);
+  --shadow-lg: 0 30px 70px -30px rgba(42, 11, 15, 0.45);
+  --shadow-md: 0 18px 40px -22px rgba(42, 11, 15, 0.35);
 
   /* Header height — used to offset anchor scroll */
   --header-h: 72px;
@@ -238,8 +238,8 @@ p strong { font-weight: 600; color: var(--char); }
      restating the whole stack. */
   --cta-sheen: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 60%);
   --cta-shadow: inset 0 1px 0 rgba(255,255,255,0.12),
-                0 1px 2px rgba(40,38,23,0.16),
-                0 8px 20px -11px rgba(40,38,23,0.5);
+                0 1px 2px rgba(24,6,9,0.16),
+                0 8px 20px -11px rgba(24,6,9,0.5);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -286,12 +286,12 @@ p strong { font-weight: 600; color: var(--char); }
 .cta:not(.cta--quiet):focus-visible {
   transform: translateY(-2px);
   --cta-shadow: inset 0 1px 0 rgba(255,255,255,0.18),
-                0 2px 4px rgba(40,38,23,0.18),
-                0 14px 28px -12px rgba(40,38,23,0.6);
+                0 2px 4px rgba(24,6,9,0.18),
+                0 14px 28px -12px rgba(24,6,9,0.6);
 }
 .cta:not(.cta--quiet):active {
   transform: translateY(0) scale(0.985);
-  --cta-shadow: inset 0 1px 2px rgba(40,38,23,0.22);
+  --cta-shadow: inset 0 1px 2px rgba(24,6,9,0.22);
 }
 .cta:focus-visible {
   outline: 2px solid var(--gold);
@@ -323,7 +323,7 @@ p strong { font-weight: 600; color: var(--char); }
 }
 .cta--ghost:hover,
 .cta--ghost:focus-visible {
-  --cta-shadow: 0 10px 24px -12px rgba(40,38,23,0.5);
+  --cta-shadow: 0 10px 24px -12px rgba(24,6,9,0.5);
 }
 .cta--ghost:hover {
   --cta-bg: var(--gold);
@@ -379,7 +379,7 @@ p strong { font-weight: 600; color: var(--char); }
 .site-header[data-scrolled="true"],
 html.is-nav-open .site-header {
   border-bottom-color: var(--hairline);
-  box-shadow: 0 1px 2px rgba(88,83,51,0.04), 0 10px 30px -18px rgba(88,83,51,0.3);
+  box-shadow: 0 1px 2px rgba(52,15,20,0.04), 0 10px 30px -18px rgba(52,15,20,0.3);
 }
 .nav-shell {
   display: flex; align-items: center; justify-content: space-between;
@@ -523,8 +523,8 @@ html.is-nav-open .site-header {
 .hero__veil {
   position: absolute; inset: 0;
   background:
-    radial-gradient(120% 70% at 30% 60%, rgba(71,67,41,0.62) 0%, rgba(71,67,41,0.44) 50%, rgba(71,67,41,0.88) 100%),
-    linear-gradient(180deg, rgba(71,67,41,0.50) 0%, rgba(71,67,41,0.38) 35%, rgba(71,67,41,0.88) 100%);
+    radial-gradient(120% 70% at 30% 60%, rgba(42,11,15,0.62) 0%, rgba(42,11,15,0.44) 50%, rgba(42,11,15,0.88) 100%),
+    linear-gradient(180deg, rgba(42,11,15,0.50) 0%, rgba(42,11,15,0.38) 35%, rgba(42,11,15,0.88) 100%);
 }
 /* Phones get a portrait-cropped version of the hero photo via <picture>
    (see index.html). Just need a gentle veil to keep the headline area
@@ -536,10 +536,10 @@ html.is-nav-open .site-header {
   .hero__media img { object-position: center 35%; }
   .hero__veil {
     background: linear-gradient(180deg,
-      rgba(71,67,41,0.32) 0%,
-      rgba(71,67,41,0.38) 22%,
-      rgba(71,67,41,0.82) 42%,
-      rgba(71,67,41,0.94) 100%);
+      rgba(42,11,15,0.32) 0%,
+      rgba(42,11,15,0.38) 22%,
+      rgba(42,11,15,0.82) 42%,
+      rgba(42,11,15,0.94) 100%);
   }
   .hero h1       { text-shadow: 0 4px 28px rgba(0,0,0,0.45); }
   .hero__sub     { text-shadow: 0 2px 12px rgba(0,0,0,0.55); }
@@ -717,7 +717,7 @@ html.is-nav-open .site-header {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 12px 32px -14px rgba(40, 38, 23, 0.75);
+    0 12px 32px -14px rgba(24, 6, 9, 0.75);
   /* Sentence case is doing the modernising; on a photograph the labels need
      a touch more weight than they do on a flat section to hold their edge. */
   font-weight: 650;
@@ -730,7 +730,7 @@ html.is-nav-open .site-header {
   transform: translateY(-2px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 18px 42px -16px rgba(40, 38, 23, 0.85);
+    0 18px 42px -16px rgba(24, 6, 9, 0.85);
 }
 /* The two secondary choices: smoked glass with a gold hairline, filling to
    solid gold on hover so the primary is never ambiguous. */
@@ -739,7 +739,7 @@ html.is-nav-open .site-header {
      uppercase labels at about 4:1 — under the 4.5:1 they need at this size.
      Tinting the glass dark instead darkens whatever shows through it and
      takes the same labels past 7:1, while reading as more expensive. */
-  --cta-bg: rgba(71, 67, 41, 0.38);
+  --cta-bg: rgba(42, 11, 15, 0.38);
   --cta-border: rgba(217, 194, 140, 0.58);
   --cta-fg: #F2E9D2;
 }
@@ -780,18 +780,18 @@ html.is-nav-open .site-header {
 .hero__actions .cta--gold {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 2px 6px rgba(40, 38, 23, 0.35),
-    0 16px 34px -14px rgba(61, 57, 35, 0.85);
+    0 2px 6px rgba(50, 14, 20, 0.35),
+    0 16px 34px -14px rgba(74, 20, 28, 0.85);
 }
 .hero__actions .cta--gold:hover,
 .hero__actions .cta--gold:focus-visible {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 3px 8px rgba(40, 38, 23, 0.4),
-    0 22px 44px -16px rgba(61, 57, 35, 0.9);
+    0 3px 8px rgba(50, 14, 20, 0.4),
+    0 22px 44px -16px rgba(74, 20, 28, 0.9);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hero__actions .cta--ghost { --cta-bg: rgba(71, 67, 41, 0.66); }
+  .hero__actions .cta--ghost { --cta-bg: rgba(42, 11, 15, 0.66); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero__actions .cta:hover,
@@ -810,7 +810,7 @@ html.is-nav-open .site-header {
   color: rgba(255,255,255,0.78);
   font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
   transition: color .25s var(--ease-out), transform .25s var(--ease-out);
-  text-shadow: 0 1px 8px rgba(40,38,23,0.75);
+  text-shadow: 0 1px 8px rgba(24,6,9,0.75);
 }
 .hero__scroll:hover { color: var(--gold-2); }
 .hero__scroll-chev {
@@ -869,7 +869,7 @@ html.is-nav-open .site-header {
 .split__media:hover img { transform: scale(1.04); }
 .split__media-tag {
   position: absolute; left: 1rem; bottom: 1rem;
-  background: rgba(71,67,41,0.7); color: var(--gold);
+  background: rgba(42,11,15,0.7); color: var(--gold);
   padding: 0.5rem 0.9rem; border-radius: 999px;
   font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase;
   backdrop-filter: blur(8px);
@@ -912,7 +912,7 @@ html.is-nav-open .site-header {
   position: relative;
   transition: transform .4s var(--ease-out), border-color .4s var(--ease-out), background .4s var(--ease-out);
 }
-.value:hover { transform: translateY(-4px); border-color: var(--gold); background: #625C3B; }
+.value:hover { transform: translateY(-4px); border-color: var(--gold); background: #1F3429; }
 .value__num {
   display: block;
   font-family: var(--f-display);
@@ -1077,7 +1077,7 @@ html.is-nav-open .site-header {
 .agent:focus-within .agent__media img { transform: scale(1.05) translateZ(0); }
 .agent__media::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(71,67,41,0) 50%, rgba(71,67,41,0.6) 100%);
+  background: linear-gradient(180deg, rgba(42,11,15,0) 50%, rgba(42,11,15,0.6) 100%);
 }
 .agent__body {
   padding: clamp(1.25rem, 2vw, 1.75rem);
@@ -1425,7 +1425,7 @@ a.contact__value:hover, a.contact__value:focus-visible { color: var(--gold-2); }
   padding: 0.45rem 0.8rem; border-radius: 999px;
   font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
   font-weight: 600;
-  box-shadow: 0 6px 18px rgba(71, 67, 41, 0.35);
+  box-shadow: 0 6px 18px rgba(42, 11, 15, 0.35);
 }
 
 /* ---------- Agent contact dialog ---------- */
@@ -1438,7 +1438,7 @@ a.contact__value:hover, a.contact__value:focus-visible { color: var(--gold-2); }
   width: min(92vw, 400px);
   box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
 }
-.agent-dialog::backdrop { background: rgba(71, 67, 41, 0.72); backdrop-filter: blur(3px); }
+.agent-dialog::backdrop { background: rgba(42, 11, 15, 0.72); backdrop-filter: blur(3px); }
 .agent-dialog__dismiss { position: absolute; top: 0.5rem; right: 0.5rem; margin: 0; }
 .agent-dialog__close {
   background: none; border: 0; color: rgba(255, 255, 255, 0.6);
@@ -1571,7 +1571,7 @@ button.agent__cover {
 
    Label contrast, all comfortably past the 4.5:1 those 15px labels need:
      brown  #6A4520-#2A1A0A on white      10.2-16.3:1
-     mocha  #6E6840-#3A3720 on white      5.6-12.0:1
+     red    #6B1F27-#330D12 on white      11.3-17.4:1
      grey   #EFEEE9-#A9A8A1 on ink #241F1C 7.8-12.7:1
    The grey pill is the reason its label is dark: white type on a light
    silver face lands near 1.5:1, which is unreadable at any size.
@@ -1597,15 +1597,15 @@ button.agent__cover {
   background-clip: border-box, border-box, padding-box, border-box;
   background-color: transparent;
   box-shadow:
-    0 10px 26px -10px rgba(40,38,23,0.75),
-    0 2px 6px rgba(40,38,23,0.34);
+    0 10px 26px -10px rgba(24,6,9,0.75),
+    0 2px 6px rgba(24,6,9,0.34);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   font-weight: 650;
 }
 .hero__actions .cta--view { --pill-a:#6A4520; --pill-b:#452B13; --pill-c:#2A1A0A; --cta-fg:#fff; }
 .hero__actions .cta--sell { --pill-a:#EFEEE9; --pill-b:#CFCEC8; --pill-c:#A9A8A1; --cta-fg:#241F1C; }
-.hero__actions .cta--join { --pill-a:#6E6840; --pill-b:#57522F; --pill-c:#3A3720; --cta-fg:#fff; }
+.hero__actions .cta--join { --pill-a:#6B1F27; --pill-b:#4F161C; --pill-c:#330D12; --cta-fg:#fff; }
 
 /* Hover lifts the fill a step rather than changing hue — a gold-framed pill
    that changes colour under the cursor stops looking like one object. */
@@ -1615,8 +1615,8 @@ button.agent__cover {
 .hero__actions .cta:hover,
 .hero__actions .cta:focus-visible {
   box-shadow:
-    0 16px 34px -12px rgba(40,38,23,0.8),
-    0 3px 8px rgba(40,38,23,0.38);
+    0 16px 34px -12px rgba(24,6,9,0.8),
+    0 3px 8px rgba(24,6,9,0.38);
 }
 
 /* Pills want their ends to breathe; the 4px-radius padding left them looking

@@ -20,7 +20,7 @@
    someone can still see what they would be registering to get at. The
    panel's own shadow and solid fill do the separating. */
 .gate::backdrop{
-  background:rgba(40,38,23,.38);
+  background:rgba(24,6,9,.38);
 }
 
 .gate__inner{
