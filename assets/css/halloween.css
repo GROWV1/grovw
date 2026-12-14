@@ -25,8 +25,8 @@
 .hero__veil {
   background:
     radial-gradient(90% 60% at 72% 18%, rgba(217, 139, 74, 0.26) 0%, rgba(217, 139, 74, 0) 60%),
-    radial-gradient(120% 70% at 30% 60%, rgba(42, 27, 46, 0.55) 0%, rgba(42, 27, 46, 0.34) 45%, rgba(42, 11, 15, 0.90) 100%),
-    linear-gradient(180deg, rgba(42, 27, 46, 0.58) 0%, rgba(42, 11, 15, 0.42) 38%, rgba(42, 11, 15, 0.92) 100%);
+    radial-gradient(120% 70% at 30% 60%, rgba(42, 27, 46, 0.55) 0%, rgba(42, 27, 46, 0.34) 45%, rgba(71, 67, 41, 0.90) 100%),
+    linear-gradient(180deg, rgba(42, 27, 46, 0.58) 0%, rgba(71, 67, 41, 0.42) 38%, rgba(71, 67, 41, 0.92) 100%);
 }
 
 /* A low harvest-moon glow behind the headline, so the dusk has a source. */
@@ -137,7 +137,7 @@
 .hallo--ghost-b,
 .hallo--ghost-c,
 .hallo--ghost-d {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath fill='%23FFFFFF' d='M32 4C18.7 4 8 14.7 8 28v38 q6 6 12 0 q6 -6 12 0 q6 6 12 0 q6 -6 12 0 V28C56 14.7 45.3 4 32 4z'/%3E%3Ccircle cx='23' cy='29' r='3.6' fill='%232A0B0F'/%3E%3Ccircle cx='41' cy='29' r='3.6' fill='%232A0B0F'/%3E%3Cpath d='M26 40q6 6 12 0' stroke='%232A0B0F' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='37' r='3' fill='%23D98B4A' opacity='.5'/%3E%3Ccircle cx='47' cy='37' r='3' fill='%23D98B4A' opacity='.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath fill='%23FFFFFF' d='M32 4C18.7 4 8 14.7 8 28v38 q6 6 12 0 q6 -6 12 0 q6 6 12 0 q6 -6 12 0 V28C56 14.7 45.3 4 32 4z'/%3E%3Ccircle cx='23' cy='29' r='3.6' fill='%23474329'/%3E%3Ccircle cx='41' cy='29' r='3.6' fill='%23474329'/%3E%3Cpath d='M26 40q6 6 12 0' stroke='%23474329' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='37' r='3' fill='%23D98B4A' opacity='.5'/%3E%3Ccircle cx='47' cy='37' r='3' fill='%23D98B4A' opacity='.5'/%3E%3C/svg%3E");
 }
 .hallo--ghost-a {
   width: clamp(62px, 6.6vw, 100px); aspect-ratio: 64/72;

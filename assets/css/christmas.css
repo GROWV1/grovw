@@ -35,8 +35,8 @@
   .hero__veil{
     background:
       radial-gradient(95% 62% at 64% 18%, rgba(120,170,210,.10) 0%, rgba(120,170,210,0) 62%),
-      radial-gradient(120% 75% at 30% 55%, rgba(36,10,13,.26) 0%, rgba(36,10,13,.20) 45%, rgba(36,10,13,.42) 100%),
-      linear-gradient(180deg, rgba(36,10,13,.34) 0%, rgba(52,15,20,.14) 34%, rgba(36,10,13,.56) 72%, rgba(36,10,13,.88) 100%);
+      radial-gradient(120% 75% at 30% 55%, rgba(61,57,35,.26) 0%, rgba(61,57,35,.20) 45%, rgba(61,57,35,.42) 100%),
+      linear-gradient(180deg, rgba(61,57,35,.34) 0%, rgba(88,83,51,.14) 34%, rgba(61,57,35,.56) 72%, rgba(61,57,35,.88) 100%);
   }
 }
 @media (max-width:767px){
@@ -44,10 +44,10 @@
     background:
       radial-gradient(120% 40% at 60% 10%, rgba(120,170,210,.10) 0%, rgba(120,170,210,0) 70%),
       linear-gradient(180deg,
-        rgba(36,10,13,.22) 0%,
-        rgba(36,10,13,.28) 22%,
-        rgba(36,10,13,.78) 42%,
-        rgba(36,10,13,.94) 100%);
+        rgba(61,57,35,.22) 0%,
+        rgba(61,57,35,.28) 22%,
+        rgba(61,57,35,.78) 42%,
+        rgba(61,57,35,.94) 100%);
   }
 }
 /* A soft scrim behind the text block. Lighter than the autumn one for the
@@ -55,13 +55,13 @@
 .hero__content--center::before{
   content:"";position:absolute;top:8%;left:50%;width:min(76vw,900px);height:70%;
   transform:translateX(-50%);border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(60% 50% at 50% 50%, rgba(36,10,13,.34) 0%, rgba(36,10,13,.14) 58%, transparent 78%);
+  background:radial-gradient(60% 50% at 50% 50%, rgba(61,57,35,.34) 0%, rgba(61,57,35,.14) 58%, transparent 78%);
 }
-.hero__headline{text-shadow:0 2px 18px rgba(24,6,9,.55), 0 1px 3px rgba(24,6,9,.45)}
-.hero .eyebrow{text-shadow:0 2px 12px rgba(24,6,9,.6)}
-.hero__scroll-label{text-shadow:0 1px 8px rgba(24,6,9,.75)}
+.hero__headline{text-shadow:0 2px 18px rgba(40,38,23,.55), 0 1px 3px rgba(40,38,23,.45)}
+.hero .eyebrow{text-shadow:0 2px 12px rgba(40,38,23,.6)}
+.hero__scroll-label{text-shadow:0 1px 8px rgba(40,38,23,.75)}
 /* The seller hero is still a sharp photograph, so it keeps its shadows. */
-.sell-hero h1,.sell-hero .lede{text-shadow:0 2px 10px rgba(24,6,9,.55)}
+.sell-hero h1,.sell-hero .lede{text-shadow:0 2px 10px rgba(40,38,23,.55)}
 
 /* ---------- Holiday accents further down the page ---------- */
 .section--ink .eyebrow--gold,.mission .eyebrow--gold{color:var(--gilt)}
@@ -89,7 +89,7 @@
 .season--e{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%20%3Cg%20stroke='%23DCEAF6'%20stroke-width='3.4'%20stroke-linecap='round'%20fill='none'%3E%20%3Cpath%20d='M32%205v54M10.6%2017.5l42.8%2024.7M53.4%2017.5L10.6%2042.2'/%3E%20%3Cpath%20d='M32%2014l-6.5%206.5M32%2014l6.5%206.5M32%2050l-6.5-6.5M32%2050l6.5-6.5'/%3E%20%3Cpath%20d='M16.5%2022.5l-1.7%208.9M16.5%2022.5l8.9-1.7M47.5%2041.5l1.7-8.9M47.5%2041.5l-8.9%201.7'/%3E%20%3Cpath%20d='M47.5%2022.5l1.7%208.9M47.5%2022.5l-8.9-1.7M16.5%2041.5l-1.7-8.9M16.5%2041.5l8.9%201.7'/%3E%20%3C/g%3E%3C/svg%3E")}
 .season--f{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2072'%3E%20%3Cpath%20d='M24%2066V28a13%2013%200%200%201%2026%200'%20stroke='%23F4F7F9'%20stroke-width='13'%20fill='none'%20stroke-linecap='round'/%3E%20%3Cpath%20d='M24%2066V28a13%2013%200%200%201%2026%200'%20stroke='%23C8372B'%20stroke-width='13'%20fill='none'%20stroke-linecap='butt'%20stroke-dasharray='7%2011'/%3E%20%3C/svg%3E")}
 .season--g{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%20%3Cg%20stroke='%23F2F8FD'%20stroke-width='3.4'%20stroke-linecap='round'%20fill='none'%3E%20%3Cpath%20d='M32%205v54M10.6%2017.5l42.8%2024.7M53.4%2017.5L10.6%2042.2'/%3E%20%3Cpath%20d='M32%2014l-6.5%206.5M32%2014l6.5%206.5M32%2050l-6.5-6.5M32%2050l6.5-6.5'/%3E%20%3Cpath%20d='M16.5%2022.5l-1.7%208.9M16.5%2022.5l8.9-1.7M47.5%2041.5l1.7-8.9M47.5%2041.5l-8.9%201.7'/%3E%20%3Cpath%20d='M47.5%2022.5l1.7%208.9M47.5%2022.5l-8.9-1.7M16.5%2041.5l-1.7-8.9M16.5%2041.5l8.9%201.7'/%3E%20%3C/g%3E%3C/svg%3E")}
-.season--h{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2084'%3E%20%3Ccircle%20cx='32'%20cy='63'%20r='18'%20fill='%23F2C230'/%3E%20%3Ccircle%20cx='32'%20cy='37'%20r='13'%20fill='%23F6CF4A'/%3E%20%3Crect%20x='17'%20y='22'%20width='30'%20height='5'%20rx='2.5'%20fill='%232A0B0F'/%3E%20%3Crect%20x='23'%20y='7'%20width='18'%20height='16'%20rx='2'%20fill='%232A0B0F'/%3E%20%3Crect%20x='23'%20y='19'%20width='18'%20height='4'%20fill='%23C8372B'/%3E%20%3Ccircle%20cx='28'%20cy='35'%20r='1.9'%20fill='%232A0B0F'/%3E%3Ccircle%20cx='36'%20cy='35'%20r='1.9'%20fill='%232A0B0F'/%3E%20%3Cpath%20d='M38%2039l9%202.4-9%202.4z'%20fill='%23D9822B'/%3E%20%3Cpath%20d='M26%2044q6%204%2012%200'%20stroke='%232A0B0F'%20stroke-width='1.6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='32'%20cy='56'%20r='2.3'%20fill='%23C8372B'/%3E%3Ccircle%20cx='32'%20cy='65'%20r='2.3'%20fill='%23C8372B'/%3E%20%3Cpath%20d='M14%2044l-9-7M50%2044l9-7'%20stroke='%236E4524'%20stroke-width='2.8'%20stroke-linecap='round'/%3E%20%3C/svg%3E")}
+.season--h{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2084'%3E%20%3Ccircle%20cx='32'%20cy='63'%20r='18'%20fill='%23F2C230'/%3E%20%3Ccircle%20cx='32'%20cy='37'%20r='13'%20fill='%23F6CF4A'/%3E%20%3Crect%20x='17'%20y='22'%20width='30'%20height='5'%20rx='2.5'%20fill='%23474329'/%3E%20%3Crect%20x='23'%20y='7'%20width='18'%20height='16'%20rx='2'%20fill='%23474329'/%3E%20%3Crect%20x='23'%20y='19'%20width='18'%20height='4'%20fill='%23C8372B'/%3E%20%3Ccircle%20cx='28'%20cy='35'%20r='1.9'%20fill='%23474329'/%3E%3Ccircle%20cx='36'%20cy='35'%20r='1.9'%20fill='%23474329'/%3E%20%3Cpath%20d='M38%2039l9%202.4-9%202.4z'%20fill='%23D9822B'/%3E%20%3Cpath%20d='M26%2044q6%204%2012%200'%20stroke='%23474329'%20stroke-width='1.6'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='32'%20cy='56'%20r='2.3'%20fill='%23C8372B'/%3E%3Ccircle%20cx='32'%20cy='65'%20r='2.3'%20fill='%23C8372B'/%3E%20%3Cpath%20d='M14%2044l-9-7M50%2044l9-7'%20stroke='%236E4524'%20stroke-width='2.8'%20stroke-linecap='round'/%3E%20%3C/svg%3E")}
 .season--i{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2074'%3E%20%3Cg%20fill='%23B5752F'%3E%20%3Ccircle%20cx='32'%20cy='13'%20r='11.5'/%3E%20%3Crect%20x='5'%20y='27'%20width='54'%20height='10.5'%20rx='5.25'/%3E%20%3Crect%20x='21.5'%20y='23'%20width='21'%20height='29'%20rx='8'/%3E%20%3Crect%20x='20.5'%20y='47'%20width='9.5'%20height='21'%20rx='4.75'/%3E%20%3Crect%20x='34'%20y='47'%20width='9.5'%20height='21'%20rx='4.75'/%3E%20%3C/g%3E%20%3Ccircle%20cx='28'%20cy='11'%20r='1.9'%20fill='%233A2412'/%3E%3Ccircle%20cx='36'%20cy='11'%20r='1.9'%20fill='%233A2412'/%3E%20%3Cpath%20d='M27.5%2017q4.5%203.4%209%200'%20stroke='%233A2412'%20stroke-width='1.9'%20fill='none'%20stroke-linecap='round'/%3E%20%3Ccircle%20cx='32'%20cy='32'%20r='2.1'%20fill='%23F6F2E8'/%3E%3Ccircle%20cx='32'%20cy='40'%20r='2.1'%20fill='%23F6F2E8'/%3E%20%3C/svg%3E")}
 
 /* ---- positions: the geometry already validated in October ---- */

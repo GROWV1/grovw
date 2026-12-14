@@ -36,8 +36,8 @@
   .hero__veil{
     background:
       radial-gradient(95% 62% at 64% 20%, rgba(214,146,78,.13) 0%, rgba(214,146,78,0) 62%),
-      radial-gradient(120% 75% at 30% 55%, rgba(42,11,15,.22) 0%, rgba(42,11,15,.16) 45%, rgba(42,11,15,.38) 100%),
-      linear-gradient(180deg, rgba(42,11,15,.30) 0%, rgba(122,70,36,.10) 34%, rgba(42,11,15,.52) 72%, rgba(42,11,15,.88) 100%);
+      radial-gradient(120% 75% at 30% 55%, rgba(71,67,41,.22) 0%, rgba(71,67,41,.16) 45%, rgba(71,67,41,.38) 100%),
+      linear-gradient(180deg, rgba(71,67,41,.30) 0%, rgba(122,70,36,.10) 34%, rgba(71,67,41,.52) 72%, rgba(71,67,41,.88) 100%);
   }
 }
 /* Phones keep the portrait crop's own staging from styles.css, just lighter
@@ -47,10 +47,10 @@
     background:
       radial-gradient(120% 40% at 60% 10%, rgba(214,146,78,.12) 0%, rgba(214,146,78,0) 70%),
       linear-gradient(180deg,
-        rgba(42,11,15,.18) 0%,
-        rgba(42,11,15,.24) 22%,
-        rgba(42,11,15,.78) 42%,
-        rgba(42,11,15,.94) 100%);
+        rgba(71,67,41,.18) 0%,
+        rgba(71,67,41,.24) 22%,
+        rgba(71,67,41,.78) 42%,
+        rgba(71,67,41,.94) 100%);
   }
 }
 /* A neutral scrim sized to the text block — buys back the legibility the
@@ -58,17 +58,17 @@
 .hero__content--center::before{
   content:"";position:absolute;top:6%;left:50%;width:min(76vw,900px);height:76%;
   transform:translateX(-50%);border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(60% 50% at 50% 50%, rgba(42,11,15,.42) 0%, rgba(42,11,15,.18) 58%, transparent 78%);
+  background:radial-gradient(60% 50% at 50% 50%, rgba(71,67,41,.42) 0%, rgba(71,67,41,.18) 58%, transparent 78%);
 }
-.hero__headline{text-shadow:0 2px 18px rgba(24,6,9,.55), 0 1px 3px rgba(24,6,9,.45)}
-.hero__invite,.hero .eyebrow{text-shadow:0 2px 12px rgba(24,6,9,.6)}
+.hero__headline{text-shadow:0 2px 18px rgba(40,38,23,.55), 0 1px 3px rgba(40,38,23,.45)}
+.hero__invite,.hero .eyebrow{text-shadow:0 2px 12px rgba(40,38,23,.6)}
 /* The header is a solid white bar now, so its text no longer sits on the
    photograph and no longer needs a shadow to survive it. A dark shadow under
    dark text on white only reads as smudge. */
-.hero__scroll-label{text-shadow:0 1px 8px rgba(24,6,9,.75)}
-.hero__actions .cta--ghost{text-shadow:0 1px 8px rgba(24,6,9,.7)}
+.hero__scroll-label{text-shadow:0 1px 8px rgba(40,38,23,.75)}
+.hero__actions .cta--ghost{text-shadow:0 1px 8px rgba(40,38,23,.7)}
 /* The seller hero is a photograph too, so it takes the same treatment. */
-.sell-hero h1,.sell-hero .lede{text-shadow:0 2px 10px rgba(24,6,9,.55)}
+.sell-hero h1,.sell-hero .lede{text-shadow:0 2px 10px rgba(40,38,23,.55)}
 
 /* ---------- Hero CTA: fall maroon, not gold ---------- */
 .hero__actions .cta--gold{
