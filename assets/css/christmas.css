@@ -35,8 +35,8 @@
   .hero__veil{
     background:
       radial-gradient(95% 62% at 64% 18%, rgba(120,170,210,.10) 0%, rgba(120,170,210,0) 62%),
-      radial-gradient(120% 75% at 30% 55%, rgba(36,10,13,.26) 0%, rgba(36,10,13,.20) 45%, rgba(36,10,13,.42) 100%),
-      linear-gradient(180deg, rgba(36,10,13,.34) 0%, rgba(52,15,20,.14) 34%, rgba(36,10,13,.56) 72%, rgba(36,10,13,.88) 100%);
+      radial-gradient(120% 75% at 30% 55%, rgba(12,24,20,.38) 0%, rgba(12,24,20,.32) 45%, rgba(12,24,20,.54) 100%),
+      linear-gradient(180deg, rgba(12,24,20,.44) 0%, rgba(14,40,34,.26) 34%, rgba(12,24,20,.64) 72%, rgba(12,24,20,.90) 100%);
   }
 }
 @media (max-width:767px){
@@ -44,10 +44,10 @@
     background:
       radial-gradient(120% 40% at 60% 10%, rgba(120,170,210,.10) 0%, rgba(120,170,210,0) 70%),
       linear-gradient(180deg,
-        rgba(36,10,13,.22) 0%,
-        rgba(36,10,13,.28) 22%,
-        rgba(36,10,13,.78) 42%,
-        rgba(36,10,13,.94) 100%);
+        rgba(12,24,20,.34) 0%,
+        rgba(12,24,20,.40) 22%,
+        rgba(12,24,20,.78) 42%,
+        rgba(12,24,20,.94) 100%);
   }
 }
 /* A soft scrim behind the text block. Lighter than the autumn one for the
@@ -55,13 +55,13 @@
 .hero__content--center::before{
   content:"";position:absolute;top:8%;left:50%;width:min(76vw,900px);height:70%;
   transform:translateX(-50%);border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(60% 50% at 50% 50%, rgba(36,10,13,.34) 0%, rgba(36,10,13,.14) 58%, transparent 78%);
+  background:radial-gradient(60% 50% at 50% 50%, rgba(12,24,20,.34) 0%, rgba(12,24,20,.14) 58%, transparent 78%);
 }
-.hero__headline{text-shadow:0 2px 18px rgba(24,6,9,.55), 0 1px 3px rgba(24,6,9,.45)}
-.hero .eyebrow{text-shadow:0 2px 12px rgba(24,6,9,.6)}
-.hero__scroll-label{text-shadow:0 1px 8px rgba(24,6,9,.75)}
+.hero__headline{text-shadow:0 2px 18px rgba(8,16,12,.55), 0 1px 3px rgba(8,16,12,.45)}
+.hero .eyebrow{text-shadow:0 2px 12px rgba(8,16,12,.6)}
+.hero__scroll-label{text-shadow:0 1px 8px rgba(8,16,12,.75)}
 /* The seller hero is still a sharp photograph, so it keeps its shadows. */
-.sell-hero h1,.sell-hero .lede{text-shadow:0 2px 10px rgba(24,6,9,.55)}
+.sell-hero h1,.sell-hero .lede{text-shadow:0 2px 10px rgba(8,16,12,.55)}
 
 /* ---------- Holiday accents further down the page ---------- */
 .section--ink .eyebrow--gold,.mission .eyebrow--gold{color:var(--gilt)}
@@ -209,7 +209,7 @@
    Santa — three passes, three heights
    ---------------------------------------------------------
    No stop, no shovel: he simply crosses the hero left to right three times
-   in a 42s cycle, at a different altitude each time — over the headline,
+   in a 63s cycle, at a different altitude each time — over the headline,
    through the gap below it, and low across the neighbourhood. Always the
    same direction, so the artwork never has to mirror and the sleigh never
    has to flip through zero width off stage.
@@ -218,7 +218,7 @@
   position:absolute;top:0;left:0;z-index:2;
   width:clamp(118px,12vw,185px);aspect-ratio:230/120;
   pointer-events:none;opacity:0;
-  animation:santa-pass 42s linear infinite 3s;
+  animation:santa-pass 63s linear infinite 3s;
 }
 .santa__rig,.santa__arm,.santa__man{position:absolute;display:block;background-repeat:no-repeat;
                         background-size:contain;background-position:center}
@@ -292,7 +292,7 @@
   width:clamp(15px,1.8vw,26px);aspect-ratio:1;
   background-repeat:no-repeat;background-size:contain;background-position:center;
   opacity:0;pointer-events:none;z-index:1;
-  animation-duration:42s;animation-timing-function:linear;
+  animation-duration:63s;animation-timing-function:linear;
   animation-iteration-count:infinite;animation-delay:3s;
 }
 .present--1{left:24%;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%20%3Crect%20x='4'%20y='19'%20width='40'%20height='25'%20rx='3'%20fill='%23C8372B'/%3E%20%3Crect%20x='3'%20y='17'%20width='42'%20height='8'%20rx='2.5'%20fill='%23A82A20'/%3E%20%3Crect%20x='20'%20y='17'%20width='8'%20height='27'%20fill='%23E3C169'/%3E%20%3Cpath%20d='M24%2017c-6-9-15-3-9%200zM24%2017c6-9%2015-3%209%200z'%20fill='%23E3C169'/%3E%20%3C/svg%3E");animation-name:drop-1}
