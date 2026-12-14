@@ -11,12 +11,12 @@
    ========================================================= */
 
 :root{
-  --ink:#0E1A14; --ink-2:#142219; --ink-3:#1B2C24;
+  --ink:#2A0B0F; --ink-2:#340F14; --ink-3:#42161C;
   --gold:#BFA164; --gold-2:#D9C28C; --gold-3:#8E7842;
   --gold-soft:rgba(191,161,100,.14);
   --cream:#F5F1EA; --cream-2:#EBE4D5; --paper:#FFFFFF;
   --char:#1F1F1F; --char-2:#3A3A3A; --mute:#6B6F6C;
-  --hairline:rgba(20,34,25,.12);
+  --hairline:rgba(52,15,20,.12);
   --ok:#2E6B45; --ok-soft:#E2EDE6;
   --warn:#8A6414; --warn-soft:#F5EDDA;
 
@@ -27,7 +27,7 @@
   --max-w:1120px; --max-w-narrow:720px;
   --radius:8px; --radius-lg:14px;
   --ease-out:cubic-bezier(.22,1,.36,1);
-  --shadow:0 1px 2px rgba(14,26,20,.06),0 12px 32px -16px rgba(14,26,20,.25);
+  --shadow:0 1px 2px rgba(42,11,15,.06),0 12px 32px -16px rgba(42,11,15,.25);
 }
 
 *,*::before,*::after{box-sizing:border-box}
