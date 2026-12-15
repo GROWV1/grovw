@@ -104,9 +104,13 @@ rate per traffic source, which is the whole point.
 
 ## Worth knowing
 
-- **This sets cookies.** GA4 and the Meta pixel both do. There's no consent
-  banner on the site. That's normal practice for a US small business, but if
-  you ever market to EU visitors you'd need one.
+- **Cookies need consent.** A cookie banner (`assets/js/consent.js`) asks
+  every visitor. Until they click **Accept**, GA4 runs in Google Consent Mode
+  with no cookies and sends only cookieless pings, so GA4 reports will show
+  *modelled* numbers for visitors who decline or ignore the banner. The Meta
+  pixel only loads after Accept. Browsers sending Global Privacy Control are
+  treated as Decline. `cookies.html` and `privacy.html` describe exactly this,
+  so change them together with the code.
 - **Don't count your own visits.** Either set `DEBUG: true` and avoid clicking
   around on the live site, or add an IP filter in GA4 →
   Admin → Data filters.
