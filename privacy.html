@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/consent.css">
 
   <!--
     KEEP THIS PAGE TRUE. A privacy policy is a promise, and the legal risk
@@ -52,7 +53,7 @@
     .legal__inner p,.legal__inner li{color:rgba(255,255,255,.82);max-width:none;line-height:1.7}
     .legal__inner ul{padding-left:1.2em;margin:var(--space-2) 0 0}
     .legal__inner li{margin:.35em 0}
-    .legal__inner a{color:var(--gold-2)}
+    .legal__inner a,.legal__inner .cookie-settings-link{color:var(--gold-2)}
     .legal__inner a:hover{color:#fff}
     .legal__inner strong{color:#fff;font-weight:600}
 
@@ -63,7 +64,7 @@
 
     .legal__foot{border-top:1px solid var(--ink-line);padding:var(--space-5) var(--pad-side);
       text-align:center;font-size:var(--fs-small);color:rgba(255,255,255,.55)}
-    .legal__foot a{color:rgba(255,255,255,.75)}
+    .legal__foot a,.legal__foot .cookie-settings-link{color:rgba(255,255,255,.75)}
     .legal__foot p{margin:0 auto;max-width:70ch}
     .legal__foot p + p{margin-top:var(--space-2)}
   </style>
@@ -89,14 +90,15 @@
           <h1 class="display display--md">Privacy Policy</h1>
           <p class="legal__dates">
             Effective date: <strong>December 8, 2026</strong> &middot;
-            Last updated: <strong>December 8, 2026</strong>
+            Last updated: <strong>December 15, 2026</strong>
           </p>
 
           <div class="legal__summary">
             <p><strong>The short version.</strong> When you fill out a form on this
             site, your details go to a Google Sheet and to Jonathan Perez's email so
-            we can get back to you about real estate. We use Google Analytics, which
-            uses cookies, to see how the site is used. We do not sell your
+            we can get back to you about real estate. We use Google Analytics to see
+            how the site is used; its cookies are only set if you click
+            &ldquo;Accept&rdquo; on our cookie banner. We do not sell your
             information. You can ask us to delete it at any time by emailing
             <a href="mailto:jonathan@mygrowv.com?subject=Privacy%20request">jonathan@mygrowv.com</a>
             or calling <a href="tel:+18018888817">(801)&nbsp;888-8817</a>.</p>
@@ -188,15 +190,23 @@
           </ul>
 
           <h2>Google Analytics and cookies</h2>
-          <p>This site uses <strong>Google Analytics</strong>, a web analytics service
-          provided by Google LLC. Google Analytics <strong>uses cookies</strong> (small
-          files stored in your browser) <strong>to collect traffic data</strong>, such
+          <p>Our <a href="cookies.html">Cookie Policy</a> lists every cookie and
+          browser-storage item this site uses. In short: this site uses
+          <strong>Google Analytics</strong>, a web analytics service provided by
+          Google LLC. <strong>If you click &ldquo;Accept&rdquo; on our cookie
+          banner</strong>, Google Analytics uses cookies (small files stored in your
+          browser) to collect traffic data. If you decline, have not chosen yet, or
+          your browser sends a Global Privacy Control signal, it sets no cookies and
+          sends Google only limited, cookieless measurements. Traffic data includes
+          information such
           as the pages you visit, how long you stay, the links and buttons you click
           (for example, the phone number or a form button), the website that referred
           you, your browser and device type, and your approximate location based on
           your internet address. We use this to understand how the site is used. It
           does not tell us your name.</p>
           <ul>
+            <li>Change your choice at any time:
+            <button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button>.</li>
             <li>Learn how Google uses this data:
             <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites that use its services</a>.</li>
             <li>Opt out of Google Analytics on every site:
@@ -204,10 +214,11 @@
             <li>You can also block or delete cookies in your browser settings. The site
             will still work if you do.</li>
           </ul>
-          <p><strong>Do Not Track.</strong> Some browsers send a &ldquo;Do Not
-          Track&rdquo; signal. There is no common standard for how websites should
-          respond to it, so this site does not currently change its behavior when it
-          receives one. You can still use the opt-out options above.</p>
+          <p><strong>Do Not Track and Global Privacy Control.</strong> We honor the
+          Global Privacy Control (GPC) signal as a request to decline analytics
+          cookies. Some browsers instead send an older &ldquo;Do Not Track&rdquo;
+          signal; there is no common standard for it, so the site does not change its
+          behavior for it. You can still use the options above.</p>
 
           <h2>Links to other websites</h2>
           <p>Some links, including &ldquo;View Properties,&rdquo; take you to other
@@ -230,11 +241,28 @@
           requires a real estate brokerage to keep, such as records of a transaction
           we handled for you.</p>
 
+          <h2>How long we keep it</h2>
+          <p>We keep lead information for as long as we are helping you, and then for
+          up to <strong>[3 years]</strong> after our last contact so we can follow up
+          on your real estate plans, unless you ask us to delete it sooner. Records of
+          a transaction we handled are kept for as long as Utah law requires
+          brokerages to keep them.
+          <!-- PLACEHOLDER: confirm the retention period you actually follow and
+               replace "[3 years]". --></p>
+
           <h2>How we protect your information</h2>
           <p>We limit access to the people at GROWV who need it and use accounts
           protected by passwords. No website or email system is perfectly secure, so we
           cannot guarantee absolute security, but we take reasonable steps to protect
           what you share with us.</p>
+
+          <h2>Your rights under Utah law</h2>
+          <p>Utah&rsquo;s Consumer Privacy Act gives Utah residents rights to access,
+          delete, and copy their personal data and to opt out of its sale and of
+          targeted advertising, where the law applies to a business. Whether or not
+          it applies to GROWV, we honor those requests: use the contact options under
+          &ldquo;Your choices, including deletion&rdquo; above. We do not sell
+          personal data and do not use it for targeted advertising.</p>
 
           <h2>Children</h2>
           <p>This site is meant for adults buying, selling, or renting real estate. We do
@@ -245,6 +273,11 @@
           <p>If we change how we collect or use information, we will update this page
           and change the &ldquo;Last updated&rdquo; date at the top. If the change is
           significant, we will also post a notice on the home page.</p>
+
+          <h2>Related policies</h2>
+          <p>Please also read our <a href="cookies.html">Cookie Policy</a> and our
+          <a href="terms.html">Terms of Use &amp; Disclaimers</a>, which explain
+          the limits of the information on this site and the terms for using it.</p>
 
           <h2>Contact us</h2>
           <p>Questions about this policy? Contact GROWV LLC at
@@ -259,7 +292,9 @@
             envían al correo de Jonathan Perez para poder comunicarnos con usted sobre
             bienes raíces. Si empieza a escribir en la ventana de registro y sale sin
             enviarla, lo que ya escribió puede llegarnos de todos modos. Usamos Google
-            Analytics, que utiliza cookies para recopilar datos de tráfico. No vendemos
+            Analytics; sus cookies solo se activan si usted hace clic en
+            &ldquo;Aceptar&rdquo; en el aviso de cookies (vea nuestra
+            <a href="cookies.html">Política de cookies</a>). No vendemos
             su información. Para ver, corregir o borrar sus datos, escriba a
             <a href="mailto:jonathan@mygrowv.com?subject=Solicitud%20de%20privacidad">jonathan@mygrowv.com</a>
             o llame al <a href="tel:+18019403551">(801)&nbsp;940-3551</a>. Responderemos
@@ -276,11 +311,15 @@
          Equal Housing Opportunity.</p>
       <p>GROWV Office License 14273423-CN00 &middot; Jonathan Perez License 8651639-PB00 &middot;
          <a href="/">Return to mygrowv.com</a></p>
+      <p><a href="privacy.html">Privacy Policy</a> &middot; <a href="cookies.html">Cookie Policy</a> &middot;
+         <a href="terms.html">Terms of Use &amp; Disclaimers</a> &middot;
+         <button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></p>
     </footer>
 
   </div>
 
   <script src="assets/js/analytics.js" defer></script>
+  <script src="assets/js/consent.js" defer></script>
   <script>
     document.getElementById('year').textContent = String(new Date().getFullYear());
   </script>

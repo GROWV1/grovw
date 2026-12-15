@@ -30,6 +30,24 @@ const CONFIG = {
   DEBUG: true,
 };
 
+/* ---------- cookie consent ----------
+   The cookie banner (assets/js/consent.js) stores the visitor's choice in
+   localStorage under 'growv_consent' as 'granted' or 'denied'.
+
+   - No choice yet, 'denied', or a Global Privacy Control signal:
+       GA4 runs in Google Consent Mode with analytics_storage = 'denied'.
+       It sets NO cookies and sends only cookieless pings, which GA uses
+       for modelled totals. The Meta pixel does not load at all.
+   - 'granted':
+       GA4 sets its normal cookies; the Meta pixel (if an ID is set) loads.
+
+   cookies.html and privacy.html describe exactly this. Change them
+   together with this logic. */
+const CONSENT_KEY = 'growv_consent';
+const readConsent = () => {
+  try { return window.localStorage.getItem(CONSENT_KEY); } catch (_) { return null; }
+};
+
 (() => {
   'use strict';
 
@@ -41,6 +59,14 @@ const CONFIG = {
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
+    // Must run before 'config'. Ads storage stays denied: this site does not
+    // use Google Ads remarketing. Revisit (and update cookies.html) if it does.
+    window.gtag('consent', 'default', {
+      analytics_storage: consentGranted() ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
     window.gtag('js', new Date());
     // The whole site is one page, so send_page_view on load is correct.
     window.gtag('config', id, { send_page_view: true });
@@ -58,8 +84,28 @@ const CONFIG = {
     window.fbq('track', 'PageView');
   };
 
+  function consentGranted() { return readConsent() === 'granted'; }
+
   if (CONFIG.GA4_ID) loadGA4(CONFIG.GA4_ID);
-  if (CONFIG.META_PIXEL_ID) loadMeta(CONFIG.META_PIXEL_ID);
+  if (CONFIG.META_PIXEL_ID && consentGranted()) loadMeta(CONFIG.META_PIXEL_ID);
+
+  // Called by consent.js when the visitor clicks Accept or Decline.
+  window.growvSetConsent = (granted) => {
+    if (CONFIG.DEBUG) console.log('[analytics] consent', granted ? 'granted' : 'denied');
+    if (window.gtag) window.gtag('consent', 'update', { analytics_storage: granted ? 'granted' : 'denied' });
+    if (granted && CONFIG.META_PIXEL_ID && !window.fbq) loadMeta(CONFIG.META_PIXEL_ID);
+    if (!granted) {
+      // Remove GA cookies already set on this domain.
+      document.cookie.split(';').map((c) => c.split('=')[0].trim())
+        .filter((n) => /^_ga/.test(n) || n === '_fbp')
+        .forEach((n) => {
+          const host = location.hostname.replace(/^www\./, '');
+          ['', '; domain=.' + host, '; domain=' + location.hostname].forEach((d) => {
+            document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+          });
+        });
+    }
+  };
 
   /* ---------- one place to send an event ---------- */
   // metaName maps our event to the standard Meta event, where one fits —
