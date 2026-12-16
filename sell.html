@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/consent.css">
   <link rel="stylesheet" href="assets/css/christmas.css">
+  <!-- Full-screen hero and the glide to the next section. -->
+  <link rel="stylesheet" href="assets/css/hero-flip.css">
   <!-- No register-gate here on purpose. This page already asks for the
        visitor's details in the open; a popup over a form someone is filling
        in costs more leads than it collects. -->
@@ -186,18 +188,18 @@
     <span id="top" tabindex="-1" aria-hidden="true"></span>
 
     <!-- ===================== HERO ===================== -->
-    <section class="sell-hero" aria-labelledby="sell-title">
+    <section class="sell-hero" aria-labelledby="sell-title" data-flip-hero>
       <!-- Jonathan's own photograph. The Pexels fallback (sell-hero-lg.jpg,
            photo 7031581 by Max Vakhtbovych, free licence) is still in
            assets/images if this needs to go back. -->
-      <div class="sell-hero__bg">
+      <div class="sell-hero__bg" data-flip-media>
         <img src="assets/images/sell-hero-fall-lg.jpg"
              srcset="assets/images/sell-hero-fall-sm.jpg 700w, assets/images/sell-hero-fall-lg.jpg 1400w"
              sizes="100vw" alt="" loading="eager" fetchpriority="high" decoding="async">
       </div>
       <div class="sell-hero__veil"></div>
       <div class="container">
-        <div class="sell-hero__inner">
+        <div class="sell-hero__inner" data-flip-content>
           <p class="eyebrow eyebrow--gold">For Utah sellers</p>
           <h1 id="sell-title" class="display display--lg">
             Selling your home starts <br class="hero__brk">with the right strategy.
@@ -220,7 +222,7 @@
     </section>
 
     <!-- ===================== THE PROCESS ===================== -->
-    <section class="section section--cream" aria-labelledby="process-title">
+    <section class="section section--cream" aria-labelledby="process-title" data-flip-sheet>
       <div class="container">
         <header class="section-head reveal" data-reveal>
           <p class="eyebrow eyebrow--gold">The listing process</p>
@@ -440,6 +442,7 @@
   <script src="assets/js/analytics.js" defer></script>
   <script src="assets/js/consent.js" defer></script>
   <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/hero-flip.js" defer></script>
   <script defer>
     document.addEventListener('DOMContentLoaded', () => {
       // Which of the two hero choices sellers actually use.
