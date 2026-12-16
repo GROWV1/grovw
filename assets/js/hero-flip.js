@@ -1,22 +1,25 @@
 /* =========================================================
-   GROWV — hero "flip" to the team
+   GROWV — full-screen hero that glides to the next section
    ---------------------------------------------------------
+   Used on any page whose hero carries data-flip-hero (home and Sell).
    While the visitor is on the hero, the first downward scroll (wheel,
-   trackpad, swipe, or arrow / Page Down / Space) glides straight to the
-   agents section in about 0.7s instead of crawling through the photo.
-   Scrolling up from the top of the agents section glides back the same way.
+   trackpad, swipe, or arrow / Page Down / Space) glides to the next section
+   in about 1.3s. Scrolling up from the top of that section glides back.
    Anywhere else on the page, scrolling is completely normal.
 
-   It also drives a scroll-linked effect on the hero: --hero-p goes 0 -> 1
-   as the hero leaves the screen, and modern.css uses it to lift, fade and
-   zoom the hero while the team section slides up over it.
+   It also sets --hero-p (0 -> 1 as the hero leaves the screen), which
+   hero-flip.css uses to lift and fade the hero text and ease the photo
+   forward while the next section slides up over it like a panel.
 
-   Remove the <script> tag in index.html to turn all of this off.
+   Remove this <script> tag and hero-flip.css from a page to turn it off.
    ========================================================= */
 (() => {
-  const hero = document.querySelector('.hero');
-  const team = document.getElementById('team');
-  if (!hero || !team) return;
+  const hero = document.querySelector('[data-flip-hero]');
+  if (!hero) return;
+  // data-flip-hero="#id" names the destination; otherwise the next section.
+  const sel = hero.getAttribute('data-flip-hero');
+  const team = (sel && document.querySelector(sel)) || hero.nextElementSibling;
+  if (!team) return;
 
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -41,8 +44,9 @@
   const teamTop = () =>
     Math.round(team.getBoundingClientRect().top + window.scrollY - headerH() + 1);
 
-  // Fast start, soft landing.
-  const ease = (t) => 1 - Math.pow(1 - t, 4);
+  // Gentle start, a long unhurried middle and a soft landing, so it feels
+  // like the page is being drawn down rather than jumping.
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   let busy = false;
   let lockUntil = 0;
@@ -57,7 +61,7 @@
     }
     busy = true;
     root.classList.add('is-gliding');
-    const dur = 720;
+    const dur = 1300;
     const t0 = performance.now();
     const step = (now) => {
       const t = Math.min(1, (now - t0) / dur);
