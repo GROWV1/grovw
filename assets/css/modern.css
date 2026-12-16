@@ -1,0 +1,246 @@
+/* =========================================================
+   GROWV — Modern refresh (home page)
+   ---------------------------------------------------------
+   An additive layer, loaded after styles.css and christmas.css on
+   index.html only. Delete its one <link> and the home page goes back to
+   the previous look; nothing in styles.css was changed.
+
+   What it does:
+   1. Hero photo much sharper (blur 1.4px -> 0.4px), with a lighter veil
+      so the neighbourhood actually reads, and the type held by a soft
+      gradient at the bottom instead of a dark wash over everything.
+   2. The hero snowman and the two hanging ornaments get a light blur so
+      they sit back in the scene instead of competing with the headline.
+   3. Dark frosted-glass header that floats over the photo.
+   4. Hero: a small "pill" eyebrow, an italic gold second line, a short
+      supporting line and flat, modern pill buttons in one row.
+   5. Tighter display type, rounder cards and softer surfaces below.
+   ========================================================= */
+
+:root {
+  --radius-lg: 20px;
+  --radius: 14px;
+  --glass-ink: rgba(14, 26, 20, 0.42);
+  --glass-line: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- 1. Hero photo: sharper, lighter veil ---------- */
+.hero__media img { filter: blur(0.4px) saturate(1.06); }
+@media (max-width: 767px) {
+  .hero__media img { filter: blur(0.3px) saturate(1.06); }
+}
+@media (min-width: 768px) {
+  .hero__veil {
+    background:
+      radial-gradient(62% 50% at 50% 52%, rgba(10,20,16,.62) 0%, rgba(10,20,16,.34) 58%, rgba(10,20,16,0) 100%),
+      linear-gradient(180deg, rgba(10,20,16,.55) 0%, rgba(10,20,16,.12) 24%, rgba(10,20,16,.10) 55%, rgba(10,20,16,.62) 86%, rgba(14,26,20,.96) 100%);
+  }
+}
+@media (max-width: 767px) {
+  .hero__veil {
+    background: linear-gradient(180deg,
+      rgba(10,20,16,.50) 0%,
+      rgba(10,20,16,.30) 20%,
+      rgba(10,20,16,.62) 44%,
+      rgba(10,20,16,.90) 100%);
+  }
+}
+/* The oval scrim from the seasonal layer is replaced by the radial above. */
+.hero__content--center::before { display: none; }
+
+/* ---------- 2. Soften the snowman and ornaments in the hero ---------- */
+.hero .season--h,
+.hero .season--a,
+.hero .season--b { filter: blur(1.6px); }
+@media (max-width: 899px) {
+  .hero .season--a { filter: blur(1px); }
+}
+
+/* ---------- 3. Header: dark frosted glass ---------- */
+.site-header {
+  background: rgba(14, 26, 20, 0.34);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+          backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background .35s var(--ease-out), box-shadow .35s var(--ease-out);
+}
+.site-header[data-scrolled="true"],
+html.is-nav-open .site-header {
+  background: rgba(14, 26, 20, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.6);
+}
+.brand__logo { filter: none; }
+.primary-nav a {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-weight: 500;
+}
+.primary-nav a::after { background: var(--gold-2); }
+.primary-nav a:hover,
+.primary-nav a:focus-visible { color: #fff; }
+.site-header .cta--ghost {
+  --cta-bg: var(--gold);
+  --cta-border: var(--gold);
+  --cta-fg: var(--ink);
+  --cta-shadow: none;
+  border-radius: 999px;
+  padding: 0.66em 1.25em;
+  font-size: 0.88rem;
+}
+.site-header .cta--ghost:hover,
+.site-header .cta--ghost:focus-visible { --cta-bg: var(--gold-2); --cta-border: var(--gold-2); --cta-fg: var(--ink); }
+.nav-toggle { border-color: rgba(255, 255, 255, 0.24); }
+.nav-toggle:hover { border-color: var(--gold-2); }
+.nav-toggle span { background: #fff; }
+
+/* ---------- 4. Hero content ---------- */
+.hero__chip {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  margin: 0 auto 1.4rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: var(--glass-ink);
+  border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.02em;
+  max-width: none;
+}
+.hero__chip-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold-2);
+  box-shadow: 0 0 0 4px rgba(217, 194, 140, 0.22);
+}
+.hero__headline {
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  line-height: 1.04;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+.hero__headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-2);
+}
+.hero__lead {
+  margin: 1.25rem auto 0;
+  max-width: 46ch;
+  font-size: clamp(1.02rem, 0.4vw + 0.95rem, 1.2rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Buttons: flat, modern pills. The gold bezel, gloss and sparkles are
+   switched off here; the gold hover trace from styles.css stays. */
+.hero__actions .cta--view,
+.hero__actions .cta--sell,
+.hero__actions .cta--join {
+  border-radius: 999px;
+  border: 1px solid var(--pill-line);
+  background-image: none;
+  background-color: var(--pill-bg);
+  color: var(--cta-fg);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+          backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
+}
+.hero__actions .cta--sell { --pill-bg: var(--gold);              --pill-line: var(--gold);              --cta-fg: var(--ink); }
+.hero__actions .cta--view { --pill-bg: rgba(255,255,255,0.94);   --pill-line: rgba(255,255,255,0.94);   --cta-fg: var(--ink); }
+.hero__actions .cta--join { --pill-bg: var(--glass-ink);          --pill-line: rgba(255,255,255,0.38);   --cta-fg: #fff; }
+.hero__actions .cta--sell:hover, .hero__actions .cta--sell:focus-visible { --pill-bg: var(--gold-2); --pill-line: var(--gold-2); }
+.hero__actions .cta--view:hover, .hero__actions .cta--view:focus-visible { --pill-bg: #fff; --pill-line: #fff; }
+.hero__actions .cta--join:hover, .hero__actions .cta--join:focus-visible { --pill-bg: rgba(14,26,20,0.66); --pill-line: var(--gold-2); }
+.cta--beacon::before,
+.hero .cta__sparks { display: none; }
+
+.hero__content--center .hero__actions .cta {
+  padding: 0.95em 1.35em 0.95em 1.2em;
+  gap: 0.6em;
+}
+.hero__content--center .hero__actions .cta__label {
+  font-family: var(--f-body);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0;
+}
+.hero__content--center .hero__actions .cta__go { opacity: 0.7; }
+
+/* One row of three from 760px up, still escaping the narrow text column. */
+@media (min-width: 760px) {
+  .hero__content--center .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    width: min(calc(100vw - 2 * var(--pad-side)), 48rem);
+  }
+  .hero__content--center .hero__actions .cta,
+  .hero__content--center .hero__actions .cta--join {
+    width: auto;
+    grid-column: auto;
+    flex: 0 0 auto;
+  }
+  .hero__content--center .hero__actions .cta__label { flex: 0 0 auto; }
+}
+
+.hero__scroll-label { letter-spacing: 0.16em; }
+
+/* ---------- 5. The rest of the page ---------- */
+.display { letter-spacing: -0.02em; }
+.display--md { letter-spacing: -0.018em; }
+
+.eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  font-size: 0.74rem;
+}
+.section-head .eyebrow,
+.split__text .eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+}
+.section-head .eyebrow::before,
+.split__text .eyebrow::before {
+  content: ""; width: 22px; height: 1px; background: currentColor; opacity: 0.7;
+}
+
+/* Rounder, softer surfaces */
+.value {
+  background: linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.015) 100%), var(--ink-3);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.value:hover { border-color: rgba(217, 194, 140, 0.6); background: linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%), var(--ink-3); }
+.value__num {
+  display: inline-grid; place-items: center;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  font-family: var(--f-body); font-style: normal; font-weight: 600;
+  font-size: 0.82rem; letter-spacing: 0.02em;
+  color: var(--gold-2);
+  background: rgba(217, 194, 140, 0.1);
+  border: 1px solid rgba(217, 194, 140, 0.28);
+}
+.agent { border-color: rgba(255, 255, 255, 0.08); }
+.property__media { box-shadow: 0 18px 40px -26px rgba(14, 26, 20, 0.5); }
+.split__media { border-radius: 24px; }
+
+/* The mission quote was very large; a calmer size reads as more confident. */
+.mission .display {
+  font-size: clamp(1.9rem, 3.4vw + 0.6rem, 3.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* Every other button on the page becomes a pill to match the hero. */
+.cta { border-radius: 999px; }
+.contact__field input,
+.contact__field textarea { border-radius: 12px; }
+
+/* Small laptops: give the hero column more room so the headline can grow
+   and the side decor clears the button row. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero__content { max-width: 84%; }
+}
