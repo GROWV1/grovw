@@ -1496,29 +1496,58 @@ button.agent__cover {
   font: inherit; color: inherit; cursor: pointer;
 }
 
-/* ---------- Sold banner ---------- */
-/* A band across the middle of the card photo. Real text rather than burned
-   into the JPEG, so it stays sharp at every size and is read aloud. */
+/* ---------- Sold lettering ---------- */
+/* SOLD runs the full width of the card photo, across the sky, in white, with
+   red passing through it letter by letter. Real text rather than burned into the
+   JPEG, so it stays sharp at every size and is read aloud. Sized in cqw, so
+   the word fits the photo in every column layout. */
+.property--sold .property__media { container-type: inline-size; }
+/* Darkens the top of the photo so white letters read against a bright sky. */
+.property--sold .property__media::before {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(14, 26, 20, 0.8), rgba(14, 26, 20, 0.34) 36%, rgba(14, 26, 20, 0) 58%);
+  pointer-events: none;
+}
 .property__sold {
   position: absolute;
-  left: 0; right: 0; top: 50%;
-  transform: translateY(-50%);
-  z-index: 1;
-  padding: 0.6rem 0;
+  left: 0; right: 0; top: 0;
+  z-index: 2;
   text-align: center;
-  background: rgba(158, 27, 27, 0.62);
-  border-block: 1px solid rgba(255, 255, 255, 0.28);
   color: #fff;
-  font-family: var(--f-body);
-  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+  font-family: var(--f-display);
+  font-size: 5rem; /* before container units */
+  font-size: 27cqw;
   font-weight: 600;
-  letter-spacing: 0.42em;
-  text-indent: 0.42em; /* balance the trailing letter-space */
+  line-height: 1.1;
+  letter-spacing: 0.17em;
+  text-indent: 0.17em; /* balance the trailing letter-space */
   text-transform: uppercase;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  text-shadow: 0 0.03em 0.12em rgba(14, 26, 20, 0.55);
 }
-/* The photo dims on hover across the grid; keep the banner at full strength. */
-.property--sold:hover .property__sold { background: rgba(158, 27, 27, 0.72); }
+/* A red copy of the word, clipped to the letters. Only a band about one letter
+   wide is coloured, and it travels S, O, L, D, then rests off the right edge
+   so the word sits plain white between passes. */
+.property__sold::before {
+  content: "Sold";
+  content: "Sold" / ""; /* keep screen readers from saying it twice */
+  position: absolute; inset: 0;
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(100deg,
+    rgba(200, 24, 24, 0) 43%, #C81818 48%, #C81818 52%, rgba(200, 24, 24, 0) 57%)
+    100% 0 / 280% 100% no-repeat;
+  -webkit-background-clip: text;
+          background-clip: text;
+  animation: soldSweep 5s linear infinite;
+}
+@keyframes soldSweep {
+  0%        { background-position: 100% 0; }
+  60%, 100% { background-position: 0 0; }
+}
+.property--sold .property__body { border-top: 1px solid var(--gold); }
 
 /* ---------- Bilingual call badge ---------- */
 /* Sits under the header (z 100) and under the open mobile menu (z 90) so it
