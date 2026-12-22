@@ -1496,29 +1496,59 @@ button.agent__cover {
   font: inherit; color: inherit; cursor: pointer;
 }
 
-/* ---------- Sold banner ---------- */
-/* A band across the middle of the card photo. Real text rather than burned
-   into the JPEG, so it stays sharp at every size and is read aloud. */
+/* ---------- Sold lettering ---------- */
+/* SOLD runs the full width of the card photo, across the sky, with a hard red
+   shadow and a red glow that breathes. Real text rather than burned into the
+   JPEG, so it stays sharp at every size and is read aloud. Sized in cqw, so
+   the word fits the photo in every column layout. */
+.property--sold .property__media { container-type: inline-size; }
+/* Darkens the top of the photo so white letters read against a bright sky. */
+.property--sold .property__media::before {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(14, 26, 20, 0.8), rgba(14, 26, 20, 0.34) 36%, rgba(14, 26, 20, 0) 58%);
+  pointer-events: none;
+}
 .property__sold {
   position: absolute;
-  left: 0; right: 0; top: 50%;
-  transform: translateY(-50%);
-  z-index: 1;
-  padding: 0.6rem 0;
+  left: 0; right: 0; top: 0;
+  z-index: 2;
   text-align: center;
-  background: rgba(158, 27, 27, 0.62);
-  border-block: 1px solid rgba(255, 255, 255, 0.28);
   color: #fff;
-  font-family: var(--f-body);
-  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+  font-family: var(--f-display);
+  font-size: 5rem; /* before container units */
+  font-size: 27cqw;
   font-weight: 600;
-  letter-spacing: 0.42em;
-  text-indent: 0.42em; /* balance the trailing letter-space */
+  line-height: 1.1;
+  letter-spacing: 0.17em;
+  text-indent: 0.17em; /* balance the trailing letter-space */
   text-transform: uppercase;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  text-shadow:
+    0.022em 0.022em 0 #D3150F,
+    0.045em 0.045em 0 #A80D0A,
+    0 0 0.16em rgba(255, 32, 22, 0.75);
 }
-/* The photo dims on hover across the grid; keep the banner at full strength. */
-.property--sold:hover .property__sold { background: rgba(158, 27, 27, 0.72); }
+/* The glow sits on its own layer, so only opacity animates. */
+.property__sold::before {
+  content: "Sold";
+  content: "Sold" / ""; /* keep screen readers from saying it twice */
+  position: absolute; inset: 0;
+  z-index: -1;
+  color: transparent;
+  text-shadow:
+    0 0 0.12em #FF2A1C,
+    0 0 0.3em #FF1A10,
+    0 0 0.55em #FF1A10;
+  opacity: 0.6;
+  animation: soldGlow 2.8s ease-in-out infinite;
+}
+@keyframes soldGlow {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 1; }
+}
+.property--sold .property__body { border-top: 2px solid #C01818; }
 
 /* ---------- Bilingual call badge ---------- */
 /* Sits under the header (z 100) and under the open mobile menu (z 90) so it
