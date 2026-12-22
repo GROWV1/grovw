@@ -1497,8 +1497,8 @@ button.agent__cover {
 }
 
 /* ---------- Sold lettering ---------- */
-/* SOLD runs the full width of the card photo, across the sky, with a hard red
-   shadow and a red glow that breathes. Real text rather than burned into the
+/* SOLD runs the full width of the card photo, across the sky, with a thin red
+   shadow and a faint red glow that breathes. Real text rather than burned into the
    JPEG, so it stays sharp at every size and is read aloud. Sized in cqw, so
    the word fits the photo in every column layout. */
 .property--sold .property__media { container-type: inline-size; }
@@ -1526,9 +1526,8 @@ button.agent__cover {
   text-transform: uppercase;
   white-space: nowrap;
   text-shadow:
-    0.022em 0.022em 0 #D3150F,
-    0.045em 0.045em 0 #A80D0A,
-    0 0 0.16em rgba(255, 32, 22, 0.75);
+    0.02em 0.02em 0 #A3171A,
+    0 0.03em 0.12em rgba(14, 26, 20, 0.55);
 }
 /* The glow sits on its own layer, so only opacity animates. */
 .property__sold::before {
@@ -1538,17 +1537,15 @@ button.agent__cover {
   z-index: -1;
   color: transparent;
   text-shadow:
-    0 0 0.12em #FF2A1C,
-    0 0 0.3em #FF1A10,
-    0 0 0.55em #FF1A10;
-  opacity: 0.6;
-  animation: soldGlow 2.8s ease-in-out infinite;
+    0 0 0.16em rgba(214, 40, 34, 0.6);
+  opacity: 0.4;
+  animation: soldGlow 4s ease-in-out infinite;
 }
 @keyframes soldGlow {
-  0%, 100% { opacity: 0.2; }
-  50%      { opacity: 1; }
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 0.8; }
 }
-.property--sold .property__body { border-top: 2px solid #C01818; }
+.property--sold .property__body { border-top: 1px solid var(--gold); }
 
 /* ---------- Bilingual call badge ---------- */
 /* Sits under the header (z 100) and under the open mobile menu (z 90) so it
