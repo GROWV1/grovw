@@ -1497,8 +1497,8 @@ button.agent__cover {
 }
 
 /* ---------- Sold lettering ---------- */
-/* SOLD runs the full width of the card photo, across the sky, with a thin red
-   shadow and a faint red glow that breathes. Real text rather than burned into the
+/* SOLD runs the full width of the card photo, across the sky, in white, with
+   red passing through it letter by letter. Real text rather than burned into the
    JPEG, so it stays sharp at every size and is read aloud. Sized in cqw, so
    the word fits the photo in every column layout. */
 .property--sold .property__media { container-type: inline-size; }
@@ -1525,25 +1525,27 @@ button.agent__cover {
   text-indent: 0.17em; /* balance the trailing letter-space */
   text-transform: uppercase;
   white-space: nowrap;
-  text-shadow:
-    0.02em 0.02em 0 #A3171A,
-    0 0.03em 0.12em rgba(14, 26, 20, 0.55);
+  text-shadow: 0 0.03em 0.12em rgba(14, 26, 20, 0.55);
 }
-/* The glow sits on its own layer, so only opacity animates. */
+/* A red copy of the word, clipped to the letters. Only a band about one letter
+   wide is coloured, and it travels S, O, L, D, then rests off the right edge
+   so the word sits plain white between passes. */
 .property__sold::before {
   content: "Sold";
   content: "Sold" / ""; /* keep screen readers from saying it twice */
   position: absolute; inset: 0;
-  z-index: -1;
   color: transparent;
-  text-shadow:
-    0 0 0.16em rgba(214, 40, 34, 0.6);
-  opacity: 0.4;
-  animation: soldGlow 4s ease-in-out infinite;
+  text-shadow: none;
+  background: linear-gradient(100deg,
+    rgba(200, 24, 24, 0) 43%, #C81818 48%, #C81818 52%, rgba(200, 24, 24, 0) 57%)
+    100% 0 / 280% 100% no-repeat;
+  -webkit-background-clip: text;
+          background-clip: text;
+  animation: soldSweep 5s linear infinite;
 }
-@keyframes soldGlow {
-  0%, 100% { opacity: 0.15; }
-  50%      { opacity: 0.8; }
+@keyframes soldSweep {
+  0%        { background-position: 100% 0; }
+  60%, 100% { background-position: 0 0; }
 }
 .property--sold .property__body { border-top: 1px solid var(--gold); }
 
