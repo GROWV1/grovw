@@ -35,9 +35,14 @@
     form.addEventListener('submit', async function (ev) {
       ev.preventDefault();
 
-      /* Honeypot — real visitors leave it empty. */
-      var trap = form.elements['company_website'];
-      if (trap && trap.value) return;
+      /* Honeypot. Chrome's autofill used to fill it in, which silently
+         dropped real leads, so it is readonly: autofill skips those. */
+      var trap = form.elements['hp_check'];
+      if (trap && trap.value) {
+        trap.value = '';
+        say('err', 'That didn’t send. Please tap the button once more.');
+        return;
+      }
 
       if (!form.checkValidity()) {
         form.reportValidity();
