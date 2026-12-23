@@ -603,11 +603,11 @@
     <span>¿Español? ¡Claro que Sí!</span>
   </a>
 
-  <!-- Registration gate. Opens after 45 seconds of active browsing, can be
-       closed once the X appears 8 seconds later, and returns 60 seconds
+  <!-- Registration gate. Opens after 90 seconds of active browsing or on
+       View Properties, can be closed straight away, and returns 60 seconds
        after each dismissal until they register. The details post to the same
        endpoint as the contact form, tagged source "registration-gate". -->
-  <dialog class="gate" id="registerGate" aria-labelledby="gateTitle" closedby="none">
+  <dialog class="gate" id="registerGate" aria-labelledby="gateTitle" closedby="closerequest">
 
     <!-- Revealed by register-gate.js once the gate has been on screen for
          EXIT_AFTER_SECONDS. A sibling of .gate__inner, not a child, because

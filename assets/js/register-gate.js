@@ -30,9 +30,10 @@ const GATE = {
   DELAY_SECONDS: 90,
 
   // Seconds the gate must be on screen before the X appears. Until then
-  // there is no way out — not the X, not Escape. Set to 0 to show the X
-  // immediately; raise it to hold people longer.
-  EXIT_AFTER_SECONDS: 8,
+  // there is no way out — not the X, not Escape, not Back on Android.
+  // 0 shows the X immediately. It was 8, which on a phone felt like the
+  // site had frozen; raise it with care.
+  EXIT_AFTER_SECONDS: 0,
 
   // Seconds of browsing between a dismissal and the gate coming back.
   // Separate from DELAY_SECONDS so the first ask can land sooner than the
@@ -96,15 +97,27 @@ const GATE = {
     if (!Number.isFinite(seconds) || seconds < 0) seconds = 0;
 
     const closeBtn = dlg.querySelector('#gateClose');
+    const panel = dlg.querySelector('.gate__inner');
+    let registered = false;   // in memory too, for when storage is blocked
+    let unusable = false;     // the panel could not be seen; stop asking
+    let touched = false;      // they have used the panel, so it is visible
+
+    // Closable once the X is showing. closedby has to agree with it, so that
+    // Escape and Android's Back work exactly when the X does.
+    const setClosable = (on) => {
+      closeBtn.hidden = !on;
+      dlg.setAttribute('closedby', on ? 'closerequest' : 'none');
+    };
 
     setInterval(() => {
       if (document.visibilityState !== 'visible') return;   // background tabs don't count
 
       if (dlg.open) {
+        if (releaseIfUnusable()) return;
         onScreen += 1;
         if (GATE.EXIT_AFTER_SECONDS >= 0
             && onScreen >= GATE.EXIT_AFTER_SECONDS && closeBtn.hidden) {
-          closeBtn.hidden = false;
+          setClosable(true);
         }
         return;   // time spent looking at a modal is not browsing time
       }
@@ -116,14 +129,15 @@ const GATE = {
     }, 1000);
 
     function open() {
-      if (dlg.open || alreadyRegistered()) return;
+      if (dlg.open || registered || unusable || alreadyRegistered()) return;
+      touched = false;
       onScreen = 0;
       shown += 1;
       // Measure from the last appearance, not from the first ever visit,
       // so dismissing it genuinely buys a full quiet stretch.
       seconds = 0;
       set(KEY_TIME, '0');
-      closeBtn.hidden = true;
+      setClosable(GATE.EXIT_AFTER_SECONDS === 0);
       // Always English on open, every time — a visitor who switched to
       // Spanish earlier in the visit still gets the English panel back,
       // because the language is a per-appearance choice rather than a
@@ -135,24 +149,57 @@ const GATE = {
       setLang('en');
 
       prefill();
+      // No scroll lock on <html>/<body> here, on purpose. iOS Safari
+      // misplaces fixed elements when overflow:hidden lands on a page that
+      // is already scrolled (see lockScroll in app.js), which can leave the
+      // panel off screen over a page nobody can move.
       dlg.showModal();
-      document.documentElement.classList.add('gate-open');
-      document.body.classList.add('gate-open');
+      setTimeout(releaseIfUnusable, 700);   // once the entrance has finished
       if (window.growvTrack) window.growvTrack('view_gate', { shown: shown });
     }
 
     function close() {
       dlg.close();
-      document.documentElement.classList.remove('gate-open');
-      document.body.classList.remove('gate-open');
+    }
+
+    /* ---------- never freeze the page ---------- */
+    // An open modal makes the rest of the page ignore every tap. If a content
+    // blocker hides the panel, or it lands off screen, that is a frozen site
+    // with nothing to close. So check the panel can really be seen, and let
+    // the visitor go if it cannot.
+    dlg.addEventListener('pointerdown', () => { touched = true; });
+    dlg.addEventListener('input', () => { touched = true; });
+
+    function panelVisible() {
+      const r = panel.getBoundingClientRect();
+      const w = Math.min(r.right, window.innerWidth) - Math.max(r.left, 0);
+      const h = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      if (w < 120 || h < 120) return false;
+      for (let el = panel; el && el !== document.body; el = el.parentElement) {
+        const cs = getComputedStyle(el);
+        if (cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) return false;
+      }
+      return true;
+    }
+
+    function releaseIfUnusable() {
+      if (!dlg.open || touched || panelVisible()) return false;
+      unusable = true;
+      const href = pendingHref;
+      close();
+      if (window.growvTrack) window.growvTrack('gate_unusable', { shown: shown });
+      // They asked for the listings; a form they cannot see must not stop them.
+      if (href) window.location.href = href;
+      return true;
     }
 
     // Closable only once the X is showing.
     const escapable = () => !closeBtn.hidden;
 
-    // Keeping a modal <dialog> shut is surprisingly hard. Three layers,
-    // because the first two are not reliable on their own:
-    //   1. closedby="none" — the modern, declarative way (set in the HTML).
+    // Only matters when EXIT_AFTER_SECONDS is above 0. Keeping a modal
+    // <dialog> open is surprisingly hard, so there are three layers, because
+    // the first two are not reliable on their own:
+    //   1. closedby="none" — the modern, declarative way (see setClosable).
     //   2. preventDefault on 'cancel' — the older way. Chrome still closes
     //      the dialog on Escape in some builds despite it.
     //   3. re-open on 'close' — the backstop that actually holds.
@@ -161,23 +208,22 @@ const GATE = {
     });
 
     dlg.addEventListener('close', () => {
-      if (alreadyRegistered() || escapable()) return;
+      if (registered || unusable || alreadyRegistered()) return;
+      if (escapable()) {
+        // The X, Escape and Android's Back all land here. Closing means they
+        // chose not to register, so the listings trip is off; they stay where
+        // they are rather than being sent anyway.
+        pendingHref = null;
+        if (window.growvTrack) window.growvTrack('gate_dismissed', { shown: shown });
+        return;
+      }
       requestAnimationFrame(() => {
-        if (!dlg.open) {
-          dlg.showModal();
-          document.documentElement.classList.add('gate-open');
-          document.body.classList.add('gate-open');
-        }
+        if (!dlg.open) dlg.showModal();
       });
     });
 
     closeBtn.addEventListener('click', () => {
-      if (!escapable()) return;
-      // Closing means they chose not to register, so the listings trip is
-      // off; they stay where they are rather than being sent anyway.
-      pendingHref = null;
-      if (window.growvTrack) window.growvTrack('gate_dismissed', { shown: shown });
-      close();
+      if (escapable()) close();
     });
 
     /* ---------- language ---------- */
@@ -447,6 +493,7 @@ const GATE = {
         try { verdict = await res.clone().json(); } catch (_) {}
         if (verdict && verdict.ok === false) throw new Error(verdict.error || 'unknown');
 
+        registered = true;
         sent = true;   // don't also fire a partial on the way out
         remember();
         set(KEY_DONE, String(Date.now() + GATE.REMEMBER_DAYS * 864e5));
@@ -462,7 +509,9 @@ const GATE = {
             : 'Thank you — opening properties…');
           const href = pendingHref;
           pendingHref = null;
-          setTimeout(() => { window.location.href = href; }, 900);
+          // Close first: iOS brings the page back exactly as it was left when
+          // they press Back, and that must not be a finished form over it.
+          setTimeout(() => { close(); window.location.href = href; }, 900);
           return;
         }
         setStatus('success', current === 'es'
