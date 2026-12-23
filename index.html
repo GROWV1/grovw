@@ -529,7 +529,7 @@
               <textarea name="message" rows="4" required placeholder="Tell us a little about what you're looking for — buying, selling, or just exploring."></textarea>
             </label>
             <!-- Honeypot — real visitors leave this empty. Bots fill it and get rejected. -->
-            <input type="text" name="company_website" class="contact__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="text" name="hp_check" readonly class="contact__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button type="submit" class="cta cta--gold cta--block cta--lg" id="contactSubmit">
               <span>Request a private consultation</span>
             </button>
@@ -722,7 +722,7 @@
         </div>
 
         <!-- Honeypot — real visitors leave this empty. -->
-        <input type="text" name="company_website" class="gate__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="text" name="hp_check" readonly class="gate__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <button type="submit" class="cta cta--gold cta--block cta--lg gate__submit" id="gateSubmit">
           <span data-en="Get access" data-es="Obtener acceso"

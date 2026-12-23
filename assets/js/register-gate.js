@@ -354,6 +354,9 @@ const GATE = {
     document.addEventListener('click', (e) => {
       const link = e.target.closest?.('[data-gate-listings]');
       if (!link || dlg.open) return;
+      // Registered since the page loaded, or the form cannot be shown: let the
+      // link work normally rather than swallowing the click.
+      if (registered || unusable || alreadyRegistered()) return;
       e.preventDefault();
       pendingHref = link.href;
       open();
@@ -455,7 +458,16 @@ const GATE = {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      if (form.elements['company_website'].value) return;      // honeypot
+      // Honeypot. Chrome's autofill used to fill this in when it was
+      // called company_website, and real people were dropped without a word. So it
+      // is readonly, which autofill skips, and tripping it says so and clears it.
+      if (form.elements['hp_check'].value) {
+        form.elements['hp_check'].value = '';
+        setStatus('error', current === 'es'
+          ? 'No se envió. Toque el botón una vez más.'
+          : 'That didn’t send. Please tap the button once more.');
+        return;
+      }
 
       if (!form.checkValidity()) {
         setStatus('error', current === 'es'
