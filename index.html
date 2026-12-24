@@ -33,6 +33,7 @@
   <!-- Modern refresh for the home page. Delete this one line to go back to
        the previous look; nothing in styles.css was changed. -->
   <link rel="stylesheet" href="assets/css/modern.css">
+  <link rel="stylesheet" href="assets/css/hero-flip.css">
   <!-- Registration gate. Remove this link and the register-gate.js script
        below to take the gate off the site entirely. -->
   <link rel="stylesheet" href="assets/css/register-gate.css">
@@ -96,8 +97,8 @@
     <span id="top" tabindex="-1" aria-hidden="true"></span>
 
     <!-- ===================== HERO ===================== -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__media" aria-hidden="true">
+    <section class="hero" aria-labelledby="hero-title" data-flip-hero data-flip-label="Home">
+      <div class="hero__media" aria-hidden="true" data-flip-media>
         <picture>
           <!-- Wide landscape crop for tablets and up -->
           <source media="(min-width: 768px)" srcset="assets/images/neighborhood-lg.jpg">
@@ -115,7 +116,7 @@
         <div class="hero__veil"></div>
       </div>
 
-      <div class="hero__content hero__content--center">
+      <div class="hero__content hero__content--center" data-flip-content>
         <!-- Seasonal decor. Purely presentational and aria-hidden; with the
              seasonal stylesheet removed these are empty inline spans that render
              nothing, so the season still comes off by dropping the stylesheet.
@@ -174,7 +175,7 @@
     </section>
 
     <!-- ===================== AGENTS / TEAM ===================== -->
-    <section class="section section--ink section--ink-soft" id="team" aria-labelledby="team-title">
+    <section class="section section--ink section--ink-soft" id="team" aria-labelledby="team-title" data-flip-sheet data-flip-stop data-flip-label="Agents">
       <!-- Seasonal. Snow falling over the agents, and the decor that used to
            crowd the hero. Both are aria-hidden and render nothing once the
            Christmas stylesheet is removed. -->
@@ -205,7 +206,7 @@
     </section>
 
     <!-- ===================== ABOUT ===================== -->
-    <section class="section section--cream" id="about" aria-labelledby="about-title">
+    <section class="section section--cream" id="about" aria-labelledby="about-title" data-flip-sheet data-flip-stop data-flip-label="About">
       <div class="container split">
         <div class="split__media reveal" data-reveal>
           <img
@@ -765,6 +766,9 @@
   <script src="assets/js/analytics.js" defer></script>
   <script src="assets/js/consent.js" defer></script>
   <script src="assets/js/app.js" defer></script>
+  <!-- Full-screen hero: the first scroll glides to the next section.
+       Remove this line (and hero-flip.css) to turn it off. -->
+  <script src="assets/js/hero-flip.js" defer></script>
   <script src="assets/js/register-gate.js" defer></script>
 </body>
 </html>
