@@ -137,6 +137,7 @@ const readConsent = () => {
       phone: el.getAttribute('href').replace('tel:', ''),
       location: el.closest('.agent-dialog') ? 'agent_card'
               : el.closest('.es-badge') ? 'spanish_badge'
+              : el.closest('.call-badge') ? 'call_button'
               : el.closest('.site-footer') ? 'footer' : 'page',
     }, 'Contact'));
 

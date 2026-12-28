@@ -35,7 +35,8 @@
 }
 @media print{.consent{display:none}}
 @media (forced-colors:active){.consent{border:2px solid CanvasText}}
-/* Desktop: sit bottom-left so it never covers the ¿Español? badge (bottom-right). */
+/* Desktop: sit bottom-left so it never covers the call button (bottom-right).
+   The ¿Español? badge moves up above the banner, see --consent-h in consent.js. */
 @media (min-width:900px){
   .consent{left:1.25rem;transform:none;width:min(700px, calc(100% - 22rem))}
 }
