@@ -97,13 +97,6 @@
         if (v) choose(v);
       });
       document.body.appendChild(banner);
-      // Tell the pinned call buttons how tall the banner is, so they sit
-      // above it instead of underneath. Goes back to 0 when it is hidden.
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(() => {
-          document.documentElement.style.setProperty('--consent-h', `${banner.offsetHeight}px`);
-        }).observe(banner);
-      }
     }
     render();
     banner.hidden = false;

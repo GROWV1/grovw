@@ -56,7 +56,7 @@ These fire automatically — no extra work:
 
 | Event | When it fires | Why you care |
 |---|---|---|
-| `contact_call` | Any phone number tapped | **Your #1 metric.** Includes *where* they tapped: `call_button`, `spanish_badge`, `agent_card`, `footer` |
+| `contact_call` | Any phone number tapped | **Your #1 metric.** Includes *where* they tapped: `spanish_badge`, `agent_card`, `footer` |
 | `generate_lead` | `/thank-you.html` loads | **Your actual conversion.** Fires on the confirmation page, not on submit, so a failed send never counts. Also sent to Meta as `Lead` |
 | `form_submit` | Contact form submitted | The *attempt*. A gap between this and `generate_lead` means the form is erroring |
 | `contact_email` | An email address clicked | Lower intent than a call, still a lead |

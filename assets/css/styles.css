@@ -1549,117 +1549,74 @@ button.agent__cover {
 }
 .property--sold .property__body { border-top: 1px solid var(--gold); }
 
-/* ---------- Pinned call buttons ---------- */
-/* .es-badge (¿Español?) sits lower left, .call-badge lower right.
-   The host's "Powered by Netlify" badge takes up the lower right corner
-   (202 x 64px), so nothing of ours may go there: --host-badge keeps the call
-   button above it. --consent-h is the cookie banner's height (consent.js).
-   Both sit under the header (z 100) and the open mobile menu (z 90). */
-:root {
-  --pin-gap: clamp(0.85rem, 2.5vw, 1.75rem);
-  --host-badge: 76px;
-  --consent-h: 0px;
-}
-.es-badge,
-.call-badge {
-  position: fixed;
-  z-index: 80;
-  display: inline-flex;
+/* ---------- Bilingual call button ---------- */
+/* Sits in the hero, under the main buttons. */
+.es-badge {
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: fit-content;
+  min-height: 48px;
+  margin-top: 1.1rem;
+  padding: 0.8rem 1.6rem;
   border-radius: 999px;
+  background: #6B0F1F;               /* dark burgundy */
   color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
   font-family: var(--f-body);
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;
-  transition: transform .25s var(--ease-out), background .25s var(--ease-out),
-              bottom .25s var(--ease-out);
+  box-shadow: 0 14px 34px -12px rgba(40, 4, 10, 0.8);
+  transition: transform .25s var(--ease-out), background .25s var(--ease-out);
 }
-.es-badge {
-  left: var(--pin-gap);
-  bottom: max(var(--pin-gap), calc(var(--consent-h) + 1.75rem));
-  gap: 0.55rem;
-  padding: 0.85rem 1.35rem;
-  background: #1D4E89;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  font-size: 1rem;
-  box-shadow: 0 14px 34px -12px rgba(9, 24, 45, 0.7);
-}
+.hero__content--center .es-badge { margin-inline: auto; }
 .es-badge:hover,
-.es-badge:focus-visible { background: #163C6B; transform: translateY(-2px); }
-.es-badge__icon, .call-badge__icon { flex: none; }
-
-.call-badge {
-  right: var(--pin-gap);
-  bottom: var(--host-badge);
-  gap: 0.6rem;
-  padding: 1.05rem 1.6rem;
-  background: #6B0F1F;               /* dark burgundy */
-  border: 2px solid var(--gold-2);
-  font-size: 1.1rem;
-  font-weight: 700;
-  box-shadow: 0 14px 34px -10px rgba(40, 4, 10, 0.8);
+.es-badge:focus-visible { background: #84152A; color: #fff; transform: translateY(-2px); }
+.es-badge__icon { flex: none; }
+@media (max-width: 759px) { .es-badge { margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .es-badge:hover, .es-badge:focus-visible { transform: none; }
 }
-.call-badge:hover,
-.call-badge:focus-visible { background: #530A17; color: #fff; transform: translateY(-2px); }
-.call-badge__short { display: none; }
+@media print { .es-badge { display: none; } }
 
-/* The flash: a bright ring that blinks, and a second one that spreads out.
-   One flash every 1.2s, well under the 3-a-second safety limit. */
-.call-badge::before,
-.call-badge::after {
+/* ---------- Flashing "Book a Consultation" ---------- */
+/* A bright ring that blinks and a second one that spreads out. One flash
+   every 1.2s, well under the 3-a-second safety limit. Remove cta--flash from
+   the button to stop it. */
+.cta--flash { position: relative; overflow: visible; }
+.cta--flash::before,
+.cta--flash::after {
   content: "";
   position: absolute;
-  inset: -7px;
-  border-radius: inherit;
+  inset: -6px;
+  border-radius: 999px;
   pointer-events: none;
 }
-.call-badge::before {
+.cta--flash::before {
   border: 3px solid #FFE08A;
   box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.85);
-  animation: callFlash 1.2s ease-in-out infinite;
+  animation: ctaFlash 1.2s ease-in-out infinite;
 }
-.call-badge::after {
+.cta--flash::after {
   border: 2px solid #FFE08A;
   opacity: 0;
-  animation: callSpread 1.2s ease-out infinite;
+  animation: ctaSpread 1.2s ease-out infinite;
 }
-@keyframes callFlash {
+@keyframes ctaFlash {
   0%, 100% { opacity: 1; }
   50%      { opacity: 0.1; }
 }
-@keyframes callSpread {
+@keyframes ctaSpread {
   0%   { opacity: 0.8; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.14, 1.4); }
-}
-
-/* Below 900px the cookie banner is full width, so both buttons clear it. */
-@media (max-width: 899px) {
-  .call-badge { bottom: max(var(--host-badge), calc(var(--consent-h) + 1.75rem)); }
-}
-/* Phones: one row above the host badge, with the short label. */
-@media (max-width: 599px) {
-  .es-badge, .call-badge {
-    height: 44px;
-    bottom: max(var(--host-badge), calc(var(--consent-h) + 1.4rem));
-  }
-  .es-badge { font-size: clamp(0.72rem, 3.5vw, 0.86rem); padding: 0 0.85rem; gap: 0.4rem; }
-  .call-badge { font-size: clamp(0.84rem, 4vw, 1rem); padding: 0 0.95rem; gap: 0.4rem; }
-  .call-badge__short { display: inline; }
-  .call-badge__full { display: none; }
-}
-@media (max-width: 359px) {
-  .es-badge { padding: 0 0.7rem; }
-  .es-badge__icon { display: none; }
-  .call-badge { padding: 0 0.75rem; }
+  100% { opacity: 0; transform: scale(1.1, 1.35); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .es-badge:hover, .es-badge:focus-visible,
-  .call-badge:hover, .call-badge:focus-visible { transform: none; }
-  .call-badge::before, .call-badge::after { animation: none; }
+  .cta--flash::before, .cta--flash::after { animation: none; }
 }
-@media print { .es-badge, .call-badge { display: none; } }
 
 /* =========================================================
    Hero CTAs — gold-bezel pills
