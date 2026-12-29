@@ -170,6 +170,11 @@ const GATE = {
     dlg.addEventListener('pointerdown', () => { touched = true; });
     dlg.addEventListener('input', () => { touched = true; });
 
+    // The entrance fades in from nothing. On a slow phone it can still be at
+    // zero when the check runs, so a fade in progress never counts as hidden.
+    const entering = () => typeof panel.getAnimations === 'function'
+      && panel.getAnimations().some((a) => a.playState === 'running');
+
     function panelVisible() {
       const r = panel.getBoundingClientRect();
       const w = Math.min(r.right, window.innerWidth) - Math.max(r.left, 0);
@@ -177,12 +182,14 @@ const GATE = {
       if (w < 120 || h < 120) return false;
       for (let el = panel; el && el !== document.body; el = el.parentElement) {
         const cs = getComputedStyle(el);
-        if (cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) return false;
+        if (cs.visibility === 'hidden') return false;
+        if (parseFloat(cs.opacity) < 0.1 && !(el === panel && entering())) return false;
       }
       return true;
     }
 
     function releaseIfUnusable() {
+      if (document.visibilityState !== 'visible') return false;   // nothing is painted yet
       if (!dlg.open || touched || panelVisible()) return false;
       unusable = true;
       const href = pendingHref;
