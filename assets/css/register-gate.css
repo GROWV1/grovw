@@ -10,7 +10,10 @@
    ========================================================= */
 
 .gate{
-  position:relative;
+  /* Must stay fixed. With position:relative an open modal is laid out at the
+     top of the DOCUMENT, so anyone who had scrolled got a dimmed, locked page
+     with the form far above the screen. Matches a report from an iPhone. */
+  position:fixed;
   border:0;padding:0;background:transparent;
   max-width:min(540px,calc(100vw - 2rem));width:100%;
   color:rgba(255,255,255,.92);
@@ -35,7 +38,8 @@
 }
 
 .gate__langbar{display:flex;align-items:center;justify-content:space-between;
-  gap:var(--space-3);margin:0 0 var(--space-4)}
+  gap:var(--space-3);margin:0 0 var(--space-4);
+  padding-right:1.9rem}   /* keeps Español clear of the X */
 .gate__logo{display:block;height:38px;width:auto;margin:0}
 
 .gate__lang{display:flex;gap:.25rem;flex:0 0 auto}
@@ -166,8 +170,7 @@
 }
 .gate__fine a{color:rgba(255,255,255,.7)}
 
-/* The X. Hidden in the markup, revealed by the script after a few
-   seconds; it fades in rather than appearing, so someone mid-sentence
+/* The X. Hidden in the markup, revealed by the script; it fades in rather than appearing, so someone mid-sentence
    notices it arrive instead of finding it already there. */
 .gate__x{
   position:absolute;top:.6rem;right:.6rem;z-index:3;
@@ -183,9 +186,6 @@
 .gate__x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @keyframes gate-x-in{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.gate__x{animation:none}}
-
-/* While the gate is open the page behind it must not scroll. */
-html.gate-open,body.gate-open{overflow:hidden}
 
 @media (prefers-reduced-motion:no-preference){
   .gate[open] .gate__inner{animation:gate-in .4s var(--ease-out) both}

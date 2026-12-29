@@ -546,8 +546,14 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      // Bot check — honeypot must stay empty
-      if (form.elements['company_website'].value) return;
+      // Bot check. Chrome's autofill used to fill this in when it was
+      // called company_website, and real people were dropped without a word. So it
+      // is readonly, which autofill skips, and tripping it says so and clears it.
+      if (form.elements['hp_check'].value) {
+        form.elements['hp_check'].value = '';
+        setStatus('error', 'That didn’t send. Please tap the button once more.');
+        return;
+      }
 
       // Native HTML5 validation
       if (!form.checkValidity()) {
@@ -621,6 +627,9 @@
           window.localStorage.setItem('growv_known_contact', JSON.stringify({
             name: data.name, email: data.email, phone: data.phone,
           }));
+          // They are a lead already, so the gate leaves them alone for the
+          // same 180 days it gives anyone who registers (REMEMBER_DAYS).
+          window.localStorage.setItem('growv_registered', String(Date.now() + 180 * 864e5));
         } catch (_) {}
 
         // Hand off to the confirmation page. The redirect is what makes the
