@@ -56,7 +56,9 @@
     },
   };
 
-  let lang = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  // Spanish on a Spanish page (espanol.html) or for a Spanish-set browser.
+  let lang = /^es\b/i.test(document.documentElement.lang)
+    || /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
   let banner = null;
 
   const render = () => {

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1A14">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Hablemos en español — GROWV Bienes Raíces en Utah</title>
+  <meta name="description" content="¿Quiere comprar o vender casa en Utah? Déjenos su nombre y teléfono y le llamamos en español, a la hora que le convenga.">
+
+  <meta property="og:title" content="Hablemos en español — GROWV">
+  <meta property="og:description" content="Déjenos su nombre y teléfono y le llamamos en español, a la hora que le convenga.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mygrowv.com/espanol.html">
+  <meta property="og:image" content="https://mygrowv.com/assets/images/growv-logo-gold.png">
+
+  <link rel="icon" type="image/png" href="assets/images/growv-mark.png">
+  <link rel="apple-touch-icon" href="assets/images/growv-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/consent.css">
+  <!-- No register-gate here on purpose: this page is already a form. -->
+
+  <style>
+    /* Page-specific only. Everything else comes from styles.css tokens. */
+    .es-page { min-height: 100svh; display: flex; flex-direction: column; }
+    .es-head { display: flex; align-items: center; justify-content: space-between;
+      gap: var(--space-4); padding: var(--space-3) var(--pad-side);
+      border-bottom: 1px solid var(--ink-line); }
+    .es-head img { height: 46px; width: auto; }
+    .es-head a.es-head__back { color: var(--gold-2); font-size: var(--fs-small); padding: .6rem 0; }
+    .es-head a.es-head__back:hover { color: #fff; }
+
+    .es-main { flex: 1; padding: clamp(1.75rem, 5vw, 4rem) var(--pad-side) clamp(5.5rem, 8vw, 6rem); }
+    .es-inner { max-width: 600px; margin-inline: auto; }
+    .es-inner h1 { font-family: var(--f-display); font-weight: 500; color: #fff;
+      font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.1; margin: 0; }
+    .es-inner h1 em { color: var(--gold-2); font-weight: 400; }
+    .es-lede { color: rgba(255,255,255,.84); margin: var(--space-3) 0 var(--space-5); }
+
+    .es-card { background: var(--ink-3); border: 1px solid var(--ink-line);
+      border-top: 3px solid #8E1C31; border-radius: 14px; padding: clamp(1.25rem, 4vw, 2.25rem); }
+    .es-field { display: block; margin-bottom: 1.15rem; }
+    .es-field > span { display: block; font-size: .95rem; font-weight: 600;
+      color: rgba(255,255,255,.92); margin-bottom: .45rem; }
+    .es-field small { font-weight: 400; font-size: .85em; color: rgba(255,255,255,.65); }
+    .es-field input, .es-field select, .es-field textarea {
+      width: 100%; min-height: 50px; background: rgba(0,0,0,.28); color: #fff;
+      border: 1px solid rgba(255,255,255,.28); border-radius: 8px;
+      padding: .8rem 1rem; font-family: var(--f-body); font-size: 1rem; }
+    .es-field textarea { resize: vertical; min-height: 5rem; line-height: 1.5; }
+    .es-field input::placeholder, .es-field textarea::placeholder { color: rgba(255,255,255,.5); }
+    .es-field :is(input, select, textarea):focus { outline: 2px solid var(--gold-2); outline-offset: 1px; }
+    .es-field [aria-invalid="true"] { border-color: #F0957A; }
+    /* Native option lists render on the OS, which is light. */
+    .es-field select option { background: #17241d; color: #fff; }
+    .es-error { display: block; margin-top: .4rem; font-size: .88rem; color: #F4B8A8; }
+    .es-error[hidden] { display: none; }
+
+    .es-submit { --cta-bg: #6B0F1F; --cta-border: rgba(255,255,255,.45); --cta-fg: #fff;
+      width: 100%; min-height: 54px; border-radius: 999px; font-size: 1.05rem; }
+    .es-submit:hover, .es-submit:focus-visible { --cta-bg: #84152A; --cta-border: #fff; --cta-fg: #fff; }
+    .es-submit[disabled] { opacity: .65; cursor: progress; }
+    .es-trap { position: absolute !important; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .es-status { margin: 1rem 0 0; color: #F4B8A8; max-width: none; }
+    .es-status[hidden] { display: none; }
+    .es-status a { color: #fff; text-decoration: underline; }
+    .es-fine { margin: 1.1rem 0 0; font-size: .82rem; line-height: 1.55;
+      color: rgba(255,255,255,.65); max-width: none; }
+    .es-fine a { color: rgba(255,255,255,.88); text-decoration: underline; }
+
+    .es-done { text-align: center; }
+    .es-done[hidden] { display: none; }
+    .es-done h2 { font-family: var(--f-display); font-weight: 500; color: #fff;
+      font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2; margin: 0 0 var(--space-3); }
+    .es-done h2:focus { outline: none; }
+    .es-done p { color: rgba(255,255,255,.84); margin: 0 auto var(--space-4); }
+    .es-done__mark { width: 68px; height: 68px; margin: 0 auto var(--space-4); border-radius: 50%;
+      border: 1px solid var(--gold); background: var(--gold-soft); display: grid; place-items: center; }
+    .es-done__mark svg { width: 32px; height: 32px; fill: none; stroke: var(--gold-2);
+      stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .es-foot { border-top: 1px solid var(--ink-line); padding: var(--space-5) var(--pad-side) 5.5rem;
+      text-align: center; font-size: var(--fs-small); color: rgba(255,255,255,.62); }
+    .es-foot p { margin: 0 auto .6rem; max-width: 64ch; }
+    .es-foot a { color: rgba(255,255,255,.8); }
+  </style>
+</head>
+
+<body class="section--ink">
+  <a class="skip-link" href="#main">Ir al contenido</a>
+
+  <div class="es-page">
+    <header class="es-head">
+      <a href="/" aria-label="GROWV, página principal">
+        <img src="assets/images/growv-logo-gold.png" alt="GROWV" width="140" height="81" decoding="async">
+      </a>
+      <a class="es-head__back" href="/" lang="en">English</a>
+    </header>
+
+    <main id="main" class="es-main">
+      <div class="es-inner">
+        <div id="esIntro">
+          <h1>Hablemos <em>en español.</em></h1>
+          <p class="es-lede">Déjenos su nombre y teléfono, y le llamamos a la hora que mejor le convenga.</p>
+        </div>
+
+        <div class="es-card">
+          <form id="esForm" novalidate>
+            <label class="es-field">
+              <span>Nombre</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Su nombre"
+                     data-error="Por favor escriba su nombre." aria-describedby="esErrName">
+              <b class="es-error" id="esErrName" hidden></b>
+            </label>
+
+            <label class="es-field">
+              <span>Teléfono</span>
+              <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="(801) 555-0000"
+                     data-error="Por favor escriba un teléfono de 10 dígitos." aria-describedby="esErrPhone">
+              <b class="es-error" id="esErrPhone" hidden></b>
+            </label>
+
+            <!-- Option values are English because they go into the lead email
+                 and sheet; the visitor only sees the Spanish. -->
+            <label class="es-field">
+              <span>¿Cuál es la mejor hora para llamarle?</span>
+              <select name="best_time" required data-error="Por favor elija una hora." aria-describedby="esErrTime">
+                <option value="" selected disabled>Elija una opción</option>
+                <option value="Morning (9 am to 12 pm)">En la mañana (9 am a 12 pm)</option>
+                <option value="Afternoon (12 pm to 5 pm)">En la tarde (12 pm a 5 pm)</option>
+                <option value="Evening (5 pm to 8 pm)">En la noche (5 pm a 8 pm)</option>
+                <option value="Weekend">El fin de semana</option>
+                <option value="Any time">A cualquier hora</option>
+              </select>
+              <b class="es-error" id="esErrTime" hidden></b>
+            </label>
+
+            <label class="es-field">
+              <span>¿Qué está buscando?</span>
+              <select name="looking_for" required data-error="Por favor elija una opción." aria-describedby="esErrFor">
+                <option value="" selected disabled>Elija una opción</option>
+                <option value="Buy a home">Comprar casa</option>
+                <option value="Sell a home">Vender mi casa</option>
+                <option value="Buy and sell">Comprar y vender</option>
+                <option value="Join GROWV as an agent">Trabajar como agente con GROWV</option>
+                <option value="Something else">Otra cosa</option>
+              </select>
+              <b class="es-error" id="esErrFor" hidden></b>
+            </label>
+
+            <label class="es-field">
+              <span>Cuéntenos un poco más <small>(opcional)</small></span>
+              <textarea name="details" rows="3" placeholder="Zona, presupuesto, número de recámaras, preguntas…"></textarea>
+            </label>
+
+            <!-- Spam trap. readonly, because browser autofill skips readonly
+                 fields; without it, autofill fills this in and real people are
+                 mistaken for bots. -->
+            <input type="text" name="hp_check" readonly class="es-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <button type="submit" class="cta es-submit" id="esSubmit"><span>Quiero que me llamen</span></button>
+            <p class="es-status" id="esStatus" role="alert" hidden></p>
+
+            <p class="es-fine">Usamos sus datos solo para comunicarnos con usted sobre bienes raíces. No los vendemos.
+              Vea nuestra <a href="privacy.html">Política de privacidad</a> y los <a href="terms.html">Términos de uso</a> (en inglés).
+              ¿Prefiere llamar? <a href="tel:+18019403551">(801)&nbsp;940-3551</a>.</p>
+          </form>
+
+          <div class="es-done" id="esDone" hidden>
+            <div class="es-done__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12.5l5.2 5.2L20 7"/></svg></div>
+            <h2 id="esDoneTitle" tabindex="-1">¡Gracias! Recibimos sus datos.</h2>
+            <p>Le llamaremos en español. Si necesita hablar antes, llame al
+              <a href="tel:+18019403551" style="color:var(--gold-2)">(801)&nbsp;940-3551</a>.</p>
+            <a class="cta cta--gold" href="/">Volver a la página principal</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="es-foot">
+      <p>&copy; <span id="year">2026</span> GROWV LLC &middot; 5098 S 1050 W #2, Riverdale, UT 84405 &middot; <span lang="en">Equal Housing Opportunity</span></p>
+      <p>Licencia de oficina GROWV 14273423-CN00 &middot; Licencia de Jonathan Perez 8651639-PB00</p>
+      <p><a href="privacy.html">Privacidad</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="terms.html">Términos</a> &middot;
+        <button type="button" class="cookie-settings-link" data-cookie-settings>Configurar cookies</button></p>
+    </footer>
+  </div>
+
+  <script src="assets/js/analytics.js" defer></script>
+  <script src="assets/js/consent.js" defer></script>
+  <!-- app.js supplies the lead endpoint (window.GROWV_FORM_ENDPOINT) and the year. -->
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/espanol.js" defer></script>
+</body>
+</html>

@@ -56,12 +56,12 @@ These fire automatically — no extra work:
 
 | Event | When it fires | Why you care |
 |---|---|---|
-| `contact_call` | Any phone number tapped | **Your #1 metric.** Includes *where* they tapped: `spanish_badge`, `agent_card`, `footer` |
-| `generate_lead` | `/thank-you.html` loads | **Your actual conversion.** Fires on the confirmation page, not on submit, so a failed send never counts. Also sent to Meta as `Lead` |
+| `contact_call` | Any phone number tapped | **Your #1 metric.** Includes *where* they tapped: `spanish_page`, `agent_card`, `footer` |
+| `generate_lead` | `/thank-you.html` loads | **Your actual conversion.** Fires on the confirmation page, not on submit, so a failed send never counts. The Spanish form fires it in place, with `form: espanol`. Also sent to Meta as `Lead` |
 | `form_submit` | Contact form submitted | The *attempt*. A gap between this and `generate_lead` means the form is erroring |
 | `contact_email` | An email address clicked | Lower intent than a call, still a lead |
 | `select_listing` | A property card clicked | Tells you **which homes** draw interest — address, city, active/sold |
-| `spanish_cta` | The ¿Español? badge clicked | Proves whether the bilingual angle pays |
+| `spanish_cta` | The ¿Español? button clicked (opens the Spanish form) | Proves whether the bilingual angle pays |
 | `view_agent` | An agent card opened | Who on the team attracts attention |
 | `outbound_listings` | Click out to jonathanperez.site | How many you hand off |
 | `view_section` | A section is 50% on screen | Do people reach the listings at all? |
