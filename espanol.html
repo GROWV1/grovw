@@ -72,6 +72,7 @@
     .es-status a { color: #fff; text-decoration: underline; }
     .es-fine { margin: 1.1rem 0 0; font-size: .82rem; line-height: 1.55;
       color: rgba(255,255,255,.65); max-width: none; }
+    .es-fine--notice { font-size: .9rem; color: rgba(255,255,255,.88); }
     .es-fine a { color: rgba(255,255,255,.88); text-decoration: underline; }
 
     .es-done { text-align: center; }
@@ -107,16 +108,14 @@
       <div class="es-inner">
         <div id="esIntro">
           <h1>Hablemos <em>en español.</em></h1>
-          <p class="es-lede">Déjenos su nombre y teléfono, y le llamamos a la hora que mejor le convenga.</p>
+          <p class="es-lede">Déjenos su nombre y teléfono, y le llamamos a la hora que mejor le convenga. Solo el teléfono es obligatorio.</p>
         </div>
 
         <div class="es-card">
           <form id="esForm" novalidate>
             <label class="es-field">
               <span>Nombre</span>
-              <input type="text" name="name" required autocomplete="name" placeholder="Su nombre"
-                     data-error="Por favor escriba su nombre." aria-describedby="esErrName">
-              <b class="es-error" id="esErrName" hidden></b>
+              <input type="text" name="name" autocomplete="name" placeholder="Su nombre">
             </label>
 
             <label class="es-field">
@@ -130,28 +129,26 @@
                  and sheet; the visitor only sees the Spanish. -->
             <label class="es-field">
               <span>¿Cuál es la mejor hora para llamarle?</span>
-              <select name="best_time" required data-error="Por favor elija una hora." aria-describedby="esErrTime">
-                <option value="" selected disabled>Elija una opción</option>
+              <select name="best_time">
+                <option value="" selected>Elija una opción</option>
                 <option value="Morning (9 am to 12 pm)">En la mañana (9 am a 12 pm)</option>
                 <option value="Afternoon (12 pm to 5 pm)">En la tarde (12 pm a 5 pm)</option>
                 <option value="Evening (5 pm to 8 pm)">En la noche (5 pm a 8 pm)</option>
                 <option value="Weekend">El fin de semana</option>
                 <option value="Any time">A cualquier hora</option>
               </select>
-              <b class="es-error" id="esErrTime" hidden></b>
             </label>
 
             <label class="es-field">
               <span>¿Qué está buscando?</span>
-              <select name="looking_for" required data-error="Por favor elija una opción." aria-describedby="esErrFor">
-                <option value="" selected disabled>Elija una opción</option>
+              <select name="looking_for">
+                <option value="" selected>Elija una opción</option>
                 <option value="Buy a home">Comprar casa</option>
                 <option value="Sell a home">Vender mi casa</option>
                 <option value="Buy and sell">Comprar y vender</option>
                 <option value="Join GROWV as an agent">Trabajar como agente con GROWV</option>
                 <option value="Something else">Otra cosa</option>
               </select>
-              <b class="es-error" id="esErrFor" hidden></b>
             </label>
 
             <label class="es-field">
@@ -167,6 +164,9 @@
             <button type="submit" class="cta es-submit" id="esSubmit"><span>Quiero que me llamen</span></button>
             <p class="es-status" id="esStatus" role="alert" hidden></p>
 
+            <!-- espanol.js sends what was typed if they leave without pressing the
+                 button. This line has to stay for as long as it does. -->
+            <p class="es-fine es-fine--notice">Lo que escriba aquí puede llegarnos aunque salga de esta página sin enviarlo.</p>
             <p class="es-fine">Usamos sus datos solo para comunicarnos con usted sobre bienes raíces. No los vendemos.
               Vea nuestra <a href="privacy.html">Política de privacidad</a> y los <a href="terms.html">Términos de uso</a> (en inglés).
               ¿Prefiere llamar? <a href="tel:+18019403551">(801)&nbsp;940-3551</a>.</p>

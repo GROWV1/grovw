@@ -5,6 +5,11 @@
    site, so these leads reach the same inbox and sheet. Source is
    "mygrowv.com/espanol". The script stores a fixed set of columns, so
    the call-back time and what they want travel inside `message`.
+
+   Only the phone is required. If someone types a phone number and leaves
+   without pressing the button, what they typed is sent anyway, marked
+   INCOMPLETE, with source "mygrowv.com/espanol-partial". espanol.html and
+   privacy.html both say so; change them together with this.
    ========================================================= */
 (() => {
   'use strict';
@@ -41,6 +46,54 @@
     required.forEach((el) => ['input', 'change'].forEach((ev) =>
       el.addEventListener(ev, () => { if (el.hasAttribute('aria-invalid')) check(el); })));
 
+    let finished = false;      // the full form was sent, or is being sent
+    let partialSent = false;
+    let asked = false;         // they pressed the button, so it is a real request
+
+    function payload(partial) {
+      const details = val('details');
+      const or = (n) => val(n) || 'not answered';
+      return {
+        name: val('name'),
+        email: '',
+        phone: val('phone'),
+        message: [
+          partial
+            ? 'INCOMPLETE: this person started the Spanish form and left without '
+              + 'pressing send. They have NOT asked for a call; treat it as a warm '
+              + 'lead. They speak Spanish.'
+            : 'SPANISH FORM: please call back in Spanish.',
+          !partial && partialSent
+            ? 'This replaces the INCOMPLETE lead from the same phone number.' : '',
+          'Best time to call: ' + or('best_time'),
+          'Looking for: ' + or('looking_for'),
+          details ? '\nIn their words:\n' + details : '',
+        ].filter(Boolean).join('\n'),
+        source: partial ? 'mygrowv.com/espanol-partial' : 'mygrowv.com/espanol',
+        submitted_at: new Date().toISOString(),
+      };
+    }
+
+    // Leaving without sending. sendBeacon is the only request that survives a
+    // closing tab. Without a full phone number there is nobody to call, so
+    // nothing is sent.
+    const sendPartial = () => {
+      if (finished || partialSent || form.elements.hp_check.value) return;
+      if (digits(val('phone')).length < 10) return;
+      const endpoint = window.GROWV_FORM_ENDPOINT;
+      if (!endpoint || !navigator.sendBeacon) return;
+      try {
+        partialSent = navigator.sendBeacon(endpoint,
+          new Blob([JSON.stringify(payload(!asked))], { type: 'text/plain;charset=utf-8' }));
+      } catch (_) { /* nothing more we can do while leaving */ }
+    };
+    // pagehide covers closing and navigating; on phones, switching away is
+    // often the real end of the visit.
+    window.addEventListener('pagehide', sendPartial);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') sendPartial();
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (button.disabled) return;
@@ -58,21 +111,9 @@
 
       if (window.growvTrack) window.growvTrack('form_submit', { form: 'espanol' });
 
-      const details = val('details');
-      const data = {
-        name: val('name'),
-        email: '',
-        phone: val('phone'),
-        message: [
-          'SPANISH FORM: please call back in Spanish.',
-          'Best time to call: ' + val('best_time'),
-          'Looking for: ' + val('looking_for'),
-          details ? '\nIn their words:\n' + details : '',
-        ].filter(Boolean).join('\n'),
-        source: 'mygrowv.com/espanol',
-        submitted_at: new Date().toISOString(),
-      };
-
+      asked = true;
+      const data = payload(false);
+      finished = true;   // no partial while this is on its way
       button.disabled = true;
       label.textContent = 'Enviando…';
 
@@ -81,6 +122,7 @@
         if (!endpoint) throw new Error('No endpoint');
         const res = await fetch(endpoint, {
           method: 'POST',
+          keepalive: true,   // still goes out if they leave right after pressing
           // text/plain avoids a CORS preflight Apps Script can't answer.
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(data),
@@ -91,6 +133,7 @@
         try { verdict = await res.json(); } catch (_) { /* unreadable: let it pass */ }
         if (verdict && verdict.ok === false) throw new Error(verdict.error || 'unknown');
       } catch (_) {
+        finished = false;
         say('Algo salió mal y no se envió. Inténtelo otra vez o llame al ' + CALL + '.');
         button.disabled = false;
         label.textContent = originalLabel;
