@@ -1549,41 +1549,74 @@ button.agent__cover {
 }
 .property--sold .property__body { border-top: 1px solid var(--gold); }
 
-/* ---------- Bilingual call badge ---------- */
-/* Sits under the header (z 100) and under the open mobile menu (z 90) so it
-   never floats over either. */
+/* ---------- Bilingual call button ---------- */
+/* Sits in the hero, under the main buttons. */
 .es-badge {
-  position: fixed;
-  right: clamp(0.85rem, 2.5vw, 1.75rem);
-  bottom: clamp(0.85rem, 2.5vw, 1.75rem);
-  z-index: 80;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.85rem 1.35rem;
+  justify-content: center;
+  gap: 0.6rem;
+  width: fit-content;
+  min-height: 48px;
+  margin-top: 1.1rem;
+  padding: 0.8rem 1.6rem;
   border-radius: 999px;
-  background: #1D4E89;
+  background: #6B0F1F;               /* dark burgundy */
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   font-family: var(--f-body);
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1;
-  box-shadow: 0 14px 34px -12px rgba(9, 24, 45, 0.7);
+  white-space: nowrap;
+  box-shadow: 0 14px 34px -12px rgba(40, 4, 10, 0.8);
   transition: transform .25s var(--ease-out), background .25s var(--ease-out);
 }
+.hero__content--center .es-badge { margin-inline: auto; }
 .es-badge:hover,
-.es-badge:focus-visible { background: #163C6B; transform: translateY(-2px); }
+.es-badge:focus-visible { background: #84152A; color: #fff; transform: translateY(-2px); }
 .es-badge__icon { flex: none; }
-
-@media (max-width: 599px) {
-  .es-badge { font-size: 0.9rem; padding: 0.72rem 1.05rem; gap: 0.5rem; }
-}
+@media (max-width: 759px) { .es-badge { margin-inline: auto; } }
 @media (prefers-reduced-motion: reduce) {
   .es-badge:hover, .es-badge:focus-visible { transform: none; }
 }
 @media print { .es-badge { display: none; } }
+
+/* ---------- Flashing "Book a Consultation" ---------- */
+/* A bright ring that blinks and a second one that spreads out. One flash
+   every 1.2s, well under the 3-a-second safety limit. Remove cta--flash from
+   the button to stop it. */
+.cta--flash { position: relative; overflow: visible; }
+.cta--flash::before,
+.cta--flash::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.cta--flash::before {
+  border: 3px solid #FFE08A;
+  box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.85);
+  animation: ctaFlash 1.2s ease-in-out infinite;
+}
+.cta--flash::after {
+  border: 2px solid #FFE08A;
+  opacity: 0;
+  animation: ctaSpread 1.2s ease-out infinite;
+}
+@keyframes ctaFlash {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.1; }
+}
+@keyframes ctaSpread {
+  0%   { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.1, 1.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta--flash::before, .cta--flash::after { animation: none; }
+}
 
 /* =========================================================
    Hero CTAs — gold-bezel pills
