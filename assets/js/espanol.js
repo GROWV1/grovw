@@ -6,7 +6,8 @@
    "mygrowv.com/espanol". The script stores a fixed set of columns, so
    the call-back time and what they want travel inside `message`.
 
-   Only the phone is required. If someone types a phone number and leaves
+   Nothing is required: the button sends whatever is filled in, as long as
+   it is not completely blank. If someone types a phone number and leaves
    without pressing the button, what they typed is sent anyway, marked
    INCOMPLETE, with source "mygrowv.com/espanol-partial". espanol.html and
    privacy.html both say so; change them together with this.
@@ -27,24 +28,8 @@
     const say = (html) => { status.innerHTML = html; status.hidden = !html; };
 
     const digits = (s) => s.replace(/\D/g, '');
-    const valid = (el) => (el.name === 'phone'
-      ? digits(el.value).length >= 10
-      : el.value.trim() !== '');
-
-    const check = (el) => {
-      const ok = valid(el);
-      const err = document.getElementById(el.getAttribute('aria-describedby'));
-      err.textContent = ok ? '' : el.dataset.error;
-      err.hidden = ok;
-      if (ok) el.removeAttribute('aria-invalid');
-      else el.setAttribute('aria-invalid', 'true');
-      return ok;
-    };
-
-    const required = Array.from(form.querySelectorAll('[required]'));
-    // Clear a complaint as soon as it is fixed; never complain mid-typing.
-    required.forEach((el) => ['input', 'change'].forEach((ev) =>
-      el.addEventListener(ev, () => { if (el.hasAttribute('aria-invalid')) check(el); })));
+    const hasPhone = () => digits(val('phone')).length >= 10;
+    const FIELDS = ['name', 'phone', 'best_time', 'looking_for', 'details'];
 
     let finished = false;      // the full form was sent, or is being sent
     let partialSent = false;
@@ -65,6 +50,7 @@
             : 'SPANISH FORM: please call back in Spanish.',
           !partial && partialSent
             ? 'This replaces the INCOMPLETE lead from the same phone number.' : '',
+          hasPhone() ? '' : 'NO COMPLETE PHONE NUMBER: they left it blank or unfinished.',
           'Best time to call: ' + or('best_time'),
           'Looking for: ' + or('looking_for'),
           details ? '\nIn their words:\n' + details : '',
@@ -76,10 +62,10 @@
 
     // Leaving without sending. sendBeacon is the only request that survives a
     // closing tab. Without a full phone number there is nobody to call, so
-    // nothing is sent.
+    // nothing is sent, unless they did press the button and it failed.
     const sendPartial = () => {
       if (finished || partialSent || form.elements.hp_check.value) return;
-      if (digits(val('phone')).length < 10) return;
+      if (!asked && !hasPhone()) return;
       const endpoint = window.GROWV_FORM_ENDPOINT;
       if (!endpoint || !navigator.sendBeacon) return;
       try {
@@ -106,8 +92,12 @@
         return;
       }
 
-      const bad = required.filter((el) => !check(el));
-      if (bad.length) { bad[0].focus(); return; }
+      // The only thing we turn away is a form with nothing in it at all.
+      if (!FIELDS.some(val)) {
+        say('El formulario está vacío. Escriba al menos un dato, por ejemplo su teléfono.');
+        form.elements.phone.focus();
+        return;
+      }
 
       if (window.growvTrack) window.growvTrack('form_submit', { form: 'espanol' });
 
@@ -140,16 +130,20 @@
         return;
       }
 
+      const reachable = hasPhone();
       // They are a lead now, so the home page pop-up leaves them alone for
       // the same 180 days it gives anyone who registers (REMEMBER_DAYS).
+      // Without a phone number we can't reach them, so neither applies.
       try {
-        window.localStorage.setItem('growv_registered', String(Date.now() + 180 * 864e5));
+        if (reachable) window.localStorage.setItem('growv_registered', String(Date.now() + 180 * 864e5));
       } catch (_) {}
-      if (window.growvTrack) {
+      if (reachable && window.growvTrack) {
         window.growvTrack('generate_lead', { form: 'espanol', value: 1 }, 'Lead');
       }
       form.hidden = true;
       document.getElementById('esIntro').hidden = true;
+      document.getElementById('esDoneCall').hidden = !reachable;
+      document.getElementById('esDoneNoPhone').hidden = reachable;
       document.getElementById('esDone').hidden = false;
       window.scrollTo({ top: 0, behavior: 'instant' });
       document.getElementById('esDoneTitle').focus({ preventScroll: true });

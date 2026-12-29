@@ -55,11 +55,8 @@
     .es-field textarea { resize: vertical; min-height: 5rem; line-height: 1.5; }
     .es-field input::placeholder, .es-field textarea::placeholder { color: rgba(255,255,255,.5); }
     .es-field :is(input, select, textarea):focus { outline: 2px solid var(--gold-2); outline-offset: 1px; }
-    .es-field [aria-invalid="true"] { border-color: #F0957A; }
     /* Native option lists render on the OS, which is light. */
     .es-field select option { background: #17241d; color: #fff; }
-    .es-error { display: block; margin-top: .4rem; font-size: .88rem; color: #F4B8A8; }
-    .es-error[hidden] { display: none; }
 
     .es-submit { --cta-bg: #6B0F1F; --cta-border: rgba(255,255,255,.45); --cta-fg: #fff;
       width: 100%; min-height: 54px; border-radius: 999px; font-size: 1.05rem; }
@@ -108,7 +105,7 @@
       <div class="es-inner">
         <div id="esIntro">
           <h1>Hablemos <em>en español.</em></h1>
-          <p class="es-lede">Déjenos su nombre y teléfono, y le llamamos a la hora que mejor le convenga. Solo el teléfono es obligatorio.</p>
+          <p class="es-lede">Déjenos su nombre y teléfono, y le llamamos a la hora que mejor le convenga. Puede dejar en blanco lo que no quiera contestar.</p>
         </div>
 
         <div class="es-card">
@@ -120,9 +117,7 @@
 
             <label class="es-field">
               <span>Teléfono</span>
-              <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="(801) 555-0000"
-                     data-error="Por favor escriba un teléfono de 10 dígitos." aria-describedby="esErrPhone">
-              <b class="es-error" id="esErrPhone" hidden></b>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(801) 555-0000">
             </label>
 
             <!-- Option values are English because they go into the lead email
@@ -175,7 +170,9 @@
           <div class="es-done" id="esDone" hidden>
             <div class="es-done__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12.5l5.2 5.2L20 7"/></svg></div>
             <h2 id="esDoneTitle" tabindex="-1">¡Gracias! Recibimos sus datos.</h2>
-            <p>Le llamaremos en español. Si necesita hablar antes, llame al
+            <p id="esDoneNoPhone" hidden>Como no nos dejó un teléfono completo, no podremos llamarle. Llámenos usted al
+              <a href="tel:+18019403551" style="color:var(--gold-2)">(801)&nbsp;940-3551</a> y con gusto le atendemos en español.</p>
+            <p id="esDoneCall">Le llamaremos en español. Si necesita hablar antes, llame al
               <a href="tel:+18019403551" style="color:var(--gold-2)">(801)&nbsp;940-3551</a>.</p>
             <a class="cta cta--gold" href="/">Volver a la página principal</a>
           </div>
