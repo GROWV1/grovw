@@ -1549,8 +1549,8 @@ button.agent__cover {
 }
 .property--sold .property__body { border-top: 1px solid var(--gold); }
 
-/* ---------- Bilingual call button ---------- */
-/* Sits in the hero, under the main buttons. */
+/* ---------- Español button ---------- */
+/* Sits in the hero, under the main buttons, and opens espanol.html. */
 .es-badge {
   display: flex;
   align-items: center;
@@ -1571,7 +1571,24 @@ button.agent__cover {
   line-height: 1;
   white-space: nowrap;
   box-shadow: 0 14px 34px -12px rgba(40, 4, 10, 0.8);
+  position: relative;
   transition: transform .25s var(--ease-out), background .25s var(--ease-out);
+}
+/* A small flash: a thin rose ring, softer and slower than the gold one on
+   Book a Consultation so the two do not compete. */
+.es-badge::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid #FF9DB4;
+  box-shadow: 0 0 12px 2px rgba(255, 120, 150, 0.6);
+  pointer-events: none;
+  animation: esFlash 1.8s ease-in-out infinite;
+}
+@keyframes esFlash {
+  0%, 100% { opacity: 0.95; }
+  50%      { opacity: 0; }
 }
 .hero__content--center .es-badge { margin-inline: auto; }
 .es-badge:hover,
@@ -1580,6 +1597,7 @@ button.agent__cover {
 @media (max-width: 759px) { .es-badge { margin-inline: auto; } }
 @media (prefers-reduced-motion: reduce) {
   .es-badge:hover, .es-badge:focus-visible { transform: none; }
+  .es-badge::before { animation: none; }
 }
 @media print { .es-badge { display: none; } }
 
