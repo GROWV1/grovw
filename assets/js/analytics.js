@@ -136,7 +136,7 @@ const readConsent = () => {
     on('a[href^="tel:"]', 'click', (el) => track('contact_call', {
       phone: el.getAttribute('href').replace('tel:', ''),
       location: el.closest('.agent-dialog') ? 'agent_card'
-              : el.closest('.es-badge') ? 'spanish_badge'
+              : el.closest('.es-page') ? 'spanish_page'
               : el.closest('.site-footer') ? 'footer' : 'page',
     }, 'Contact'));
 
